@@ -1,0 +1,79 @@
+<section class="st" id="s-7-1" data-part="7" data-title="보정 모델이란" data-goal="앞 Lot들로 다음 보정값을 정하는 규칙이 무엇이고, 왜 고칠 수 있는지 이해합니다." data-need="data">
+<div class="v3-body">
+<!--KEEP:s-7-1-->
+</div>
+</section>
+<section class="st" id="s-7-2" data-part="7" data-title="설정값 다섯 개" data-goal="N, a, k, 척 분리, r이 각각 무엇을 바꾸는지 확인합니다." data-need="data">
+<div class="v3-body">
+<!--KEEP:s-7-2-->
+</div>
+</section>
+<section class="st" id="s-7-3" data-part="7" data-title="점수, 학습과 검증" data-goal="점수를 어떻게 매기는지, 학습 데이터와 검증 데이터를 왜 나누는지 이해합니다." data-need="data">
+<div class="v3-body">
+<!--KEEP:s-7-3-->
+</div>
+</section>
+
+<section class="st" id="s-7-4" data-part="7" data-title="실험으로 설정 찾기" data-goal="AI에게 실험을 맡겨 설정값마다 점수가 어떻게 달라지는지 확인하고, 더 나은 설정을 찾습니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 실험하는 법</h3><div class="v3-sec-b">
+<p>계산은 AI가 합니다. 여러분은 <strong>무엇을 바꿔 볼지 정하고, 결과가 왜 그렇게 나왔는지 읽습니다.</strong> 오른쪽 AI 패널에 설정값을 말하면 학습 점수를 계산해 아래 실험 기록에 쌓습니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>요청</th><th>이렇게 말합니다</th></tr></thead><tbody>
+<tr><td>설정 하나 계산</td><td>“N=2, a=0.4, r=6으로 계산해 줘” 말하지 않은 설정값은 지금 시스템 값으로 둡니다.</td></tr>
+<tr><td>한 가지만 바꿔 가며 비교</td><td>“N을 1부터 5까지 바꿔서 비교해 줘”, “a를 0부터 0.8까지 0.2 간격으로”</td></tr>
+<tr><td>가장 좋았던 설정에서 이어서</td><td>“가장 좋았던 설정에서 r만 4, 6, 8로 바꿔 줘”</td></tr>
+<tr><td>Lot별로 뜯어보기</td><td>“방금 설정의 Lot별 남은 오차 보여줘”, “rsd는 어떻게 됐어?”</td></tr>
+<tr><td>조합 전체 탐색</td><td>“전체 조합을 탐색해 줘” 손잡이를 하나씩 움직여 본 뒤에 쓸 수 있습니다.</td></tr>
+</tbody></table></div>
+<div class="v3-key"><b>먼저 지금 시스템부터 재현합니다</b><p id="v5-x-base"></p></div>
+</div></div>
+<div class="v3-sec"><h3>02. 실험 기록</h3><div class="v3-sec-b">
+<div class="v5-form">
+  <label class="v5-lab" for="v5-x-hyp">이번 실험에서 확인하려는 것</label>
+  <textarea id="v5-x-hyp" rows="2" placeholder="예) 최근 Lot을 더 믿으면 변곡점 뒤를 빨리 따라갈 것 같다. a를 키워 본다."></textarea>
+  <p class="small">실험을 요청할 때마다 한 줄로 적습니다. 적은 내용은 실험 결과와 함께 기록되고, 이 칸은 다음 실험을 위해 비워집니다.</p>
+</div>
+<div id="v5-x-table"><p class="locked">아직 실험이 없습니다. 오른쪽 AI에게 “지금 시스템 설정으로 학습 점수 계산해 줘”부터 요청해 보세요.</p></div>
+<ul class="v5-todo" data-todo="exp"></ul>
+</div></div>
+<div class="v3-sec"><h3>03. 실험에서 읽은 것</h3><div class="v3-sec-b">
+<p>설정을 고르기 전에, 실험 결과를 내 말로 정리합니다. 숫자를 넣어 적어 보세요.</p>
+<div class="v5-form">
+  <label class="v5-lab" for="v5-x-o1">N을 줄이거나 a를 키우면 점수가 어떻게 달라졌습니까? 왜 그렇다고 봅니까?</label>
+  <textarea id="v5-x-o1" rows="2"></textarea>
+  <label class="v5-lab" for="v5-x-o2">r이나 k, 척 분리를 켜면 무엇이 달라졌습니까? 어느 Lot의 남은 오차가 줄었습니까?</label>
+  <textarea id="v5-x-o2" rows="2"></textarea>
+  <div class="v5-row"><button type="button" class="primary" id="v5-x-osave">남기기</button><p class="status" id="v5-x-ost"></p></div>
+</div>
+</div></div>
+<aside class="v3-field"><b>현업 적용 포인트</b><p>설정값 조합이 아주 많으면 하나씩 모두 시험할 수 없습니다. 그럴 때는 앞서 시험한 결과를 보고 다음에 시험할 값을 고르는 베이지안 최적화 같은 방법을 씁니다. 다만 탐색 방법보다 점수를 정확히 정의하고 계산하는 일이 먼저입니다.</p></aside>
+</div>
+</section>
+
+<section class="st" id="s-7-5" data-part="7" data-title="검증과 해석" data-goal="고른 설정이 처음 보는 데이터에서도 통하는지 검증하고, 결과를 내 말로 해석합니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 설정을 고르고 검증 점수 예측하기</h3><div class="v3-sec-b">
+<p>실험한 설정 가운데 하나를 내 보정 모델로 고릅니다. 검증하기 전에, 검증 점수가 얼마쯤 나올지 먼저 적습니다.</p>
+<div id="v5-v-pick"></div>
+<div class="v5-form">
+  <div class="v5-row"><label class="v5-inl"><span class="v5-lab">검증 점수 예측 (nm)</span><input type="text" inputmode="decimal" id="v5-v-pred" placeholder="예) 4.8"></label>
+  <button type="button" class="primary" id="v5-v-run">검증하기</button><p class="status" id="v5-v-st"></p></div>
+</div>
+<div id="v5-v-out"></div>
+<div class="note"><b>과적합 주의:</b> 학습 점수가 좋아도 검증 점수가 따라오지 않으면, 그 설정은 학습 데이터를 외운 것입니다. 검증은 세 번까지만 돌려 볼 수 있습니다. 검증 점수를 보면서 설정을 계속 바꾸면 검증 데이터에 맞추는 셈이 되기 때문입니다.</div>
+</div></div>
+<div class="v3-sec"><h3>02. 결과 해석하기</h3><div class="v3-sec-b">
+<p>해석에는 세 가지를 적습니다. 각각 숫자를 넣어 쓰세요. 필요한 숫자는 오른쪽 AI에게 요청해 뽑을 수 있습니다.</p>
+<div class="v5-form">
+  <label class="v5-lab" for="v5-i-gap">학습 점수와 검증 점수가 왜 다릅니까?</label>
+  <textarea id="v5-i-gap" rows="3"></textarea>
+  <label class="v5-lab" for="v5-i-limit">최적화한 모델로도 막지 못하는 Lot은 어디이고, 왜 그렇습니까?</label>
+  <textarea id="v5-i-limit" rows="3"></textarea>
+  <label class="v5-lab" for="v5-i-rsd">어떤 설정을 골라도 rsd가 거의 그대로인 이유는 무엇입니까?</label>
+  <textarea id="v5-i-rsd" rows="3"></textarea>
+  <div class="v5-row"><button type="button" class="primary" id="v5-i-save">해석 남기기</button><p class="status" id="v5-i-st"></p></div>
+</div>
+</div></div>
+</div>
+</section>
+

@@ -1,0 +1,181 @@
+<section class="st" id="s-6-1" data-part="6" data-title="상황 파악과 첫 가설" data-goal="무슨 일이 벌어졌는지 확인하고, 자료를 더 보기 전에 첫 가설을 남깁니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 지금 상황</h3><div class="v3-sec-b">
+<p>PART 5에서 검증한 계산 도구로 이제 사건을 풉니다. 먼저 지금 무슨 일이 벌어졌는지부터 확인합니다.</p>
+<div class="v5-strip" id="v5-sit"></div>
+<p id="v5-story"></p>
+<div class="mentor"><small>사수 메시지</small><span>최근 Overlay가 불안정하네요. 측정값만 보지 말고 보정 이력이랑 웨이퍼 이미지도 같이 보세요. 무엇이 언제 바뀌었는지, 이벤트 가운데 실제로 Overlay에 영향을 준 게 뭔지, 뒤 자재가 앞 Lot 중 어떤 데이터를 참조해야 하고 어떤 건 끊어야 하는지 정리해서 알려 주세요.</span></div>
+</div></div>
+<div class="v3-sec"><h3>02. 이벤트 기록</h3><div class="v3-sec-b">
+<p>이벤트 기록은 장비와 자재에 있었던 작업을 시간순으로 적은 것입니다. 노광기, 트랙, 레티클의 작업이 섞여 있습니다.<br>구간 T1~T9는 Lot과 Lot 사이입니다. T1은 Lot1과 Lot2 사이, T9는 Lot9와 Lot10 사이입니다.</p>
+<div id="v5-ev0"></div>
+<div class="v3-key"><b>이 사건에 대해</b><p>현업에서 자주 보이는 사례를 바탕으로 만든 가상 시나리오입니다. 이벤트 기록에는 Overlay를 바꿨을 가능성이 높은 것과 낮은 것이 섞여 있고, 어느 쪽인지는 데이터를 보고 판단해야 합니다. 기록 끝의 ‘검사 합격’은 그 작업의 기준을 통과했다는 뜻이지, Overlay가 그대로라는 뜻은 아닙니다.</p></div>
+</div></div>
+<div class="v3-sec"><h3>03. 첫 가설 남기기</h3><div class="v3-sec-b">
+<p>자료를 더 보기 전에, 지금 가장 의심되는 것을 적어 두세요. 틀려도 괜찮습니다.<br>조사를 마친 뒤 이 가설과 최종 판정을 나란히 놓고, 무엇이 생각을 바꿨는지 돌아봅니다.</p>
+<div class="v5-form" id="v5-hypo">
+  <label class="v5-lab" for="v5-hypo-t">지금 가장 의심되는 것과 그 이유</label>
+  <textarea id="v5-hypo-t" rows="3" placeholder="예) ○○ 작업 뒤부터 기준을 넘기 시작한 것 같다. 이유는 …"></textarea>
+  <div class="v5-row"><span class="v5-lab">이 가설에 대한 확신</span><div class="v5-conf" data-conf="hypo"></div><button type="button" class="primary" id="v5-hypo-save">가설 남기기</button></div>
+  <p class="v5-saved" id="v5-hypo-note" hidden></p>
+</div>
+</div></div>
+<div class="v3-sec"><h3>04. 조사하는 방법</h3><div class="v3-sec-b">
+<p>다음 스텝부터는 필요한 자료를 직접 요청해서 봅니다. 오른쪽 AI 패널에 보고 싶은 것을 말로 적으면, PART 5에서 검증한 계산 도구가 자료를 뽑아 줍니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>요청에 넣을 것</th><th>쓸 수 있는 말</th></tr></thead><tbody>
+<tr><td>값</td><td>avr, 3sig, rsd, 측정 K, 보정 전 오차(rawK), 보정값, 튄 점 수</td></tr>
+<tr><td>범위</td><td>Lot 번호나 구간, 척 1과 척 2, X와 Y</td></tr>
+<tr><td>모양</td><td>추세 그래프, 표, 화살표 지도(측정값, 잔차), 웨이퍼 이미지, 두 구간의 평균 비교, 직전 Lot 대비 변화량</td></tr>
+<tr><td>기록</td><td>이벤트 기록, 보정 이력, 관리 기준 판정</td></tr>
+</tbody></table></div>
+<p>받은 자료 가운데 판단에 쓸 것은 <strong>근거로 담기</strong>를 눌러 근거 보드에 모읍니다. AI는 자료를 뽑아 줄 뿐, 어디가 변곡점이고 어느 자재가 이상한지는 말해 주지 않습니다.</p>
+</div></div>
+</div>
+</section>
+
+<section class="st" id="s-6-2" data-part="6" data-title="조사 1: 언제부터 무엇이 바뀌었나" data-goal="자료를 직접 요청해, 변화가 시작된 Lot과 바뀐 성분, 그 직전의 이벤트를 찾습니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 무엇을 찾나</h3><div class="v3-sec-b">
+<p>첫 번째로 찾을 것은 <strong>장비 쪽 변화가 시작된 지점</strong>입니다. 아래 순서로 좁혀 갑니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>순서</th><th>확인할 것</th><th>읽는 법</th></tr></thead><tbody>
+<tr><td>01</td><td>언제부터 기준을 넘었나</td><td>처음 넘은 Lot이 어디인지, 그 뒤로 계속 넘는지 한 번만 넘는지, 두 척이 같이 넘는지 한 척만 넘는지를 봅니다.</td></tr>
+<tr><td>02</td><td>자재 자체가 바뀌었나</td><td>측정값은 보정이 걸린 뒤의 값이라 보정이 틀어져도 흔들립니다. 변화의 시작은 보정 전 오차에서 찾습니다. 어떤 K가 한 번에 다른 값으로 옮겨 가 그 뒤로 이어지는지 봅니다.</td></tr>
+<tr><td>03</td><td>그 직전에 무슨 일이 있었나</td><td>이벤트를 Lot 사이 구간과 짝짓습니다. T4의 작업은 영향이 있다면 Lot5부터 나타납니다. 그 구간 다음 Lot부터 보정 전 오차가 바뀌었으면 원인 후보이고, 변화가 없으면 원인이 아닙니다.</td></tr>
+</tbody></table></div>
+<p>두 척이 같이 움직이고 뒤 Lot까지 이어지면 장비 쪽 변화일 가능성이 큽니다. 한 Lot의 한 척만 튀었다가 돌아오면 그 웨이퍼만의 문제일 가능성이 큽니다.</p>
+</div></div>
+<div class="v3-sec"><h3>02. 근거 보드</h3><div class="v3-sec-b">
+<p>오른쪽 AI에게 자료를 요청하고, 판단에 쓸 자료를 여기에 모읍니다. 담은 자료에서 <strong>주목한 곳을 눌러 표시</strong>하고, <strong>본 것을 한 줄</strong>로 적어 두세요. 판정할 때 이 근거를 연결합니다.</p>
+<div class="v5-board" data-board></div>
+</div></div>
+<div class="v3-sec"><h3>03. 다음으로 넘어가기 전에</h3><div class="v3-sec-b">
+<ul class="v5-todo" data-todo="inv1"></ul>
+</div></div>
+</div>
+</section>
+
+<section class="st" id="s-6-3" data-part="6" data-title="조사 2: 한 장만 다른 웨이퍼" data-goal="웨이퍼 이미지와 잔차 지도, rsd로 그 웨이퍼만 이상한 자재를 찾습니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 무엇을 찾나</h3><div class="v3-sec-b">
+<p>두 번째로 찾을 것은 <strong>그 웨이퍼만 이상한 자재</strong>입니다. 측정값만으로는 원인이 장비인지 자재인지 가리기 어려울 때가 있어, 측정이 끝난 웨이퍼의 이미지도 함께 봅니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>자료</th><th>읽는 법</th></tr></thead><tbody>
+<tr><td>웨이퍼 이미지</td><td>다른 웨이퍼와 달리 얼룩이나 무늬가 보이는 웨이퍼를 찾습니다. 이런 이상은 보통 Photo보다 앞 공정에서 생긴 문제이고, 그 웨이퍼 한 장에만 나타납니다.</td></tr>
+<tr><td>척별 rsd</td><td>6para로 풀고도 남는 양입니다. 다른 웨이퍼보다 혼자 큰 웨이퍼가 있는지 봅니다.</td></tr>
+<tr><td>잔차 지도</td><td>짧은 화살표가 제각각이면 6para로 설명이 끝난 것이고, 한곳에 긴 화살표가 몰려 있으면 그 웨이퍼에 6para로 설명되지 않는 국소 이상이 있는 것입니다.</td></tr>
+</tbody></table></div>
+<p>이미지만으로 판정하지 않습니다. 같은 웨이퍼의 rsd와 잔차 지도가 함께 이상한지, 그리고 다음 Lot에서 다시 돌아오는지 맞춰 보는 것이 순서입니다.</p>
+<aside class="v3-field"><b>현업 적용 포인트</b><p>웨이퍼 표면의 얼룩이나 막 두께 차이는 앞 공정의 문제를 알려 주는 단서입니다. 이런 자재가 보이면 앞 공정 담당자에게 진행 이력과 이미지를 함께 공유합니다.</p></aside>
+</div></div>
+<div class="v3-sec"><h3>02. 근거 보드</h3><div class="v3-sec-b">
+<p>앞 스텝에서 담은 근거가 그대로 이어집니다. 이상 자재를 가리는 근거를 더 담아 보세요.</p>
+<div class="v5-board" data-board></div>
+</div></div>
+<div class="v3-sec"><h3>03. 다음으로 넘어가기 전에</h3><div class="v3-sec-b">
+<ul class="v5-todo" data-todo="inv2"></ul>
+</div></div>
+</div>
+</section>
+
+<section class="st" id="s-6-4" data-part="6" data-title="판정: 참조 설정 만들기" data-goal="찾은 것을 판정으로 옮기고, 판정마다 근거를 연결해 참조 설정을 만듭니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 엔지니어가 정하는 것</h3><div class="v3-sec-b">
+<p>보정값은 시스템이 넣습니다. 엔지니어가 정하는 것은 <strong>참조</strong>입니다. 여기서 내리는 판정이 그대로 참조 설정이 됩니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>판정</th><th>참조 설정</th><th>표시하는 법</th></tr></thead><tbody>
+<tr><td>변곡점</td><td>그 Lot부터 새 기준으로 삼고, 이전 Lot은 참조하지 않습니다.</td><td>변화가 시작된 Lot 바로 앞 구간(T)을 누릅니다.</td></tr>
+<tr><td>이상 자재</td><td>그 Lot은 뒤 Lot들이 참조하지 않고 건너뜁니다.</td><td>이상하다고 본 웨이퍼(척 1 또는 척 2)를 누릅니다.</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="v3-sec"><h3>02. 타임라인에 표시하기</h3><div class="v3-sec-b">
+<p>아래 타임라인에서 Lot 사이 구간과 웨이퍼를 직접 눌러 표시합니다. 다시 누르면 지워집니다.</p>
+<div class="panel v5-tl-wrap"><div class="v5-tl" id="v5-tl"></div><div class="v5-tl-leg"><span><i class="cut"></i>참조 초기화</span><span><i class="ex"></i>참조에서 제외할 웨이퍼</span><span><i class="ev"></i>이벤트 기록이 있는 구간</span></div></div>
+<p class="v5-rule" id="v5-rule"></p>
+</div></div>
+<div class="v3-sec"><h3>03. 판정마다 근거 연결하기</h3><div class="v3-sec-b">
+<p>표시한 판정마다 근거 보드의 자료를 연결하고, 그렇게 본 이유를 내 말로 적습니다. 근거가 부족하면 조사 스텝으로 돌아가 자료를 더 담을 수 있습니다.</p>
+<div id="v5-claims"></div>
+<div class="v5-form" id="v5-vic-box">
+  <label class="v5-lab" for="v5-vic">이상 자재가 있었다면, 그 바로 뒤 Lot들은 왜 spec out됐다고 봅니까?</label>
+  <textarea id="v5-vic" rows="2" placeholder="뒤 Lot의 자재 문제인지, 장비 문제인지, 보정 문제인지 내 말로 적어 보세요."></textarea>
+</div>
+</div></div>
+<div class="v3-sec"><h3>04. 판정 확정</h3><div class="v3-sec-b">
+<p>확정한 판정은 기록으로 남습니다. 다시 돌려본 뒤 고칠 수 있지만, 처음 판정과 고친 이유가 함께 남습니다.</p>
+<div class="v5-form">
+  <div class="v5-row"><span class="v5-lab">이 판정에 대한 확신</span><div class="v5-conf" data-conf="judge"></div></div>
+  <div class="v5-form" id="v5-rev-box" hidden><label class="v5-lab" for="v5-rev">이전 판정에서 무엇을 왜 바꿨습니까?</label><textarea id="v5-rev" rows="2" placeholder="다시 돌려본 결과에서 무엇을 보고 생각이 바뀌었는지 적어 보세요."></textarea></div>
+  <div class="v5-row"><button type="button" class="primary" id="v5-commit">판정 확정</button><button type="button" id="v5-edit" hidden>판정 고치기</button><p class="status" id="v5-commit-st"></p></div>
+</div>
+<div id="v5-attempts"></div>
+</div></div>
+</div>
+</section>
+
+<section class="st" id="s-6-5" data-part="6" data-title="예측하고 다시 돌려보기" data-goal="내 참조 설정의 결과를 먼저 예측하고, Lot1~Lot13에 다시 돌려 예측과 견줍니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 결과 예측하기</h3><div class="v3-sec-b">
+<p>확정한 참조 설정을 Lot1~Lot13에 다시 돌려 봅니다. Lot1~Lot10은 지난 자재이고, Lot11~Lot13은 같은 장비에서 앞으로 진행할 자재입니다.<br>돌리기 전에, <strong>내 설정으로도 spec out으로 남을 Lot</strong>을 먼저 표시해 보세요.</p>
+<div class="panel"><p class="v5-rule" id="v5-rule2"></p><div class="v5-strip pick" id="v5-pred"></div>
+<label class="v5-lab" for="v5-pred-why">그 Lot들이 남는다고 본 이유</label>
+<textarea id="v5-pred-why" rows="2" placeholder="예) Lot○는 … 때문에 어떤 참조 설정으로도 막을 수 없다."></textarea>
+<div class="v5-row"><button type="button" class="primary" id="v5-run">예측 남기고 다시 돌려보기</button><p class="status" id="v5-run-st"></p></div></div>
+<p class="small">다시 돌려보기는 세 번까지입니다. 현업에서는 한 번뿐이니, 첫 번째부터 근거를 갖고 정하세요.</p>
+</div></div>
+<div class="v3-sec"><h3>02. 다시 돌려본 결과</h3><div class="v3-sec-b">
+<div id="v5-runs"><p class="locked">판정을 확정하고 예측을 남기면 결과가 여기에 나옵니다.</p></div>
+<h4 class="v3-sub">결과표 읽는 법</h4>
+<p>결과표는 Lot마다 참조한 Lot, X와 Y의 avr과 3sig(두 장 가운데 나쁜 쪽), 판정을 보여 줍니다. 맨 오른쪽 ‘그대로 두었을 때’는 판정 없이 시스템을 그대로 두었을 때의 결과입니다.</p>
+<p>spec out이 남았다면 그 Lot이 막을 수 없는 Lot인지 먼저 봅니다. 막을 수 있었던 Lot이 남았다면 참조한 Lot 열을 보고, 섞이면 안 되는 Lot이 참조에 들어갔는지 확인하세요.</p>
+</div></div>
+<div class="v3-sec"><h3>03. 고칠지, 확정할지</h3><div class="v3-sec-b">
+<p>결과를 보고 판정을 고치려면 STEP 6-4로 돌아가 표시를 바꾸고, 무엇을 왜 바꿨는지 적은 뒤 다시 확정합니다. 더 고칠 것이 없으면 최종 확정합니다.</p>
+<div class="v5-row"><button type="button" id="v5-revise">판정 고치러 가기</button><button type="button" class="primary" id="v5-final">이 판정으로 최종 확정</button><p class="status" id="v5-final-st"></p></div>
+</div></div>
+</div>
+</section>
+
+<section class="st" id="s-6-6" data-part="6" data-title="판정 해설" data-goal="내 판정과 근거를 기준과 견주고, 결과가 같아도 판단이 다를 수 있음을 확인합니다." data-need="data">
+<div class="v3-body">
+<div id="v5-rev-lock"><p class="locked">STEP 6-5에서 판정을 최종 확정하면 해설이 열립니다. 해설을 먼저 보면 내 판단을 확인할 기회가 사라지기 때문입니다.</p></div>
+<div id="v5-review" hidden>
+<div class="v3-sec"><h3>01. 내 판정 돌아보기</h3><div class="v3-sec-b">
+<p>아래는 자동 판정입니다. 사건 데이터에서 계산한 기준과 내 판정을 항목별로 견줬습니다. 현직자 리뷰는 제출 뒤 표본으로 진행됩니다.</p>
+<div id="v5-rv-table"></div>
+<div id="v5-rv-evid"></div>
+</div></div>
+<div class="v3-sec"><h3>02. 결과가 같아도 판단은 다를 수 있습니다</h3><div class="v3-sec-b">
+<div id="v5-rv-same"></div>
+</div></div>
+<div class="v3-sec"><h3>03. 막을 수 없는 Lot</h3><div class="v3-sec-b">
+<div id="v5-rv-limit"></div>
+</div></div>
+<div class="v3-sec"><h3>04. 처음 가설과 견주기</h3><div class="v3-sec-b">
+<div id="v5-rv-hypo"></div>
+<div class="v5-form"><label class="v5-lab" for="v5-reflect">조사하면서 생각이 바뀐 지점이 있었다면, 어떤 자료가 생각을 바꿨습니까?</label>
+<textarea id="v5-reflect" rows="3" placeholder="바뀐 것이 없다면, 처음 가설을 무엇으로 확인했는지 적어 보세요."></textarea>
+<div class="v5-row"><button type="button" class="primary" id="v5-reflect-save">남기기</button><p class="status" id="v5-reflect-st"></p></div></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="st" id="s-6-7" data-part="6" data-title="사수 보고와 후속 조치" data-goal="판단 근거를 숫자와 함께 보고하고, 누구에게 무엇을 요청할지 정합니다." data-need="data">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 보고에 담을 것</h3><div class="v3-sec-b">
+<p>참조를 다시 잡는 것만으로 일이 끝나지는 않습니다. 원인을 만든 쪽에 알리고 확인을 받아야 같은 일이 되풀이되지 않습니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>담을 것</th><th>쓰는 법</th></tr></thead><tbody>
+<tr><td>판단 근거</td><td>사수가 읽고 바로 확인할 수 있게 씁니다. 어느 Lot부터, 어떤 K가, 얼마나 바뀌었는지, 그 직전에 어떤 이벤트가 있었는지, 측정값과 보정 전 오차가 각각 어땠는지를 숫자와 함께 적습니다.</td></tr>
+<tr><td>후속 조치</td><td>누구에게 무엇을 요청할지 적습니다. 조치는 데이터로 확인한 원인에만 요청합니다. 근거 없는 요청은 다른 부서의 시간을 쓰고, 정작 확인해야 할 곳을 흐리게 합니다.</td></tr>
+</tbody></table></div>
+<div class="v3-key"><b>틀 예시</b><p>Lot○부터 rawK○가 약 ○○ 바뀌어 Lot○까지 이어졌고, 직전 T○에 ○○ 작업이 있었습니다. Lot○ 척 ○은 이미지 이상이 있고 그 웨이퍼만 rsd가 ○○ nm로 커서 참조에서 뺐습니다. ○○ 담당자에게 ○○ 확인을 요청하겠습니다.</p></div>
+</div></div>
+<div class="v3-sec"><h3>02. 사수에게 보고하기</h3><div class="v3-sec-b">
+<p>왼쪽 근거 보드의 숫자를 보며 보고를 씁니다. 다 쓰면 AI가 보고에서 요청 사항을 뽑아 정리하고, 사수 입장에서 되물을 것을 묻습니다.</p>
+<div class="v5-rep">
+  <div class="v5-rep-l"><h4>내가 담은 근거</h4><div id="v5-rep-ev"></div></div>
+  <div class="v5-rep-c"><label class="v5-lab" for="v5-report">사수 보고</label><textarea id="v5-report" rows="12" placeholder="판단 근거와 후속 조치를 숫자와 함께 적어 보세요."></textarea>
+  <div class="v5-row"><button type="button" class="primary" id="v5-report-send">보고 보내기</button><p class="status" id="v5-report-st"></p></div></div>
+</div>
+<div id="v5-rep-out"></div>
+</div></div>
+</div>
+</section>
