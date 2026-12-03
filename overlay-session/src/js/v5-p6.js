@@ -286,7 +286,8 @@
       + (extra.length ? `<p>내 최종 설정에서는 여기에 더해 <strong>${lotsText(extra)}</strong>이 spec out으로 남았습니다. 이 Lot들은 막을 수 있었던 Lot입니다.</p>` : '<p>내 최종 설정에서 spec out으로 남은 Lot은 위의 막을 수 없는 Lot뿐입니다.</p>')
       + (first ? `<p class="small">첫 예측에서 실제와 달랐던 Lot: ${lotsText(first.miss)}</p>` : '');
     const hy = p.hypo;
-    $('v5-rv-hypo').innerHTML = `<div class="v5-two"><div><h4>자료를 보기 전의 첫 가설</h4><p>${hy ? esc(hy.text) : '남기지 않음'}</p><small>${hy ? '확신: ' + CONF[hy.conf] : ''}</small></div><div><h4>최종 판정</h4><p>${esc(ruleText(a.rule))}</p><small>확신: ${CONF[a.conf]} · 판정을 ${p.attempts.length}번 확정함</small></div></div>`;
+    $('v5-rv-hypo').innerHTML = `<div class="v5-two"><div><h4>자료를 보기 전의 첫 가설</h4><p>${hy ? esc(hy.text) : '남기지 않음'}</p><small>${hy ? '확신: ' + CONF[hy.conf] : ''}</small></div><div><h4>최종 판정</h4><p>${esc(ruleText(a.rule))}</p><small>확신: ${CONF[a.conf]} · 판정을 ${p.attempts.length}번 확정함</small></div></div>`
+      + (p.attempts.length > 1 ? `<h4 class="v3-sub">판정이 바뀐 과정</h4><div class="v3-tblwrap"><table class="v3-tbl v5-traj"><thead><tr><th>차수</th><th>참조 설정</th><th>기준과 일치</th><th>spec in</th><th>고치면서 적은 이유</th></tr></thead><tbody>${p.attempts.map(x => { const jr = judge(x).filter(q => !q.sub), rr = runOf(x); return `<tr><td>${x.no}차${x.no === fin.att ? ' (최종)' : ''}</td><td>${esc(ruleText(x.rule))}</td><td>${jr.filter(q => q.v[1] === 'ok').length}/${jr.length}</td><td>${rr ? rr.pass + '/' + NF : '돌리지 않음'}</td><td>${esc(x.rev || '–')}</td></tr>`; }).join('')}</tbody></table></div><p class="small">처음 판정과 고친 판정이 모두 남습니다. 무엇을 보고 생각을 바꿨는지가 이 실습에서 가장 값진 기록입니다.</p>` : '');
     $('v5-reflect').value = p.reflect || ''; if (p.reflect) status('v5-reflect-st', '남겼습니다.');
   }
 

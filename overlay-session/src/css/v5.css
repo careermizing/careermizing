@@ -300,3 +300,11 @@ button.v5-lotc.pick:disabled{cursor:default;opacity:.8}
   .v5-test-g button{margin-top:0}
   .v5-gal{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+.v5-raw{margin:var(--gap-075) 0 var(--gap-150)}
+.v5-raw summary{cursor:pointer;font-size:12.5px;color:var(--fg-neutral-tertiary)}
+.v5-t.obj td{font-size:13px;line-height:1.5;vertical-align:top}
+.v5-t.obj th{white-space:nowrap}
+
+.v5-traj th{white-space:nowrap}
+.v5-traj td:nth-child(3),.v5-traj td:nth-child(4){white-space:nowrap}
