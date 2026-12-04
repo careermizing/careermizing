@@ -48,7 +48,7 @@ keep_sub('s-7-3', "<td>내 실습 데이터(위에서 분석한 10 Lot)</td>", "
 keep_sub('s-7-3', "<td>모든 학생에게 같은 고정 데이터. 같은 레이어의 다른 기간으로, 이벤트가 더 드문드문 섞여 있습니다.</td>", "<td>고정 데이터. 같은 레이어의 다른 기간으로, 이벤트가 더 드문드문 섞여 있습니다.</td>")
 keep_sub('s-7-1', "이번 AI 과제입니다.</b> 보정 모델의 설정값을 베이지안 최적화로 찾습니다.", "이번 AI 과제입니다.</b> 보정 모델의 설정값을 실험으로 찾습니다.")
 keep_sub('s-8-4', "AI가 보정 전 오차를 보정값을 빼서 구한 것을 페이지 대조로 찾아 고쳤다", "AI가 보정 전 오차를 보정값을 빼서 구한 것을 답을 아는 예제로 찾아 고쳤다")
-keep_sub('s-8-4', "STEP 5-6에 적은 내용이 그대로 재료가 됩니다.", "PART 5의 실행과 확인 기록이 그대로 재료가 됩니다.")
+keep_sub('s-8-4', "STEP 5-6에 적은 내용이 그대로 재료가 됩니다.", "PART 5에서 남긴 해석과 보고 메모가 그대로 재료가 됩니다.")
 
 # ---- 2. 옛 Part 5~8 섹션을 새 섹션으로 교체 ----
 a = html.index('<section class="st" id="s-5-1"')
@@ -72,7 +72,7 @@ html = sub1(html, "    const ok = loaded(), body = s.querySelector('.v3-body');\
             "    const g = window.V5 && V5.gateInfo ? V5.gateInfo(s.id) : null, ok = !g, body = s.querySelector('.v3-body'), lk = s.querySelector('.v3-lock');\n    if (g) { lk.querySelector('p').textContent = g.msg; lk.querySelector('button').textContent = g.btn; lk.dataset.go = g.go; }\n    lk.hidden = ok; if (body) body.hidden = !ok;", '스텝별 잠금')
 html = sub1(html, "if (d > 0 && !(sc.dataset.need === 'data' && !loaded()))", "if (d > 0 && !(sc.dataset.need === 'data' && !loaded(sc.id)))", '다음 버튼 완료 표시')
 html = sub1(html, "lk.innerHTML = '<p>이 스텝은 내 실습 데이터 파일을 연 뒤에 열립니다. STEP 5-1에서 받은 파일을 먼저 여십시오.</p><button type=\"button\" class=\"primary\">STEP 5-1로 가기</button>';\n      lk.querySelector('button').addEventListener('click', () => go('s-5-1'));",
-            "lk.innerHTML = '<p>이 스텝은 PART 5에서 계산 결과를 확인해 확정한 뒤에 열립니다.</p><button type=\"button\" class=\"primary\">STEP 5-6으로 가기</button>';\n      lk.querySelector('button').addEventListener('click', () => go(lk.dataset.go || 's-5-2'));", 'lock 문구')
+            "lk.innerHTML = '<p>이 스텝은 STEP 5-6에서 사수에게 보낼 보고 메모를 저장한 뒤에 열립니다.</p><button type=\"button\" class=\"primary\">STEP 5-6으로 가기</button>';\n      lk.querySelector('button').addEventListener('click', () => go(lk.dataset.go || 's-5-2'));", 'lock 문구')
 html = sub1(html, "window.V3 = { go, cur: () => cur, steps, onShow(id, f) { (hooks[id] = hooks[id] || []).push(f); }, loaded };",
             "window.V3 = { go, cur: () => cur, steps, onShow(id, f) { (hooks[id] = hooks[id] || []).push(f); }, loaded, refresh() { const s = document.getElementById(cur); if (s) lock(s); paint(); }, markDone(id) { done.add(id); ls.set('ovl3-done', JSON.stringify([...done])); paint(); } };", 'V3 공개 함수')
 html = sub1(html, "'Overlay 보정 원리와 방법', '내 데이터와 AI 계산', '사건 풀기'", "'Overlay 보정 원리와 방법', '사건 자료와 AI 계산', '사건 풀기'", 'PART 이름')
@@ -101,8 +101,7 @@ case = json.dumps(json.loads(rd('case-OVL-7F3K2.json')), ensure_ascii=False, sep
 pre = json.dumps(json.loads(rd('case-OVL-7F3K2.pre.json')), ensure_ascii=False, separators=(',', ':'))
 sample = (SRC / 'sample-state.json')
 sample_js = ('window.V5SAMPLE = ' + json.dumps(json.loads(sample.read_text(encoding='utf8')), ensure_ascii=False, separators=(',', ':')) + ';\n') if sample.exists() else ''
-rec = json.dumps(json.loads(rd('p5-recordings.json')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-core = '<script>\nwindow.V5CASE = ' + case + ';\nwindow.V5PRE = ' + pre + ';\nwindow.V5REC = ' + rec + ';\n' + sample_js + '</script>\n<script>\n' + rd('js/v5-core.js') + '\n</script>\n'
+core = '<script>\nwindow.V5CASE = ' + case + ';\nwindow.V5PRE = ' + pre + ';\n' + sample_js + '</script>\n<script>\n' + rd('js/v5-core.js') + '\n</script>\n'
 nav_at = html.index('<script>\n// v3 단계형 화면: 목차')
 html = html[:nav_at] + core + html[nav_at:]
 tail = ''.join('<script>\n' + rd(f'js/{f}.js') + '\n</script>\n' for f in ['v5-viz', 'v5-ai', 'v5-board', 'v5-p5', 'v5-p6', 'v5-p7', 'v5-p8', 'v5-rec', 'v5-boot'])

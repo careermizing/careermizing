@@ -7,7 +7,7 @@
   const SKEY = 'ovl5:' + C.code + ':' + C.fp;
   const blank = () => ({
     v: 3, seq: 0, log: [], chat: [], board: [],
-    p5: { v: 2, runs: [], sel: { lot: 1, chuck: 1, k: 'K3' }, view: {}, open: {}, notes: [], mock: 'ok', busy: null, adopted: null, skip: false, memo: '', tests: {}, tries: [] },
+    p5: { v: 3, runs: [], slots: { A: {}, B: {}, C: {} }, loaded: {}, cmp: {}, interp: {}, report: {}, sel: { lot: 1, chuck: 1, k: 'K2', view: 'meas', axis: 'X' }, busy: null, adopted: null, skip: false, memo: '', tests: {}, tries: [] },
     p6: { hypo: null, cuts: {}, excl: {}, vic: '', conf: 0, attempts: [], pred: null, runs: [], final: null, reflect: '', report: null, hints: 0 },
     p7: { exps: [], hyp: '', pick: null, valid: [], interp: { gap: '', limit: '', rsd: '' }, done: false },
     p8: { pt: {}, qa: {}, submitted: null }
@@ -164,7 +164,7 @@
   function gateInfo(id) {
     if (S.p5.skip) return null;
     const sec = id ? document.getElementById(id) : null; if (id && (!sec || sec.dataset.need !== 'data')) return null;
-    if (!(S.p5.adopted && S.p5.adopted.ok)) return { msg: '이 스텝은 PART 5에서 A, B, C 계산 결과를 확인해 채택하고, STEP 5-6에서 PART 6에 넘길 결과로 확정한 뒤에 열립니다.', btn: 'STEP 5-6으로 가기', go: 's-5-6' };
+    if (!(S.p5.adopted && S.p5.adopted.ok)) return { msg: '이 스텝은 PART 5에서 A, B, C 결과를 시뮬레이션에서 읽고, STEP 5-6에서 사수에게 보낼 보고 메모를 저장한 뒤에 열립니다.', btn: 'STEP 5-6으로 가기', go: 's-5-6' };
     if (!id) return null;
     if (/^s-6-[2-7]$/.test(id) && !S.p6.hypo) return { msg: '이 스텝은 STEP 6-1에서 첫 가설을 남긴 뒤에 열립니다. 자료를 보기 전의 생각을 먼저 남겨 두어야, 조사 뒤에 무엇이 생각을 바꿨는지 돌아볼 수 있습니다.', btn: 'STEP 6-1로 가기', go: 's-6-1' };
     if (id === 's-6-7' && !S.p6.final) return { msg: '이 스텝은 STEP 6-5에서 판정을 최종 확정한 뒤에 열립니다. 보고는 확정한 판정을 바탕으로 씁니다.', btn: 'STEP 6-5로 가기', go: 's-6-5' };

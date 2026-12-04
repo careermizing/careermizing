@@ -6,8 +6,8 @@
   const P = () => V.S.p8;
   const status = (id, msg, bad) => { const e = $(id); if (!e) return; e.textContent = msg || ''; e.classList.toggle('bad', !!bad); };
   const NF = C.nLots + C.nFut;
-  const ITEMS = [['1', '문제 정의', '어느 Lot부터 몇 개 Lot이 기준을 넘었는지 숫자로 적어 보세요.'], ['2', '원인 분석', '변화가 시작된 Lot, 바뀐 K와 크기, 직전 이벤트를 넣어 보세요.'], ['3', '확인 방법', 'AI 계산을 어떤 예제로 검증했는지, 어떤 자료로 원인을 가렸는지 적어 보세요.'], ['4', '조치', '참조를 어떻게 바꿨고 spec in이 몇 Lot에서 몇 Lot이 됐는지 적어 보세요.'], ['5', '재발 방지', '누구에게 무엇을 요청하는지, 보정 모델 점수가 얼마에서 얼마가 됐는지 적어 보세요.']];
-  const QA = ['변화가 시작된 Lot을 어떻게 찾았습니까? 측정값이 아니라 보정 전 오차를 본 이유는 무엇입니까?', '그 이벤트를 원인으로 본 근거는 무엇이고, 원인이 아니라고 본 이벤트는 왜 뺐습니까?', '그 웨이퍼만의 이상이라고 판단한 근거는 무엇이고, 장비 변화와 어떻게 구분했습니까?', '참조를 끊거나 빼지 않았다면 어떤 Lot이 어떻게 됐습니까?', 'AI 결과를 어떻게 검증했고, AI가 틀린 곳은 어디였습니까?', '보정 모델이 학습 데이터에서 줄인 폭과 검증 데이터에서 줄인 폭은 각각 얼마였고, 차이가 난 이유는 무엇입니까?', '같은 일이 되풀이되지 않게 하려면 누구에게 무엇을 요청하겠습니까?'];
+  const ITEMS = [['1', '문제 정의', '어느 Lot부터 몇 개 Lot이 기준을 넘었는지 숫자로 적어 보세요.'], ['2', '원인 분석', '변화가 시작된 Lot, 바뀐 K와 크기, 직전 이벤트를 넣어 보세요.'], ['3', '확인 방법', 'AI에게 어떤 조건으로 계산을 맡겼는지, 어떤 자료로 원인을 가렸는지 적어 보세요.'], ['4', '조치', '참조를 어떻게 바꿨고 spec in이 몇 Lot에서 몇 Lot이 됐는지 적어 보세요.'], ['5', '재발 방지', '누구에게 무엇을 요청하는지, 보정 모델 점수가 얼마에서 얼마가 됐는지 적어 보세요.']];
+  const QA = ['변화가 시작된 Lot을 어떻게 찾았습니까? 측정값이 아니라 보정 전 오차를 본 이유는 무엇입니까?', '그 이벤트를 원인으로 본 근거는 무엇이고, 원인이 아니라고 본 이벤트는 왜 뺐습니까?', '그 웨이퍼만의 이상이라고 판단한 근거는 무엇이고, 장비 변화와 어떻게 구분했습니까?', '참조를 끊거나 빼지 않았다면 어떤 Lot이 어떻게 됐습니까?', 'AI에게 계산을 맡길 때 어떤 조건을 직접 정해 줬고, 결과가 요청대로 나왔는지 무엇으로 확인했습니까?', '보정 모델이 학습 데이터에서 줄인 폭과 검증 데이터에서 줄인 폭은 각각 얼마였고, 차이가 난 이유는 무엇입니까?', '같은 일이 되풀이되지 않게 하려면 누구에게 무엇을 요청하겠습니까?'];
   const numsIn = t => (String(t || '').match(/[-−]?\d+(?:\.\d+)?/g) || []).map(x => parseFloat(x.replace('−', '-')));
   const finalAtt = () => { const p = V.S.p6; return p.final ? p.attempts.find(a => a.no === p.final.att) : p.attempts[p.attempts.length - 1] || null; };
 
@@ -18,9 +18,9 @@
     out.push(['사건', [`측정된 ${C.nLots} Lot 가운데 spec out ${bad.length}개 (${bad.map(LN).join(', ')})`, '관리 기준: 웨이퍼마다 X, Y 각각 3sig 8 nm, |avr| 3 nm']]);
     const p5 = S.p5;
     if (p5.adopted && p5.adopted.ok) {
-      const rs = p5.runs || [], ad = V.p5.STS.map(s => V.p5.adoptedOf(s)).filter(Boolean);
-      out.push(['AI 계산 확인 (PART 5)', [`A, B, C 계산을 AI에게 요청해 ${rs.length}번 실행, 기준 계산과 달랐던 실행 ${rs.filter(r => r.mis).length}번`, `채택한 결과 ${ad.map(r => r.id).join(', ') || '없음'}, 핵심 확인을 한 단계 ${ad.filter(r => r.act).length}개`].concat(p5.memo ? ['내 메모: ' + p5.memo] : [])]);
-    } else out.push(['AI 계산 확인 (PART 5)', ['아직 확정하지 않음 (STEP 5-6)']]);
+      const rs = p5.runs || [], rp = p5.report || {};
+      out.push(['AI 계산과 내 해석 (PART 5)', [`A, B, C 계산을 AI에게 ${rs.length}번 요청, 그중 모범 요청문과 조건이 달랐던 요청 ${rs.filter(r => r.mis).length}번`].concat(V.p5.STS.filter(s => (p5.interp || {})[s]).map(s => `${s} 해석: ${p5.interp[s]}`)).concat(rp.sum ? ['사수 보고 요약: ' + rp.sum] : [])]);
+    } else out.push(['AI 계산과 내 해석 (PART 5)', ['아직 보고 메모를 저장하지 않음 (STEP 5-6)']]);
     if (a) {
       const li = a.rule.cuts.map(n => `${LN(n)}부터 참조 초기화. 원인: ${a.cuts[n].cause || '적지 않음'}. 바뀐 성분: ${a.cuts[n].comp || '적지 않음'}. 이유: ${a.cuts[n].why}`).concat(a.rule.excl.map(n => `${LN(n)} 척 ${a.excl[n].chuck} 웨이퍼 이상, 참조 제외. 이유: ${a.excl[n].why}`));
       if (a.vic) li.push('이상 자재 뒤 Lot이 넘은 이유: ' + a.vic);
@@ -53,7 +53,7 @@
   // 답안 점검: 형식(숫자, 필요한 내용)과 내 기록과 어긋나는 곳만 본다. 내용이 옳은지는 판단하지 않는다.
   function reviewLines() {
     const pt = P().pt, known = knownNums(), near = v => known.some(k => Math.abs(k - v) < 0.051 || Math.abs(Math.abs(k) - Math.abs(v)) < 0.051), a = finalAtt(), S = V.S;
-    const need = { 2: [[/lot\s*\d/i, '변화가 시작된 Lot'], [/k\s*[1-6]/i, '바뀐 K'], [/t\d|이벤트|작업|교체|교정|정비/i, '직전 이벤트']], 3: [[/예제|검증|확인/, 'AI 계산을 검증한 방법'], [/추세|지도|이미지|rsd|보정\s*전/i, '원인을 가린 자료']], 4: [[/참조|초기화|제외/, '참조를 어떻게 바꿨는지'], [/\/\s*13|spec\s*in|spec\s*out/i, '다시 돌려본 결과']], 5: [[/요청|공유|확인/, '누구에게 무엇을 요청하는지']] };
+    const need = { 2: [[/lot\s*\d/i, '변화가 시작된 Lot'], [/k\s*[1-6]/i, '바뀐 K'], [/t\d|이벤트|작업|교체|교정|정비/i, '직전 이벤트']], 3: [[/조건|요청문|검증|확인/, 'AI에게 계산을 맡긴 조건과 확인 방법'], [/추세|지도|이미지|rsd|보정\s*전/i, '원인을 가린 자료']], 4: [[/참조|초기화|제외/, '참조를 어떻게 바꿨는지'], [/\/\s*13|spec\s*in|spec\s*out/i, '다시 돌려본 결과']], 5: [[/요청|공유|확인/, '누구에게 무엇을 요청하는지']] };
     const bad = C.lots.filter(l => !l.pass).length, run = a && S.p6.runs.find(x => x.att === a.no), basePass = V.replay({ cuts: [], excl: [] }).pass;
     const cross = (i, t) => { const o = [];
       if (i === '1') { const ns = (t.match(/(\d+)\s*개/g) || []).map(x => parseInt(x, 10)).filter(n => [bad, C.nLots, NF, C.nFut, C.nLots - bad].indexOf(n) < 0); if (ns.length) o.push(`기록에서 spec out된 Lot은 ${bad}개입니다. 답안의 ${ns[0]}개가 무엇을 센 것인지 확인해 보세요.`); }
@@ -90,7 +90,7 @@
     if (k === 1) return a && a.rule.cuts.length ? `내가 원인으로 적은 것은 ${a.rule.cuts.map(n => `${LN(n)}: “${a.cuts[n].cause || '적지 않음'}”`).join(', ')}입니다. 이벤트 기록의 나머지 작업을 왜 뺐는지도 준비하세요.` : '';
     if (k === 2) return a && a.rule.excl.length ? `내가 이상 자재로 본 것은 ${a.rule.excl.map(n => `${LN(n)} 척 ${a.excl[n].chuck}`).join(', ')}입니다.` : a ? '내 최종 판정에는 이상 자재가 없습니다. 왜 없다고 봤는지로 답해 보세요.' : '';
     if (k === 3) return r ? `기록: 그대로 두었을 때 spec in ${V.replay({ cuts: [], excl: [] }).pass}/${NF}, 내 설정으로 다시 돌렸을 때 ${r.pass}/${NF}.` : '';
-    if (k === 4) { const p5 = S.p5; if (!(p5.adopted && p5.adopted.ok)) return ''; const rs = p5.runs || []; return `기록: AI에게 계산을 ${rs.length}번 요청했고, 그중 기준 계산과 달랐던 실행은 ${rs.filter(r => r.mis).length}번이었습니다. 무엇으로 계산이 맞다고 확인했는지(가상 데이터 테스트, 제외한 점의 잔차, 더하기 식)를 STEP 5-3~5-5에서 다시 보세요.`; }
+    if (k === 4) { const p5 = S.p5; if (!(p5.adopted && p5.adopted.ok)) return ''; const rs = p5.runs || []; return `기록: AI에게 계산을 ${rs.length}번 요청했고, 그중 모범 요청문과 조건이 달랐던 요청은 ${rs.filter(r => r.mis).length}번이었습니다. 어떤 조건을 직접 적었고, 조건이 달랐을 때 결과가 어떻게 달라졌는지를 STEP 5-3~5-5의 ‘모범 요청문과 견주기’에서 다시 보세요.`; }
     if (k === 5) return v && V.p7 ? `기록: 학습 ${fx(V.p7.base().train, 2)} → ${fx(v.train, 2)} nm, 검증 ${fx(v.baseValid, 2)} → ${fx(v.valid, 2)} nm.` : '';
     if (k === 6) return S.p6.report && S.p6.report.reqs.length ? `사수 보고에서 요청한 것은 ${S.p6.report.reqs.map(x => x.to).join(', ')}입니다.` : '';
     return '';
@@ -117,7 +117,7 @@
   // ---------- 제출 ----------
   function checks() {
     const S = V.S, pt = P().pt;
-    return [['PART 5에서 A, B, C 계산 결과를 확인해 확정했다', !!(S.p5.adopted && S.p5.adopted.ok), false], ['PART 6에서 판정을 최종 확정했다', !!S.p6.final, true], ['사수 보고를 보내고 되물음에 답했다', !!(S.p6.report && S.p6.report.a), false], ['PART 7에서 검증하고 해석을 남겼다', !!S.p7.done, false], ['PT 답안 다섯 항목을 모두 썼다 (항목마다 30자 이상)', ITEMS.every(([i]) => !V.textIssue(pt[i], 30)), true]];
+    return [['PART 5에서 A, B, C 결과를 읽고 사수 보고 메모를 저장했다', !!(S.p5.adopted && S.p5.adopted.ok), false], ['PART 6에서 판정을 최종 확정했다', !!S.p6.final, true], ['사수 보고를 보내고 되물음에 답했다', !!(S.p6.report && S.p6.report.a), false], ['PART 7에서 검증하고 해석을 남겼다', !!S.p7.done, false], ['PT 답안 다섯 항목을 모두 썼다 (항목마다 30자 이상)', ITEMS.every(([i]) => !V.textIssue(pt[i], 30)), true]];
   }
   function drawSubmit() {
     const box = $('v5-sub-out'); if (!box) return; const S = V.S, sub = P().submitted, ck = checks();
@@ -127,7 +127,7 @@
     const a = finalAtt(), r = a && S.p6.runs.find(x => x.att === a.no), rows = a ? V.p6.judge(a).filter(x => !x.sub) : [], cnt = t => S.log.filter(e => e.type === t).length, v = V.p7 ? V.p7.finalV() : null;
     const stat = [['행동 기록', S.log.length + '건'], ['AI에게 요청', cnt('ai_ask') + '번'], ['담은 근거', S.board.length + '건'], ['판정 확정', S.p6.attempts.length + '번'], ['보정 모델 실험', S.p7.exps.length + '건'], ['검증', S.p7.valid.length + '번']];
     const tb = [['사건', `${C.code} · ${new Date(sub.t).toLocaleString('ko-KR')} 제출`],
-      ['AI 계산 확인', S.p5.adopted && S.p5.adopted.ok ? `${S.p5.adopted.ver} 채택. 실행 ${(S.p5.runs || []).length}번, 핵심 확인 ${cnt('p5_check')}번, 요청문 열람 ${cnt('p5_prompt_view')}번` : '확정하지 않고 진행'],
+      ['AI 계산 확인', S.p5.adopted && S.p5.adopted.ok ? `${S.p5.adopted.ver}. 요청 ${(S.p5.runs || []).length}번, 모범 요청문과 견줘 봄 ${cnt('p5_compare')}번, 해석 ${cnt('p5_interp')}번` : '보고 메모 없이 진행'],
       ['처음 가설', S.p6.hypo ? S.p6.hypo.text : '남기지 않음'],
       ['최종 판정', a ? V.p6.ruleText(a.rule) + ` (확신: ${V.p6.CONF[a.conf]})` : '없음'],
       ['다시 돌려본 결과', r ? `spec in ${r.pass}/${NF}. 첫 예측에서 실제와 달랐던 Lot ${S.p6.runs[0].miss.length}개` : '없음'],
