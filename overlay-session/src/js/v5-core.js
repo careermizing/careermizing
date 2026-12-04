@@ -33,6 +33,16 @@
   const LN = n => 'Lot' + n, TN = n => 'T' + (n - 1);
   // 숫자로 끝나는 말 뒤의 조사 (Lot3은 / Lot5는): 끝자리를 읽었을 때 받침이 있는지로 고른다
   const jo = (n, a, b) => ([1, 1, 0, 1, 0, 0, 1, 1, 1, 0][Math.abs(+n) % 10] ? a : b);
+  // 받침에 따라 조사를 고른다 (‘자료’는 / ‘판정’은)
+  const joK = (w, a, b) => { const s = String(w || '').replace(/[^0-9A-Za-z가-힣]+$/, ''), c = s.charCodeAt(s.length - 1); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 ? a : b; if (/\d$/.test(s)) return jo(+s.slice(-1), a, b); return /[lmnr]$/i.test(s) ? a : b; };
+  // 적은 글이 뜻이 통하는 문장인지 본다. 통과하면 null, 아니면 이유를 돌려준다. (내용이 맞는지는 보지 않는다)
+  function textIssue(t, min) {
+    t = String(t || '').trim(); min = min || 10;
+    if (t.length < min) return '한 문장 이상 적어 주세요.';
+    const syl = (t.match(/[가-힣]/g) || []).length, jamo = (t.match(/[ㄱ-ㅎㅏ-ㅣ]/g) || []).length, toks = t.split(/\s+/).filter(Boolean);
+    const bad = syl < 4 || jamo > syl / 2 || new Set(t.replace(/\s/g, '')).size < 5 || toks.length < 2 || new Set(toks).size < Math.min(2, toks.length) || /(.)\1{5,}/.test(t) || /(.{2,6})\1{3,}/.test(t.replace(/\s/g, ''));
+    return bad ? '뜻이 통하는 문장으로 적어 주세요. 이 글은 기록으로 남아 현직자가 읽습니다.' : null;
+  }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const COMP = { K1: '병진', K2: '병진', K3: '배율', K4: '배율', K5: '회전·직교도', K6: '회전·직교도' };
 
@@ -150,12 +160,23 @@
 
   // v4의 객관식 확인 문제 가운데 새로 만든 실습 스텝의 것은 뺀다(실습 스텝은 고르는 문제를 쓰지 않는다). 개념 스텝의 것은 그대로 둔다.
   if (window.V3_QUIZ) ['s-0-2', 's-5-1', 's-5-2', 's-5-3', 's-5-4', 's-5-5', 's-5-6', 's-6-1', 's-6-2', 's-6-3', 's-6-4', 's-6-5', 's-6-6', 's-6-7', 's-7-4', 's-7-5', 's-8-2', 's-8-3'].forEach(k => { delete window.V3_QUIZ[k]; });
-  const gateOpen = () => !!(S.p5.adopted && S.p5.adopted.ok) || !!S.p5.skip;
+  // 스텝 잠금: 앞에서 남겨야 할 것을 남기지 않으면 뒤 스텝이 열리지 않는다. 열려 있으면 null.
+  function gateInfo(id) {
+    if (S.p5.skip) return null;
+    const sec = id ? document.getElementById(id) : null; if (id && (!sec || sec.dataset.need !== 'data')) return null;
+    if (!(S.p5.adopted && S.p5.adopted.ok)) return { msg: '이 스텝은 PART 5에서 AI 계산 결과를 검증해 채택한 뒤에 열립니다.', btn: 'STEP 5-2로 가기', go: 's-5-2' };
+    if (!id) return null;
+    if (/^s-6-[2-7]$/.test(id) && !S.p6.hypo) return { msg: '이 스텝은 STEP 6-1에서 첫 가설을 남긴 뒤에 열립니다. 자료를 보기 전의 생각을 먼저 남겨 두어야, 조사 뒤에 무엇이 생각을 바꿨는지 돌아볼 수 있습니다.', btn: 'STEP 6-1로 가기', go: 's-6-1' };
+    if (id === 's-6-7' && !S.p6.final) return { msg: '이 스텝은 STEP 6-5에서 판정을 최종 확정한 뒤에 열립니다. 보고는 확정한 판정을 바탕으로 씁니다.', btn: 'STEP 6-5로 가기', go: 's-6-5' };
+    if (/^s-(7-[45]|8-[23])$/.test(id) && !S.p6.final) return { msg: '이 스텝은 PART 6에서 사건 판정을 최종 확정한 뒤에 열립니다. 여기서 쓰는 숫자와 해석이 그 판정에서 나옵니다.', btn: S.p6.hypo ? 'STEP 6-4로 가기' : 'STEP 6-1로 가기', go: S.p6.hypo ? 's-6-4' : 's-6-1' };
+    return null;
+  }
+  const gateOpen = id => !gateInfo(id);
   window.V5 = {
     O, C, KEYS, get S() { return S; }, save, flush, log, on: f => subs.push(f), emit, cur,
-    edge, unit, dec, fx, LN, TN, jo, esc, COMP, key, replay, passStr,
+    edge, unit, dec, fx, LN, TN, jo, joK, textIssue, esc, COMP, key, replay, passStr,
     COND_DEF, COND_OK, condOf, calcLot, calcAll, truthAll, diffAll, COLS, cell, TOL, tests,
-    gateOpen, skipGate() { S.p5.skip = true; log('gate_skip', {}); if (window.V3) V3.refresh(); emit('gate'); },
+    gateOpen, gateInfo, skipGate() { S.p5.skip = true; log('gate_skip', {}); if (window.V3) V3.refresh(); emit('gate'); },
     reset() { S = blank(); flush(); try { localStorage.removeItem('ovl5-step'); localStorage.removeItem('ovl5-done'); } catch (e) { } location.hash = ''; location.reload(); },
     load(obj) { S = obj; flush(); location.reload(); }
   };

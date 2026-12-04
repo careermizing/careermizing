@@ -83,7 +83,7 @@
     const tot = d.map(r => Math.max(Math.abs(r[0]) + Math.abs(r[2]) + Math.abs(r[4]), Math.abs(r[1]) + Math.abs(r[3]) + Math.abs(r[5])));
     const ser = [{ name: '직전 Lot 대비 변화량', color: css('--arrow'), values: tot }];
     const head = '<tr><th>Lot</th>' + KEYS.map(k => `<th class="n">Δraw${k}</th>`).join('') + '</tr>';
-    const rows = ls.map((l, i) => `<tr data-lot="${l.n}"><td>${l.id}</td>` + d[i].map(v => `<td class="n${Math.abs(v) > 6 ? ' hot' : ''}">${fx(v, 1)}</td>`).join('') + '</tr>').join('');
+    const rows = ls.map((l, i) => `<tr data-lot="${l.n}"><td>${l.id}</td>` + d[i].map(v => `<td class="n">${fx(v, 1)}</td>`).join('') + '</tr>').join('');
     return { title: '직전 Lot 대비 보정 전 오차 변화량', kind: '변화량',
       html: `<div class="v5-chs n1"><div class="v5-ch"><h5>변화량 <small>(가장자리 135 mm에서의 어긋남으로 환산, nm)</small></h5>${chartSvg({ labels: ls.map(l => l.id), lotNos: ls.map(l => l.n), series: ser, zero: true, markers: markers(ls), d: 1 })}</div></div><div class="v5-tw"><table class="v5-t"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="v5-cap">성분마다 단위가 달라, 모두 가장자리에서의 nm로 바꿔 견줍니다. Lot1은 화면 밖 직전 Lot과 견준 값입니다.</p>`, mark: 'lot' };
   }
@@ -108,14 +108,26 @@
     return { title: '관리 기준 판정 (Lot1~Lot10)', kind: '기준 판정', html: `<div class="v5-tw"><table class="v5-t spec"><thead><tr><th>Lot</th><th>척 1 웨이퍼</th><th>척 2 웨이퍼</th><th>Lot 판정</th></tr></thead><tbody>${rows}</tbody></table></div><p class="v5-cap">웨이퍼마다 X, Y 각각 3sig 8 nm, |avr| 3 nm가 기준입니다. 한 장이라도 넘으면 그 Lot은 spec out입니다.</p>`, mark: 'lot' };
   }
   // ---- 웨이퍼 이미지 (v4와 같은 그림) ----
+  let DEC = null;
+  function decoys() {
+    if (DEC) return DEC; DEC = {};
+    const K = V.key(), ok = C.lots.filter(l => K.excl.indexOf(l.n) < 0 && K.cuts.indexOf(l.n) < 0).map(l => l.n);
+    let h = 0; for (const c of String(C.code)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    if (ok.length >= 2) { const a = ok[h % ok.length], rest = ok.filter(n => Math.abs(n - a) > 1), b = rest.length ? rest[(h >>> 3) % rest.length] : null;
+      DEC[a + '-' + (1 + (h & 1))] = { x: -62 + (h % 30), y: 48 - (h % 25), rx: 30, ry: 21 };
+      if (b != null) DEC[b + '-' + (2 - ((h >> 1) & 1))] = { x: 55 - (h % 20), y: -58 + (h % 22), rx: 26, ry: 34 }; }
+    return DEC;
+  }
   function waferSvg(l, ch, tag) {
     const img = l.img[ch], R = 150, id = 'v5w' + (++uid), hue = 198 + img.tone * 6, lt = 78 + img.tone * 3;
     let s = `<svg viewBox="-160 -160 320 320" role="img" aria-label="${l.id} 척 ${ch} 웨이퍼 이미지"><defs>
       <radialGradient id="${id}g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="hsl(${hue},75%,${lt + 8}%)"/><stop offset="1" stop-color="hsl(${hue + 4},62%,${lt - 6}%)"/></radialGradient>
       <radialGradient id="${id}d" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="hsla(222,78%,22%,.95)"/><stop offset=".45" stop-color="hsla(220,70%,30%,.75)"/><stop offset=".8" stop-color="hsla(215,60%,45%,.25)"/><stop offset="1" stop-color="hsla(210,60%,55%,0)"/></radialGradient>
+      <radialGradient id="${id}e" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="hsla(205,45%,48%,.42)"/><stop offset=".6" stop-color="hsla(205,45%,55%,.22)"/><stop offset="1" stop-color="hsla(205,50%,60%,0)"/></radialGradient>
       <clipPath id="${id}c"><circle r="${R}"/></clipPath></defs>
       <circle r="${R}" fill="url(#${id}g)" stroke="hsl(${hue},40%,45%)" stroke-width="1.5"/><g clip-path="url(#${id}c)">`;
     (img.spots || []).forEach(q => { s += `<ellipse cx="${q.x}" cy="${-q.y}" rx="${q.rx}" ry="${q.ry}" fill="url(#${id}d)"/>`; });
+    { const q = decoys()[l.n + '-' + ch]; if (q && !(img.spots || []).length) s += `<ellipse cx="${q.x}" cy="${-q.y}" rx="${q.rx}" ry="${q.ry}" fill="url(#${id}e)"/>`; }
     for (let x = -13 - 26 * 6; x <= 150; x += 26) for (let y = -16.5 - 33 * 5; y <= 150; y += 33) {
       if (Math.hypot(Math.max(Math.abs(x), Math.abs(x + 26)), Math.max(Math.abs(y), Math.abs(y + 33))) > 205) continue;
       s += `<rect x="${x}" y="${-y - 33}" width="26" height="33" fill="none" stroke="hsla(${hue},45%,35%,.35)" stroke-width=".6"/>`;
@@ -125,7 +137,7 @@
   function img(spec) {
     const ls = lots(spec), chs = spec.chuck ? [spec.chuck] : [1, 2];
     const body = chs.map(w => `<div class="v5-gal-h">척 ${w} (C${w}) 진행 웨이퍼</div><div class="v5-gal">${ls.map(l => `<button type="button" class="v5-wf" data-wf="${l.n}-${w}">${waferSvg(l, w)}<span>${l.id}</span></button>`).join('')}</div>`).join('');
-    return { title: `웨이퍼 이미지 (${chs.map(w => '척 ' + w).join(', ')}${spec.lots && spec.lots.length ? ', ' + ls.map(l => l.id).join(' ') : ''})`, kind: '웨이퍼 이미지', html: body + '<p class="v5-cap">측정이 끝난 웨이퍼의 이미지입니다. 아래쪽 반원은 노치입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>', mark: 'wf', zoom: true };
+    return { title: `웨이퍼 이미지 (${chs.map(w => '척 ' + w).join(', ')}${spec.lots && spec.lots.length ? ', ' + ls.map(l => l.id).join(' ') : ''})`, kind: '웨이퍼 이미지', html: body + '<p class="v5-cap">측정이 끝난 웨이퍼의 이미지입니다. 아래쪽 반원은 노치입니다. 이미지를 누르면 크게 볼 수 있습니다. 겉으로 보이는 자국이 모두 Overlay에 영향을 주는 것은 아니니, 같은 웨이퍼의 rsd와 잔차 지도를 함께 확인하세요.</p>', mark: 'wf', zoom: true };
   }
   // ---- 화살표 지도 ----
   function map(spec) {
@@ -177,5 +189,5 @@
     V.log('view_zoom', { wafer: key });
   }
   const titleOf = spec => (KIND[spec.kind] ? KIND[spec.kind](spec).title : '자료');
-  V.viz = { M, card, titleOf, chartSvg, waferSvg, css, RED };
+  V.viz = { M, card, titleOf, chartSvg, waferSvg, css, RED, decoys };
 })();

@@ -44,6 +44,8 @@ keep_sub('s-7-3', "<td>10 Lot, 웨이퍼 20장</td><td>아래 학습 CSV</td>", 
 keep_sub('s-7-3', "<td>40 Lot, 웨이퍼 80장</td><td>아래 학습 CSV</td>", "<td>40 Lot, 웨이퍼 80장</td><td>AI가 학습 점수 계산에 씁니다</td>")
 keep_sub('s-7-3', "<td>아래 '검증하기' (3회)</td>", "<td>STEP 7-5의 검증하기 (3회)</td>")
 keep_sub('s-7-3', "<th>어디에</th>", "<th>어디에 쓰나</th>")
+keep_sub('s-7-3', "<td>내 실습 데이터(위에서 분석한 10 Lot)</td>", "<td>내 사건 데이터(PART 6에서 분석한 10 Lot)</td>")
+keep_sub('s-7-3', "<td>모든 학생에게 같은 고정 데이터. 같은 레이어의 다른 기간으로, 이벤트가 더 드문드문 섞여 있습니다.</td>", "<td>고정 데이터. 같은 레이어의 다른 기간으로, 이벤트가 더 드문드문 섞여 있습니다.</td>")
 keep_sub('s-7-1', "이번 AI 과제입니다.</b> 보정 모델의 설정값을 베이지안 최적화로 찾습니다.", "이번 AI 과제입니다.</b> 보정 모델의 설정값을 실험으로 찾습니다.")
 keep_sub('s-8-4', "AI가 보정 전 오차를 보정값을 빼서 구한 것을 페이지 대조로 찾아 고쳤다", "AI가 보정 전 오차를 보정값을 빼서 구한 것을 답을 아는 예제로 찾아 고쳤다")
 keep_sub('s-8-4', "STEP 5-6에 적은 내용이 그대로 재료가 됩니다.", "STEP 5-4의 AI 검증 기록이 그대로 재료가 됩니다.")
@@ -64,12 +66,17 @@ html = html[:m.start()] + html[m.end():]
 
 # ---- 4. 목차/잠금 스크립트 고치기 ----
 html = sub1(html, "const loaded = () => { const b = document.getElementById('p2-body'); return !!b && !b.hidden; };",
-            "const loaded = () => !!(window.V5 && V5.gateOpen && V5.gateOpen());", 'loaded')
+            "const loaded = id => !!(window.V5 && V5.gateOpen && V5.gateOpen(id));", 'loaded')
+html = sub1(html, "b.classList.toggle('lk', s.dataset.need === 'data' && !loaded());", "b.classList.toggle('lk', s.dataset.need === 'data' && !loaded(s.id));", '목차 잠금 표시')
+html = sub1(html, "    const ok = loaded(), body = s.querySelector('.v3-body');\n    s.querySelector('.v3-lock').hidden = ok; if (body) body.hidden = !ok;",
+            "    const g = window.V5 && V5.gateInfo ? V5.gateInfo(s.id) : null, ok = !g, body = s.querySelector('.v3-body'), lk = s.querySelector('.v3-lock');\n    if (g) { lk.querySelector('p').textContent = g.msg; lk.querySelector('button').textContent = g.btn; lk.dataset.go = g.go; }\n    lk.hidden = ok; if (body) body.hidden = !ok;", '스텝별 잠금')
+html = sub1(html, "if (d > 0 && !(sc.dataset.need === 'data' && !loaded()))", "if (d > 0 && !(sc.dataset.need === 'data' && !loaded(sc.id)))", '다음 버튼 완료 표시')
 html = sub1(html, "lk.innerHTML = '<p>이 스텝은 내 실습 데이터 파일을 연 뒤에 열립니다. STEP 5-1에서 받은 파일을 먼저 여십시오.</p><button type=\"button\" class=\"primary\">STEP 5-1로 가기</button>';\n      lk.querySelector('button').addEventListener('click', () => go('s-5-1'));",
-            "lk.innerHTML = '<p>이 스텝은 PART 5에서 AI 계산 결과를 검증해 채택한 뒤에 열립니다.</p><button type=\"button\" class=\"primary\">STEP 5-2로 가기</button><button type=\"button\" class=\"v5-skip\">검토용으로 바로 열기</button>';\n      lk.querySelector('button.primary').addEventListener('click', () => go('s-5-2'));\n      lk.querySelector('.v5-skip').addEventListener('click', () => { if (window.V5) V5.skipGate(); });", 'lock 문구')
+            "lk.innerHTML = '<p>이 스텝은 PART 5에서 AI 계산 결과를 검증해 채택한 뒤에 열립니다.</p><button type=\"button\" class=\"primary\">STEP 5-2로 가기</button>';\n      lk.querySelector('button').addEventListener('click', () => go(lk.dataset.go || 's-5-2'));", 'lock 문구')
 html = sub1(html, "window.V3 = { go, cur: () => cur, steps, onShow(id, f) { (hooks[id] = hooks[id] || []).push(f); }, loaded };",
             "window.V3 = { go, cur: () => cur, steps, onShow(id, f) { (hooks[id] = hooks[id] || []).push(f); }, loaded, refresh() { const s = document.getElementById(cur); if (s) lock(s); paint(); }, markDone(id) { done.add(id); ls.set('ovl3-done', JSON.stringify([...done])); paint(); } };", 'V3 공개 함수')
 html = sub1(html, "'Overlay 보정 원리와 방법', '내 데이터와 AI 계산', '사건 풀기'", "'Overlay 보정 원리와 방법', '사건 자료와 AI 계산', '사건 풀기'", 'PART 이름')
+html = sub1(html, "['‘' + t + '’은 현업에서 어떻게 쓰이나요?',", "['‘' + t + '’' + (window.V5 && V5.joK ? V5.joK(t, '은', '는') : '은') + ' 현업에서 어떻게 쓰이나요?',", '후속 질문 조사')
 html = html.replace("'ovl3-step'", "'ovl5-step'").replace("'ovl3-done'", "'ovl5-done'")
 
 # ---- 5. 에이전트 패널: 채팅을 실습 AI에 연결 ----

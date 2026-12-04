@@ -23,7 +23,8 @@
 <tr><td>한 가지만 바꿔 가며 비교</td><td>“N을 1부터 5까지 바꿔서 비교해 줘”, “a를 0부터 0.8까지 0.2 간격으로”</td></tr>
 <tr><td>가장 좋았던 설정에서 이어서</td><td>“가장 좋았던 설정에서 r만 4, 6, 8로 바꿔 줘”</td></tr>
 <tr><td>Lot별로 뜯어보기</td><td>“방금 설정의 Lot별 남은 오차 보여줘”, “rsd는 어떻게 됐어?”</td></tr>
-<tr><td>조합 전체 탐색</td><td>“전체 조합을 탐색해 줘” 손잡이를 하나씩 움직여 본 뒤에 쓸 수 있습니다.</td></tr>
+<tr><td>대표값 조합 탐색</td><td>“대표값 조합을 전부 탐색해 줘” 손잡이를 하나씩 직접 움직여 본 뒤에 쓸 수 있습니다.</td></tr>
+<tr><td>막혔을 때</td><td>“힌트”, “다음에 뭘 실험해야 해?” 아직 움직여 보지 않은 손잡이를 짚어 줍니다.</td></tr>
 </tbody></table></div>
 <div class="v3-key"><b>먼저 지금 시스템부터 재현합니다</b><p id="v5-x-base"></p></div>
 </div></div>
@@ -37,7 +38,7 @@
 <ul class="v5-todo" data-todo="exp"></ul>
 </div></div>
 <div class="v3-sec"><h3>03. 실험에서 읽은 것</h3><div class="v3-sec-b">
-<p>설정을 고르기 전에, 실험 결과를 내 말로 정리합니다. 숫자를 넣어 적어 보세요.</p>
+<p>설정을 고르기 전에, 실험 결과를 내 말로 정리합니다. 실험 기록의 점수를 넣어 적어 보세요. 왜 그런지는 “그 설정의 Lot별 남은 오차 보여줘”로 어느 Lot에서 달라졌는지 뜯어보면 단서가 나옵니다.</p>
 <div class="v5-form">
   <label class="v5-lab" for="v5-x-o1">N을 줄이거나 a를 키우면 점수가 어떻게 달라졌습니까? 왜 그렇다고 봅니까?</label>
   <textarea id="v5-x-o1" rows="2"></textarea>
@@ -50,30 +51,35 @@
 </div>
 </section>
 
-<section class="st" id="s-7-5" data-part="7" data-title="검증과 해석" data-goal="고른 설정이 처음 보는 데이터에서도 통하는지 검증하고, 결과를 내 말로 해석합니다." data-need="data">
+<section class="st" id="s-7-5" data-part="7" data-title="검증과 해석" data-goal="고른 설정이 처음 보는 데이터에서도 통하는지 예측하고 검증한 뒤, 학습과 검증의 차이를 데이터 구성으로 해석합니다." data-need="data">
 <div class="v3-body">
 <div class="v3-sec"><h3>01. 설정을 고르고 검증 점수 예측하기</h3><div class="v3-sec-b">
-<p>실험한 설정 가운데 하나를 내 보정 모델로 고릅니다. 검증하기 전에, 검증 점수가 얼마쯤 나올지 먼저 적습니다.</p>
+<p>학습 점수는 설정을 찾는 데 쓴 데이터에서 잰 점수입니다. 그 설정이 <strong>처음 보는 데이터에서도 같은 만큼 통하는지</strong>는 따로 확인해야 합니다. 검증 데이터는 학습에 쓰지 않은 다른 기간의 30 Lot이고, 점수와 구성 요약만 볼 수 있습니다.</p>
+<div id="v5-v-data"></div>
+<p>실험한 설정 가운데 검증할 것을 고르고, 검증하기 전에 <strong>검증 점수가 얼마쯤 나올지와 그렇게 본 이유</strong>를 먼저 적습니다. 예측을 남겨야 검증 점수가 열립니다.</p>
 <div id="v5-v-pick"></div>
 <div class="v5-form">
-  <div class="v5-row"><label class="v5-inl"><span class="v5-lab">검증 점수 예측 (nm)</span><input type="text" inputmode="decimal" id="v5-v-pred" placeholder="예) 4.8"></label>
-  <button type="button" class="primary" id="v5-v-run">검증하기</button><p class="status" id="v5-v-st"></p></div>
+  <label class="v5-inl"><span class="v5-lab">검증 점수 예측 (nm)</span><input type="text" inputmode="decimal" id="v5-v-pred" placeholder="숫자로 적기" autocomplete="off"></label>
+  <label class="v5-lab" for="v5-v-why">그렇게 예측한 이유</label>
+  <textarea id="v5-v-why" rows="2" placeholder="학습 데이터에서 줄어든 만큼 검증 데이터에서도 줄어들지, 덜 줄어들지 근거를 적어 보세요."></textarea>
+  <div class="v5-row"><button type="button" class="primary" id="v5-v-run">검증하기</button><p class="status" id="v5-v-st" aria-live="polite"></p></div>
 </div>
 <div id="v5-v-out"></div>
-<div class="note"><b>과적합 주의:</b> 학습 점수가 좋아도 검증 점수가 따라오지 않으면, 그 설정은 학습 데이터를 외운 것입니다. 검증은 세 번까지만 돌려 볼 수 있습니다. 검증 점수를 보면서 설정을 계속 바꾸면 검증 데이터에 맞추는 셈이 되기 때문입니다.</div>
+<div class="note"><b>검증은 세 번까지입니다.</b> 검증 점수를 보면서 설정을 계속 바꾸면, 검증 데이터도 설정을 고르는 데 쓴 셈이 되어 처음 보는 데이터로 확인한다는 뜻이 사라집니다. 학습 점수가 좋아진 만큼 검증 점수가 따라오지 않으면, 그 설정은 학습 데이터의 구성에 맞춰진 것입니다.</div>
 </div></div>
 <div class="v3-sec"><h3>02. 결과 해석하기</h3><div class="v3-sec-b">
-<p>해석에는 세 가지를 적습니다. 각각 숫자를 넣어 쓰세요. 필요한 숫자는 오른쪽 AI에게 요청해 뽑을 수 있습니다.</p>
+<p>세 질문에 내 기록의 숫자를 넣어 답합니다. 필요한 숫자는 오른쪽 AI에게 요청해 뽑을 수 있습니다. 예: “내 모델의 Lot별 남은 오차 보여줘”. 해석을 남기면 같은 질문에 대해 데이터가 보여 주는 숫자를 옆에 놓아 드립니다.</p>
 <div class="v5-form">
-  <label class="v5-lab" for="v5-i-gap">학습 점수와 검증 점수가 왜 다릅니까?</label>
+  <label class="v5-lab" for="v5-i-gap">1. 내 모델은 학습 데이터와 검증 데이터에서 점수를 각각 몇 nm 줄였습니까? 두 폭이 다르다면, 위 ‘세 데이터의 구성’에서 이유를 찾아 적어 보세요.</label>
   <textarea id="v5-i-gap" rows="3"></textarea>
-  <label class="v5-lab" for="v5-i-limit">최적화한 모델로도 막지 못하는 Lot은 어디이고, 왜 그렇습니까?</label>
+  <label class="v5-lab" for="v5-i-limit">2. 내 모델로도 남은 오차가 가장 큰 Lot 두 개는 어디이고 각각 몇 nm입니까? PART 6에서 내린 판정과 어떤 관계가 있습니까?</label>
   <textarea id="v5-i-limit" rows="3"></textarea>
-  <label class="v5-lab" for="v5-i-rsd">어떤 설정을 골라도 rsd가 거의 그대로인 이유는 무엇입니까?</label>
-  <textarea id="v5-i-rsd" rows="3"></textarea>
-  <div class="v5-row"><button type="button" class="primary" id="v5-i-save">해석 남기기</button><p class="status" id="v5-i-st"></p></div>
+  <label class="v5-lab" for="v5-i-risk">3. 내 모델의 설정값 가운데, 이 사건 데이터에만 맞춰졌을 위험이 가장 큰 것은 무엇입니까? 다른 데이터에서는 어떻게 달라질 수 있습니까?</label>
+  <textarea id="v5-i-risk" rows="3"></textarea>
+  <div class="v5-row"><button type="button" class="primary" id="v5-i-save">해석 남기기</button><p class="status" id="v5-i-st" aria-live="polite"></p></div>
 </div>
+<div id="v5-i-out"></div>
 </div></div>
+<aside class="v3-field"><b>현업 적용 포인트</b><p>공정 조건이나 보정 규칙을 바꿀 때 한 기간의 결과만 보고 정하지 않습니다. 그 기간에 우연히 많았던 일에 맞춰진 조건일 수 있기 때문입니다. 다른 기간, 다른 장비의 데이터로 다시 확인하고, 어떤 조건에서 효과가 줄어드는지까지 함께 보고합니다.</p></aside>
 </div>
 </section>
-

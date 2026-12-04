@@ -31,6 +31,6 @@
       if (/^s-5-/.test(s.id)) safe('p5 draw', () => V.p5.draw());
     });
   }
-  V.on(t => { if (t === 'gate' && window.V3) V3.refresh(); });
+  V.on(t => { if ((t === 'gate' || t === 'p6') && window.V3) V3.refresh(); });
   if (window.V3 && V3.refresh) V3.refresh();
 })();

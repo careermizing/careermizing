@@ -65,7 +65,7 @@
   function saveHypo() {
     const t = $('v5-hypo-t').value.trim();
     const note = $('v5-hypo-note'); note.hidden = false; note.classList.add('bad');
-    if (t.length < 10) { note.textContent = '의심되는 것과 이유를 한 문장 이상 적어 주세요.'; return; }
+    { const ti = V.textIssue(t, 12); if (ti) { note.textContent = '의심되는 것과 이유: ' + ti + ' 첫 가설은 한 번 남기면 고칠 수 없습니다.'; return; } }
     if (!hypoConf) { note.textContent = '이 가설에 대한 확신을 표시해 주세요.'; return; }
     note.classList.remove('bad');
     P().hypo = { text: t, conf: hypoConf, t: Date.now(), event: (matchEvent(t) || {}).id || null };
@@ -97,7 +97,7 @@
     const r = ruleNow();
     $('v5-rule').innerHTML = (r.cuts.length || r.excl.length) ? `<b>지금 표시한 참조 설정</b> ${esc(ruleText(r))}` : '<b>지금 표시한 참조 설정</b> 없음. 구간(T)이나 웨이퍼를 눌러 표시해 보세요.';
   }
-  const evChips = (sel, lk) => { const it = V.board.items(); return it.length ? it.map((e, i) => `<button type="button" class="v5-chip${sel.indexOf(e.id) >= 0 ? ' on' : ''}" data-evid="${e.id}" aria-pressed="${sel.indexOf(e.id) >= 0}"${lk ? ' disabled' : ''} title="${esc(e.obs || '적어 둔 관찰 없음')}">근거 ${i + 1} · ${esc(e.title)}</button>`).join('') : '<span class="v5-hint">근거 보드가 비어 있습니다. STEP 6-2, 6-3에서 자료를 담아 오세요.</span>'; };
+  const evChips = (sel, lk) => { const it = V.board.items(); return it.length ? it.map((e, i) => `<button type="button" class="v5-chip${sel.indexOf(e.id) >= 0 ? ' on' : ''}" data-evid="${e.id}" aria-pressed="${sel.indexOf(e.id) >= 0}"${lk ? ' disabled' : ''} title="${esc(e.obs || '적어 둔 관찰 없음')}">근거 ${i + 1} · ${esc(e.title)}<small>${esc(e.obs ? (e.obs.length > 34 ? e.obs.slice(0, 34) + '…' : e.obs) : '적어 둔 관찰 없음')}</small></button>`).join('') : '<span class="v5-hint">근거 보드가 비어 있습니다. STEP 6-2, 6-3에서 자료를 담아 오세요.</span>'; };
   function drawClaims() {
     const p = P(), r = ruleNow(), lk = locked(), box = $('v5-claims');
     if (!r.cuts.length && !r.excl.length) { box.innerHTML = '<p class="locked">타임라인에 표시하면 판정 카드가 여기에 생깁니다.</p>'; $('v5-vic-box').hidden = true; return; }
@@ -133,15 +133,20 @@
     const all = r.cuts.map(n => [LN(n) + ' 변곡점', p.cuts[n]]).concat(r.excl.map(n => [LN(n) + ' 이상 자재', p.excl[n]]));
     for (const [nm, c] of all) {
       if (!c.ev.length) return bad(`${nm} 판정에 근거를 한 건 이상 연결해 주세요.`);
-      if ((c.why || '').trim().length < 10) return bad(`${nm} 판정에 그렇게 본 이유를 적어 주세요.`);
+      const noObs = c.ev.map(id => V.board.get(id)).filter(e => e && !(e.obs || '').trim());
+      if (noObs.length) return bad(`${nm} 판정에 연결한 근거 ${V.board.noOf(noObs[0].id)}에 본 것이 적혀 있지 않습니다. STEP 6-2의 근거 보드에서 그 자료에서 무엇을 봤는지 한 줄 적어 주세요.`);
+      const wi = V.textIssue(c.why, 12); if (wi) return bad(`${nm} 판정의 ‘그렇게 본 이유’: ${wi}`);
     }
-    for (const n of r.cuts) if (!(p.cuts[n].comp || '').trim()) return bad(`${LN(n)} 변곡점에서 바뀐 성분을 적어 주세요.`);
-    if (r.excl.length && (p.vic || '').trim().length < 10) return bad('이상 자재 바로 뒤 Lot들이 왜 spec out됐는지 적어 주세요.');
+    for (const n of r.cuts) { const c = p.cuts[n];
+      if (!/[가-힣]{2,}|t\s*\d/i.test(c.cause || '')) return bad(`${LN(n)} 변곡점의 ‘원인으로 본 것’을 적어 주세요. 이벤트 기록의 어떤 작업인지, 기록된 작업이 없다고 보면 그렇게 적습니다.`);
+      if (!V.ai.ksIn(c.comp || '').length) return bad(`${LN(n)} 변곡점에서 바뀐 성분을 적어 주세요. K1~K6 가운데 어떤 것이 얼마나 바뀌었는지 보정 전 오차 자료에서 읽어 적습니다.`);
+      if (!/\d/.test((c.comp || '').replace(/k\s*[1-6]/gi, ''))) return bad(`${LN(n)} 변곡점에서 바뀐 크기를 숫자로 적어 주세요. 예: “K○가 약 ○○ nm 바뀜”`); }
+    if (r.excl.length) { const vi = V.textIssue(p.vic, 12); if (vi) return bad('이상 자재 바로 뒤 Lot들이 왜 spec out됐는지: ' + vi); }
     if (!p.conf) return bad('이 판정에 대한 확신을 표시해 주세요.');
     const snap = { cuts: clone(p.cuts), excl: clone(p.excl), vic: p.vic };
     if (prev) {
       if (JSON.stringify(snap) === JSON.stringify({ cuts: prev.cuts, excl: prev.excl, vic: prev.vic })) return bad('이전 판정에서 바꾼 것이 없습니다.');
-      if (($('v5-rev').value || '').trim().length < 10) return bad('이전 판정에서 무엇을 왜 바꿨는지 적어 주세요.');
+      { const ri = V.textIssue($('v5-rev').value, 12); if (ri) return bad('이전 판정에서 무엇을 왜 바꿨는지: ' + ri); }
     }
     const asks = V.S.log.filter(e => e.type === 'ai_ask' && /^s-6-/.test(e.step)).length;
     const a = Object.assign({ no: p.attempts.length + 1, t: Date.now(), rule: r, conf: p.conf, rev: prev ? $('v5-rev').value.trim() : '', evidence: V.board.items().map(e => e.id), aiAsks: asks, hints: p.hints }, snap);
@@ -168,7 +173,7 @@
   function run() {
     const p = P(), a = lastAtt(); if (!a || runOf(a) || p.final) return;
     const why = $('v5-pred-why').value.trim();
-    if (why.length < 10) return status('v5-run-st', '그 Lot들이 남는다고(또는 하나도 남지 않는다고) 본 이유를 적어 주세요.', true);
+    { const wi = V.textIssue(why, 12); if (wi) return status('v5-run-st', '그 Lot들이 남는다고(또는 하나도 남지 않는다고) 본 이유: ' + wi, true); }
     const res = V.replay(a.rule), out = V.passStr(res.lots), pred = predSel.slice().sort((x, y) => x - y);
     const actual = res.lots.filter(l => !l.pass).map(l => l.n), miss = res.lots.map(l => l.n).filter(n => (pred.indexOf(n) >= 0) !== (actual.indexOf(n) >= 0));
     p.runs.push({ att: a.no, t: Date.now(), pred, why, out, pass: res.pass, miss });
@@ -240,7 +245,7 @@
       rows.push({ item: `이상 자재 ${LN(n)}`, mine: `${LN(n)} 척 ${c.chuck} 웨이퍼`, std: '정상 자재', v: V_.over,
         why: isCut ? `${LN(n)}${V.jo(n, '은', '는')} 두 척이 같이 바뀌어 뒤 Lot까지 이어집니다. 그 웨이퍼만의 이상이 아니라 장비 쪽 변화(변곡점)입니다.`
           : vict ? `${LN(n)}의 두 장은 rsd가 ${fx(wr(n, 1), 1)}, ${fx(wr(n, 2), 1)} nm로 정상입니다. 이 Lot이 기준을 넘은 것은 앞 Lot의 이상 웨이퍼가 참조에 섞여 보정값이 틀어졌기 때문입니다.`
-          : `${LN(n)}의 두 장은 rsd가 ${fx(wr(n, 1), 1)}, ${fx(wr(n, 2), 1)} nm로 비슷하고 한 장만 튀지 않았습니다.` });
+          : `${LN(n)}의 두 장은 rsd가 ${fx(wr(n, 1), 1)}, ${fx(wr(n, 2), 1)} nm로 비슷하고 한 장만 튀지 않았습니다.` + (V.viz.decoys && V.viz.decoys()[n + '-' + c.chuck] ? ' 이미지에 옅은 자국이 보이지만 rsd와 잔차는 정상이라, Overlay에는 영향이 없는 겉모습의 차이입니다. 이미지만으로 판정하면 이런 웨이퍼를 잘못 뺍니다.' : '') });
     });
     if (K.excl.length) {
       const k = vicKind(a.vic || '');
@@ -265,7 +270,7 @@
     const ec = evidenceCheck(a);
     const firstAsk = V.S.log.filter(e => e.type === 'ai_reply' && /^s-6-/.test(e.step)), nData = firstAsk.filter(e => e.kind === 'data').length, nRef = firstAsk.filter(e => e.kind === 'refuse').length;
     $('v5-rv-evid').innerHTML = '<h4 class="v3-sub">근거 점검</h4><ul class="v5-evck">' + ec.map(e => `<li class="${e.ok ? 'ok' : 'warn'}"><b>${esc(e.name)}</b><span class="ev">${e.ev.map(x => `근거 ${V.board.noOf(x.id)} ${esc(x.title)}`).join(' · ') || '연결한 근거 없음'}</span><p>${e.msg}</p></li>`).join('') + '</ul>'
-      + `<p class="small">조사하는 동안 AI에게 자료를 ${nData}번 요청했고, 힌트는 ${Math.min(p.hints, 3)}단계까지 받았습니다.${nRef ? ` 판단을 대신 묻는 질문은 ${nRef}번 있었고 AI가 답하지 않았습니다.` : ''} 이 기록은 판정이 스스로 내린 것인지 보여 주는 자료로 함께 남습니다.</p>`;
+      + `<p class="small">조사하는 동안 AI에게 자료를 ${nData}번 요청했고, ${p.hints ? `힌트는 ${Math.min(p.hints, 3)}단계까지 받았습니다` : '힌트는 받지 않았습니다'}.${nRef ? ` 판단을 대신 묻는 질문은 ${nRef}번 있었고 AI가 답하지 않았습니다.` : ''} 이 기록은 판정이 스스로 내린 것인지 보여 주는 자료로 함께 남습니다.</p>`;
     // 결과가 같아도 판단은 다를 수 있다
     let h = '';
     if (PRE) {
@@ -302,15 +307,23 @@
       if (!/(요청|확인|공유|의뢰|부탁|문의|점검|알리|전달)/.test(s)) return;
       const tg = TARGETS.find(([re]) => re.test(s)); if (!tg) return;
       const e = matchEvent(s) || (tg[2] === '앞공정' || tg[2] === '계측' ? null : C.events.find(q => q.kind === tg[2] && myEv.indexOf(q.id) >= 0) || C.events.find(q => q.kind === tg[2]));
-      const ok = tg[2] === '앞공정' ? !!(a && a.rule.excl.length) : tg[2] === '계측' ? false : !!(e && myEv.indexOf(e.id) >= 0);
-      reqs.push({ to: tg[1], text: s, event: e ? e.id : null, ok });
+      const mine = tg[2] === '앞공정' ? !!(a && a.rule.excl.length) : tg[2] === '계측' ? false : !!(e && myEv.indexOf(e.id) >= 0);
+      // 최종 확정 뒤(해설을 본 뒤)에는 데이터에서 확인된 원인과 견준다. 그 전에는 내 판정과만 견준다.
+      const K = P().final ? V.key() : null, keyEv = K ? Object.values(K.events) : [];
+      const real = !K ? mine : tg[2] === '앞공정' ? K.excl.length > 0 : tg[2] === '계측' ? false : !!(e && keyEv.indexOf(e.id) >= 0);
+      reqs.push({ to: tg[1], text: s, event: e ? e.id : null, ok: real, st: real ? (K && !mine ? 'review' : 'ok') : (K && mine ? 'mine' : 'none') });
     });
     const nums = (text.match(/[-−]?\d+(\.\d+)?\s*(nm|ppm|μrad|urad|㎚)/gi) || []).length, lots = V.ai.lotsIn(text);
     return { reqs, nums, lots };
   }
   function askBack(pr, a) {
     const bad = pr.reqs.find(r => !r.ok);
-    if (bad) { const e = C.events.find(q => q.id === bad.event); return { kind: 'unsupported', q: `${bad.to}에게 요청하겠다고 했는데, ${e ? `${TN(e.before)}의 ${e.kind} 작업 뒤에 Overlay가 바뀌었다는` : '그쪽이 원인이라는'} 근거가 어느 자료에 있습니까? 근거가 없다면 그 요청은 빼는 것이 맞습니다.` }; }
+    if (bad) { const e = C.events.find(q => q.id === bad.event);
+      if (bad.st === 'mine') return { kind: 'ruled_out_by_review', q: `${bad.to}에게 요청하겠다고 했는데, STEP 6-6 해설에서 ${e ? `${TN(e.before)}의 ${e.kind} 작업 뒤에는 보정 전 오차가 이어서 바뀌지 않은 것으로` : '그쪽은 원인이 아닌 것으로'} 확인됐습니다. 해설을 본 지금도 그 요청을 보내겠습니까? 그렇다면 어떤 자료가 근거입니까?` };
+      return { kind: 'unsupported', q: `${bad.to}에게 요청하겠다고 했는데, ${e ? `${TN(e.before)}의 ${e.kind} 작업 뒤에 Overlay가 바뀌었다는` : '그쪽이 원인이라는'} 근거가 어느 자료에 있습니까? 근거가 없다면 그 요청은 빼는 것이 맞습니다.` }; }
+    if (P().final) { const K = V.key(), asked = pr.reqs.map(r => r.event), missE = Object.values(K.events).map(id => C.events.find(q => q.id === id)).filter(e => e && asked.indexOf(e.id) < 0)[0];
+      if (missE) return { kind: 'missing_request', q: `STEP 6-6 해설에서 ${TN(missE.before)}의 ${missE.kind} 작업 바로 다음 Lot부터 보정 전 오차가 바뀐 것으로 확인됐습니다. 이 작업에 대해서는 누구에게 무엇을 확인해 달라고 하겠습니까?` };
+      if (K.excl.length && !pr.reqs.some(r => r.to === '앞 공정 담당')) return { kind: 'missing_request', q: `이상 웨이퍼가 ${K.excl.map(LN).join(', ')}에 있었습니다. 이 자재들에 대해서는 누구에게 무엇을 확인해 달라고 하겠습니까?` }; }
     if (pr.nums < 2) return { kind: 'numbers', q: '보고에 숫자가 거의 없습니다. 어느 Lot부터 어떤 값이 얼마나 바뀌었는지, 숫자로 다시 말해 주겠습니까?' };
     if (!pr.reqs.length) return { kind: 'norequest', q: '원인은 알겠습니다. 그래서 누구에게 무엇을 확인해 달라고 요청할 겁니까?' };
     const mine = a ? a.rule.cuts.map(n => (matchEvent(a.cuts[n].cause) || {}).id) : [], other = C.events.find(e => mine.indexOf(e.id) < 0);
@@ -321,18 +334,19 @@
     $('v5-rep-ev').innerHTML = it.length ? it.map((e, i) => `<div class="v5-rep-e"><b>근거 ${i + 1}</b> ${esc(e.title)}<p>${esc(e.obs || '적어 둔 관찰 없음')}</p>${e.marks.length ? `<small>표시: ${e.marks.map(m => esc(V.board.markLabel(m))).join(', ')}</small>` : ''}</div>`).join('') : '<p class="small">담은 근거가 없습니다.</p>';
     const ta = $('v5-report'); if (rp && !ta.value) ta.value = rp.text;
     const out = $('v5-rep-out'); if (!rp) { out.innerHTML = ''; return; }
-    out.innerHTML = `<h4 class="v3-sub">AI가 보고에서 뽑은 요청 사항</h4>` + (rp.reqs.length ? `<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>대상</th><th>요청 내용</th><th>내 판정과의 연결</th></tr></thead><tbody>${rp.reqs.map(r => `<tr><td>${esc(r.to)}</td><td>${esc(r.text)}</td><td><span class="v5-vd ${r.ok ? 'ok' : 'warn'}">${r.ok ? '판정에 근거 있음' : '판정에 근거 없음'}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="small">보고에서 요청 사항을 찾지 못했습니다. 누구에게 무엇을 요청하는지 문장으로 적어 주세요.</p>')
-      + `<p class="small">보고에 단위가 붙은 숫자는 ${rp.nums}개, 언급한 Lot은 ${rp.lots.length ? rp.lots.map(LN).join(', ') : '없음'}입니다. 잘못 뽑힌 요청이 있으면 보고 문장을 고쳐 다시 보내세요.</p>`
+    out.innerHTML = `<h4 class="v3-sub">AI가 보고에서 뽑은 요청 사항</h4>` + (rp.reqs.length ? `<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>대상</th><th>요청 내용</th><th>근거와의 연결</th></tr></thead><tbody>${rp.reqs.map(r => `<tr><td>${esc(r.to)}</td><td>${esc(r.text)}</td><td><span class="v5-vd ${r.ok ? 'ok' : 'warn'}">${{ ok: P().final ? '확인된 원인과 이어짐' : '내 판정과 이어짐', review: '해설에서 확인된 원인과 이어짐', mine: '내 판정에는 있었지만 해설에서 원인이 아님', none: P().final ? '확인된 원인과 이어지지 않음' : '내 판정에 근거 없음' }[r.st || (r.ok ? 'ok' : 'none')]}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="small">보고에서 요청 사항을 찾지 못했습니다. 누구에게 무엇을 요청하는지 문장으로 적어 주세요.</p>')
+      + `<p class="small">보고에 단위가 붙은 숫자는 ${rp.nums}개이고, ${rp.lots.length ? '언급한 Lot은 ' + rp.lots.map(LN).join(', ') + '입니다' : '언급한 Lot은 없습니다'}. ${P().final ? '요청은 STEP 6-6 해설에서 확인된 원인과 견줬습니다. ' : ''}잘못 뽑힌 요청이 있으면 보고 문장을 고쳐 다시 보내세요.</p>`
       + `<div class="mentor"><small>사수의 되물음</small><span>${esc(rp.q)}</span></div><div class="v5-form"><label class="v5-lab" for="v5-rep-a">내 답</label><textarea id="v5-rep-a" rows="3" placeholder="근거가 된 자료와 숫자를 들어 답해 보세요.">${esc(rp.a || '')}</textarea><div class="v5-row"><button type="button" class="primary" id="v5-rep-a-save">답 남기기</button><p class="status" id="v5-rep-a-st">${rp.a ? '남겼습니다. PART 7로 넘어가도 됩니다.' : ''}</p></div></div>`;
   }
   function sendReport() {
     const p = P(), text = $('v5-report').value.trim(), a = p.final ? p.attempts.find(x => x.no === p.final.att) : lastAtt();
-    if (text.length < 40) return status('v5-report-st', '판단 근거와 후속 조치를 두세 문장 이상 적어 주세요.', true);
+    { const ti = V.textIssue(text, 40); if (ti) return status('v5-report-st', text.length < 40 ? '판단 근거와 후속 조치를 두세 문장 이상 적어 주세요.' : ti, true); }
+    if (!V.ai.lotsIn(text).length || !/\d+(\.\d+)?\s*(nm|ppm|μrad|urad)/i.test(text)) return status('v5-report-st', '보고에 어느 Lot인지와 단위가 붙은 숫자가 하나 이상 들어가야 합니다. 듣는 사람이 확인할 수 있게, 어느 Lot부터 어떤 값이 얼마나 바뀌었는지 적어 주세요.', true);
     const pr = parseReport(text, a), q = askBack(pr, a), ver = (p.report ? p.report.ver : 0) + 1;
     p.report = { text, t: Date.now(), ver, reqs: pr.reqs, nums: pr.nums, lots: pr.lots, q: q.q, qKind: q.kind, a: '' };
-    V.log('report', { ver, text, requests: pr.reqs.map(r => ({ to: r.to, ok: r.ok })), numbers: pr.nums, followup: q.kind });
+    V.log('report', { ver, text, requests: pr.reqs.map(r => ({ to: r.to, ok: r.ok, st: r.st })), numbers: pr.nums, followup: q.kind, basis: p.final ? 'review' : 'own' });
     V.save(); status('v5-report-st', '보고를 보냈습니다. 아래에서 사수의 되물음에 답해 보세요.'); drawReport();
-    if (V.ai.say) V.ai.say(`보고를 정리했습니다. 요청 사항 ${pr.reqs.length}건을 뽑았고${pr.reqs.some(r => !r.ok) ? ', 그 가운데 내 판정에 근거가 없는 요청이 있습니다' : ''}. 가운데 화면에서 사수의 되물음에 답해 보세요.`, { kind: 'report' });
+    if (V.ai.say) V.ai.say(`보고를 정리했습니다. 요청 사항 ${pr.reqs.length}건을 뽑았고${pr.reqs.some(r => !r.ok) ? ', 그 가운데 근거와 이어지지 않는 요청이 있습니다' : ''}. 가운데 화면에서 사수의 되물음에 답해 보세요.`, { kind: 'report' });
   }
 
   // ---------- 그리기와 이벤트 ----------
@@ -363,12 +377,20 @@
     $('v5-pred').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b || b.disabled) return; const n = +b.dataset.p, i = predSel.indexOf(n); if (i >= 0) predSel.splice(i, 1); else predSel.push(n); drawPred(); });
     $('v5-run').addEventListener('click', run);
     $('v5-final').addEventListener('click', finalize);
-    $('v5-reflect-save').addEventListener('click', () => { const t = $('v5-reflect').value.trim(); if (t.length < 10) return status('v5-reflect-st', '한 문장 이상 적어 주세요.', true); P().reflect = t; V.log('reflection', { text: t }); V.save(); status('v5-reflect-st', '남겼습니다.'); if (window.V3) V3.markDone('s-6-6'); });
+    $('v5-reflect-save').addEventListener('click', () => { const t = $('v5-reflect').value.trim(), ti = V.textIssue(t, 15); if (ti) return status('v5-reflect-st', ti, true); P().reflect = t; V.log('reflection', { text: t }); V.save(); status('v5-reflect-st', '남겼습니다.'); if (window.V3) V3.markDone('s-6-6'); });
     $('v5-report-send').addEventListener('click', sendReport);
-    $('v5-rep-out').addEventListener('click', e => { if (!e.target.closest('#v5-rep-a-save')) return; const t = $('v5-rep-a').value.trim(); if (t.length < 10) return status('v5-rep-a-st', '한 문장 이상 답해 주세요.', true); P().report.a = t; V.log('report_answer', { kind: P().report.qKind, text: t }); V.save(); status('v5-rep-a-st', '남겼습니다. PART 7로 넘어가도 됩니다.'); if (window.V3) V3.markDone('s-6-7'); });
+    $('v5-rep-out').addEventListener('click', e => { if (!e.target.closest('#v5-rep-a-save')) return; const t = $('v5-rep-a').value.trim(), ti = V.textIssue(t, 12); if (ti) return status('v5-rep-a-st', ti, true); P().report.a = t; V.log('report_answer', { kind: P().report.qKind, text: t }); V.save(); status('v5-rep-a-st', '남겼습니다. PART 7로 넘어가도 됩니다.'); if (window.V3) V3.markDone('s-6-7'); });
     V.on(topic => { if (topic === 'board') { drawTodo(); drawClaims(); drawReport(); } });
     // 첫 가설을 남기기 전에는 자료를 뽑아 주지 않는다(자료를 보기 전의 생각을 남겨야 하므로)
-    V.ai.handlers.data = t => (!P().hypo && V.ai.parseData(t) ? { say: '자료를 뽑기 전에, 먼저 **STEP 6-1에서 첫 가설**을 남겨 주세요. 자료를 보기 전의 생각을 남겨 두어야 나중에 어떤 자료가 생각을 바꿨는지 돌아볼 수 있습니다. 개념이나 용어는 지금도 물어볼 수 있습니다.', kind: 'gate' } : null);
+    V.ai.handlers['data:after'] = t => {
+      const p = P(); if (!p.final || V.ai.VIEW.test(t) || V.ai.VERB.test(t)) return null;
+      const L = V.ai.lotsIn(t); if (!L.length || !/(왜|이유|맞아|맞나|맞지|변곡|이상\s*(자재|웨이퍼)|원인|아니야|아닌|spec\s*out|넘었)/i.test(t)) return null;
+      const a = p.attempts.find(x => x.no === p.final.att), K = V.key(), n = L[0], rows = judge(a).filter(r => !r.sub && (r.item === `변곡점 ${LN(n)}` || r.item === `이상 자재 ${LN(n)}`));
+      const head = 'STEP 6-6 해설을 기준으로 답합니다. 최종 확정 뒤라 판정 내용을 말씀드립니다.\n';
+      if (rows.length) return { say: head + rows.map(r => `- **${r.item}**: 기준은 “${r.std}”, 내 판정은 “${r.mine}”(${r.v[0]})입니다. ${r.why}`).join('\n'), kind: 'review' };
+      const un = K.unavoidable.indexOf(n) >= 0, after = K.excl.filter(m => n > m && n <= m + 3);
+      return { say: head + `${LN(n)}${V.jo(n, '은', '는')} 기준 판정에서 변곡점도 이상 자재도 아닙니다. ` + (after.length && !C.lots[n - 1].pass ? `이 Lot이 기준을 넘은 것은 자재나 장비가 아니라, 앞선 ${after.map(LN).join(', ')}의 이상 웨이퍼가 참조에 섞여 보정값이 틀어졌기 때문입니다. STEP 6-5 결과표의 ‘참조한 Lot’ 열에서 확인할 수 있습니다.` : !C.lots[n - 1].pass ? '이 Lot이 기준을 넘었다면, 어떤 Lot을 참조해 보정값이 만들어졌는지를 보정 이력과 STEP 6-5 결과표의 ‘참조한 Lot’ 열에서 확인해 보세요.' : '이 Lot은 관리 기준 안에 있었습니다.'), kind: 'review' }; };
+    V.ai.handlers.data = t => (!P().hypo && !(V.ai.CONCEPTQ.test(t) && !V.ai.VIEW.test(t) && !V.ai.VERB.test(t)) && V.ai.parseData(t) ? { say: '자료를 뽑기 전에, 먼저 **STEP 6-1에서 첫 가설**을 남겨 주세요. 자료를 보기 전의 생각을 남겨 두어야 나중에 어떤 자료가 생각을 바꿨는지 돌아볼 수 있습니다. 개념이나 용어는 지금도 물어볼 수 있습니다.', kind: 'gate' } : null);
   }
   V.p6 = { init, drawAll, judge, matchEvent, ruleText, parseReport, CONF };
 })();
