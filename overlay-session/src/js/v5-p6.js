@@ -88,7 +88,7 @@
     const p = P(), lk = locked(), cuts = nums(p.cuts); let seg = 1, h = '';
     for (let n = 1; n <= N; n++) {
       if (n > 1) { const ev = C.events.find(e => e.before === n), on = !!p.cuts[n]; if (on) seg++;
-        h += `<button type="button" class="v5-tl-t${on ? ' on' : ''}${ev ? ' ev' : ''}" data-cut="${n}" aria-pressed="${on}" title="${TN(n)}: ${LN(n - 1)}${V.jo(n - 1, '과', '와')} ${LN(n)} 사이${ev ? '. ' + esc(ev.kind + ': ' + ev.text) : '. 기록된 작업 없음'}"${lk ? ' disabled' : ''}><b>${TN(n)}</b>${ev ? '<i></i>' : ''}<em>${on ? '초기화' : ''}</em></button>`; }
+        h += `<button type="button" class="v5-tl-t${on ? ' on' : ''}${ev ? ' ev' : ''}" data-cut="${n}" aria-pressed="${on}" title="${TN(n)}: ${LN(n - 1)}${V.jo(n - 1, '과', '와')} ${LN(n)} 사이${ev ? '. ' + esc(ev.kind + ': ' + ev.text) : '. 기록된 작업 없음'}"${lk ? ' disabled' : ''}><b>${TN(n)}</b>${ev ? '<i></i>' : ''}<u aria-hidden="true">${on ? '✓' : '+'}</u><em>${on ? '초기화' : ''}</em></button>`; }
       const l = C.lots[n - 1], ex = p.excl[n];
       h += `<div class="v5-tl-lot ${l.pass ? 'in' : 'out'}${ex ? ' ex' : ''} g${(seg - 1) % 4}"><b>${l.id}</b><span class="s">${l.pass ? 'spec in' : 'spec out'}</span>`
         + [1, 2].map(w => `<button type="button" class="v5-tl-w${ex && ex.chuck === w ? ' on' : ''}" data-ex="${n}-${w}" aria-pressed="${!!(ex && ex.chuck === w)}"${lk ? ' disabled' : ''}>척 ${w}</button>`).join('') + `<span class="g">기준 ${seg}</span></div>`;

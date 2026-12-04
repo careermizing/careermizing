@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v4 원본(Part 0~4, 디자인, 패널)을 그대로 두고 Part 5~8과 AI 패널만 새로 끼워 한 파일로 조립한다.
    python3 tools/build.py  ->  dist/overlay-session-v5.html"""
-import re, json, pathlib, sys
+import re, json, pathlib, sys, os
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, DIST = ROOT / 'src', ROOT / 'dist'
@@ -103,6 +103,6 @@ end = html.rindex('</body>') if '</body>' in html else len(html)
 html = html[:end] + tail + html[end:]
 
 DIST.mkdir(exist_ok=True)
-out = DIST / 'overlay-session-v5.html'
+out = pathlib.Path(os.environ['V5_OUT']) if os.environ.get('V5_OUT') else DIST / 'overlay-session-v5.html'
 out.write_text(html, encoding='utf8')
-print(f'built {out.relative_to(ROOT)}  {len(html.encode("utf8")) // 1024} KB')
+print(f'built {out.name}  {len(html.encode("utf8")) // 1024} KB')
