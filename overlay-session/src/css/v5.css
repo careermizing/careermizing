@@ -440,3 +440,7 @@ button.v5-lotc.pick:disabled{cursor:default;opacity:.8}
 @media (max-width:1280px){.v3-app.ag-wide{--agent-w:480px}.p5-maps.three{grid-template-columns:repeat(3,minmax(0,1fr))}.p5-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px){.p5-two{grid-template-columns:1fr}.p5-sums{flex-direction:column}.p5-sums>i{display:none}}
 @media (max-width:820px){.p5-maps.three,.p5-maps.two{grid-template-columns:1fr}}
+
+.p5-two.b{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.p5-stack{display:grid;gap:var(--gap-100);margin-top:var(--gap-100)}.p5-stack>div{min-width:0}
+@media (max-width:1100px){.p5-two.b{grid-template-columns:1fr}}

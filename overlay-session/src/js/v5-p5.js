@@ -86,13 +86,13 @@
     const p = P(), n = runsOf(st).length + 1, a = adoptedOf('A'), b = adoptedOf('B');
     const run = Object.assign({ id: st + n, st, n, t: Date.now(), base: st === 'B' ? { A: a.id } : st === 'C' ? { B: b.id, A: b.base.A } : {}, act: null, adopted: null, reveal: false }, o);
     if (run.st === 'A') run.test = run.rec === 'f1';
-    p.runs.push(run); run.mis = compare(run).length; p.view[st] = run.id; p.busy = null;
+    p.runs.push(run); run.mis = compare(run).length; p.view[st] = run.id; p.busy = null; p.open['req' + st] = false;
     V.log('p5_run', { run: run.id, stage: st, path: run.path, rec: run.rec, base: run.base, mismatch: run.mis, prompt: String(run.prompt || '').slice(0, 1500) });
     V.save(); return run;
   }
 
   // ---------- 그림 ----------
-  const F = 1.15;   // 화면 단위/nm (모든 지도에서 같게)
+  const F = 3;  // 화면 단위/nm (모든 지도에서 같게)
   function vmap(items, title, sub) {
     const arrow = (x, y, vx, vy, cls) => { const x2 = x + vx * F, y2 = y + vy * F, L = Math.hypot(vx, vy) * F; if (L < 0.6) return ''; const ux = (x2 - x) / L, uy = (y2 - y) / L, h = Math.min(5, L * 0.45); return `<path class="${cls}" d="M${x.toFixed(1)} ${(-y).toFixed(1)}L${x2.toFixed(1)} ${(-y2).toFixed(1)}M${(x2 - ux * h - uy * h * 0.5).toFixed(1)} ${(-(y2 - uy * h + ux * h * 0.5)).toFixed(1)}L${x2.toFixed(1)} ${(-y2).toFixed(1)}L${(x2 - ux * h + uy * h * 0.5).toFixed(1)} ${(-(y2 - uy * h - ux * h * 0.5)).toFixed(1)}"/>`; };
     const body = items.map(i => i.rm
@@ -117,8 +117,8 @@
     const a = art(run), s = P().sel, K = row(a.wafers, s.lot, s.chuck), pts = ptsOf(s.lot, s.chuck);
     const it = f => pts.map(p => { const m = O.model(K, p), v = f(p, m); return { x: p.x, y: p.y, vx: v[0], vy: v[1] }; });
     return `${ctl('A')}<div class="p5-maps three">${vmap(it(p => [p.dx, p.dy]), '실측', '받은 측정값')}${vmap(it((p, m) => [m.dx, m.dy]), '피팅 모델', 'AI가 구한 K로 그림')}${vmap(it((p, m) => [p.dx - m.dx, p.dy - m.dy]), '잔차', '실측 − 모델')}</div>
-<p class="p5-cap">${LN(s.lot)} 척 ${s.chuck} 웨이퍼, 측정점 ${pts.length}개. 이상점을 빼기 전의 원본 피팅입니다. 세 그림의 화살표 축척은 같습니다.</p>
-<div class="p5-two"><div><h5>이 웨이퍼의 K (AI 산출)</h5><div class="v5-tw"><table class="v5-t"><thead><tr>${KEYS.map(k => `<th class="n">${k}<small>${unit(k)}</small></th>`).join('')}</tr></thead><tbody><tr>${KEYS.map(k => `<td class="n">${num(K[k], k)}</td>`).join('')}</tr></tbody></table></div></div>
+<p class="p5-cap">${LN(s.lot)} 척 ${s.chuck} 웨이퍼, 측정점 ${pts.length}개. A는 이상점을 빼지 않고 측정값 그대로 피팅하는 단계입니다. 세 그림의 화살표 축척은 같습니다.</p>
+<div class="p5-stack"><div><h5>이 웨이퍼의 K (AI 산출)</h5><div class="v5-tw"><table class="v5-t"><thead><tr>${KEYS.map(k => `<th class="n">${k}<small>${unit(k)}</small></th>`).join('')}</tr></thead><tbody><tr>${KEYS.map(k => `<td class="n">${num(K[k], k)}</td>`).join('')}</tr></tbody></table></div></div>
 <div><h5>Lot별 원본 통계 (두 웨이퍼 합침)</h5><div class="v5-tw"><table class="v5-t p5-pick"><thead><tr><th>Lot</th><th class="n">avr X</th><th class="n">avr Y</th><th class="n">3sig X</th><th class="n">3sig Y</th></tr></thead><tbody>${a.lots.map(r => `<tr data-p5="sel" data-k="Lot" data-v="${r.lot}" class="${+r.lot === s.lot ? 'on' : ''}"><td>${LN(r.lot)}</td>${STAT.map(c => `<td class="n">${num(r[c], 'K1')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="p5-cap">단위 nm. 줄을 누르면 그 Lot의 지도로 바뀝니다.</p></div></div>`;
   }
   function viewB(run) {
@@ -135,7 +135,7 @@
     return `${ctl('B')}<div class="p5-maps two">${vmap(left, `A 원본 피팅의 잔차 (${A.id})`, '제외될 점은 진하게')}${vmap(right, `B 정제 피팅의 잔차 (${run.id})`, '제외한 점은 ×')}</div>
 <p class="p5-cap">${LN(s.lot)} 척 ${s.chuck} 웨이퍼. 이 웨이퍼에서 제외한 점 ${rm.length}개, 반복 ${num(KB.rounds, 'K1').replace(/\.00$/, '')}차. 두 그림의 축척은 같습니다. ×는 규칙에 따라 계산에서 뺀 점이라는 뜻이고, 그 점이 왜 튀었는지를 말해 주지는 않습니다.</p>
 <div class="p5-cards"><div><small>${LN(s.lot)} 3sig X <em>측정값 기준 · Lot</em></small><b>${num(la.sig3X, 'K1')} → ${num(lb.sig3X, 'K1')}</b></div><div><small>${LN(s.lot)} 3sig Y <em>측정값 기준 · Lot</em></small><b>${num(la.sig3Y, 'K1')} → ${num(lb.sig3Y, 'K1')}</b></div><div><small>rsd X <em>잔차 기준</em></small><b>${num(KB.rsdX, 'K1')}<i>웨이퍼</i> ${num(lb.rsdX, 'K1')}<i>Lot</i></b></div><div><small>rsd Y <em>잔차 기준</em></small><b>${num(KB.rsdY, 'K1')}<i>웨이퍼</i> ${num(lb.rsdY, 'K1')}<i>Lot</i></b></div></div>
-<div class="p5-two"><div><h5>제외한 점 (전체 ${all.length}개)</h5><div class="v5-tw p5-scroll"><table class="v5-t p5-pick"><thead><tr><th>Lot</th><th class="n">척</th><th class="n">field</th><th class="n">mark</th><th class="n">차수</th></tr></thead><tbody>${all.map(r => { const k = [r.lot, r.chuck, r.field, r.mark].join('-'); return `<tr data-p5="rm" data-key="${k}" class="${k === P().pickRm ? 'on' : ''}"><td>${LN(r.lot)}</td><td class="n">${r.chuck}</td><td class="n">${r.field}</td><td class="n">${r.mark}</td><td class="n">${r.round}</td></tr>`; }).join('')}</tbody></table></div>${det || '<p class="p5-cap">줄이나 지도의 ×를 누르면 그 점의 잔차와 제거 차수가 나옵니다.</p>'}</div>
+<div class="p5-two b"><div><h5>제외한 점 (전체 ${all.length}개)</h5><div class="v5-tw p5-scroll"><table class="v5-t p5-pick"><thead><tr><th>Lot</th><th class="n">척</th><th class="n">field</th><th class="n">mark</th><th class="n">차수</th></tr></thead><tbody>${all.map(r => { const k = [r.lot, r.chuck, r.field, r.mark].join('-'); return `<tr data-p5="rm" data-key="${k}" class="${k === P().pickRm ? 'on' : ''}"><td>${LN(r.lot)}</td><td class="n">${r.chuck}</td><td class="n">${r.field}</td><td class="n">${r.mark}</td><td class="n">${r.round}</td></tr>`; }).join('')}</tbody></table></div>${det || '<p class="p5-cap">줄이나 지도의 ×를 누르면 그 점의 잔차와 제거 차수가 나옵니다.</p>'}</div>
 <div><h5>Lot별 전후 (단위 nm)</h5><div class="v5-tw p5-scroll"><table class="v5-t p5-pick"><thead><tr><th>Lot</th><th class="n">3sig X<small>A → B</small></th><th class="n">3sig Y<small>A → B</small></th><th class="n">rsd X<small>B</small></th><th class="n">rsd Y<small>B</small></th></tr></thead><tbody>${a.lots.map(r => { const q = row(art(A).lots, +r.lot); return `<tr data-p5="sel" data-k="Lot" data-v="${r.lot}" class="${+r.lot === s.lot ? 'on' : ''}"><td>${LN(r.lot)}</td><td class="n">${num(q.sig3X, 'K1')} → ${num(r.sig3X, 'K1')}</td><td class="n">${num(q.sig3Y, 'K1')} → ${num(r.sig3Y, 'K1')}</td><td class="n">${num(r.rsdX, 'K1')}</td><td class="n">${num(r.rsdY, 'K1')}</td></tr>`; }).join('')}</tbody></table></div></div></div>`;
   }
   function viewC(run) {
@@ -349,8 +349,8 @@ ${done ? `<div class="p5-res ok"><b>확정했습니다 (${esc(p.adopted.ver)}).<
     }
     // 불일치 뒤의 수정 요청
     const cur = stepSt && runsOf(stepSt).slice(-1)[0];
+    if (cur && cur.mis && FIX[cur.st] && FIX[cur.st].test(t)) return exec(cur.st, t, { path: 'fix', rec: 'f1' });
     if (cur && cur.mis && !stageOf(t)) {
-      if (FIX[cur.st] && FIX[cur.st].test(t)) return exec(cur.st, t, { path: 'fix', rec: 'f1' });
       return { say: `${cur.id}에서 무엇을 바꿔 다시 계산할지 알려 주세요. 가운데 화면의 비교에서 어느 표의 어느 값이 다른지 보고, 그 값이 어떤 계산 조건에서 나오는지 요청문의 ‘조건마다 왜 넣었나’와 맞춰 보면 바꿀 조건이 보입니다.\n저는 제가 정한 조건을 숨기지 않습니다. “어떻게 계산했어?”라고 물으면 정한 것을 다시 알려 드립니다.`, kind: 'clarify' };
     }
     const st = stageOf(t); if (!st) return null;
