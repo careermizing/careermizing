@@ -18,9 +18,9 @@
     out.push(['사건', [`측정된 ${C.nLots} Lot 가운데 spec out ${bad.length}개 (${bad.map(LN).join(', ')})`, '관리 기준: 웨이퍼마다 X, Y 각각 3sig 8 nm, |avr| 3 nm']]);
     const p5 = S.p5;
     if (p5.adopted && p5.adopted.ok) {
-      const first = V.condOf(p5.first || {}), wrong = Object.keys(V.COND_OK).filter(k => first[k] !== V.COND_OK[k]);
-      out.push(['AI 계산 검증 (PART 5)', [`AI가 처음 계산에서 정의와 다르게 처리한 것 ${wrong.length}가지${wrong.length ? ': ' + wrong.map(k => V.p5.NAME[k]).join(', ') : ''}`, `예제 ${Object.keys(p5.tests).filter(k => p5.tests[k].runs.length).length}개로 확인, 채택 시도 ${p5.tries.length}번`].concat(p5.memo ? ['내 정리: ' + p5.memo] : [])]);
-    } else out.push(['AI 계산 검증 (PART 5)', ['아직 채택하지 않음 (STEP 5-4)']]);
+      const rs = p5.runs || [], ad = V.p5.STS.map(s => V.p5.adoptedOf(s)).filter(Boolean);
+      out.push(['AI 계산 확인 (PART 5)', [`A, B, C 계산을 AI에게 요청해 ${rs.length}번 실행, 기준 계산과 달랐던 실행 ${rs.filter(r => r.mis).length}번`, `채택한 결과 ${ad.map(r => r.id).join(', ') || '없음'}, 핵심 확인을 한 단계 ${ad.filter(r => r.act).length}개`].concat(p5.memo ? ['내 메모: ' + p5.memo] : [])]);
+    } else out.push(['AI 계산 확인 (PART 5)', ['아직 확정하지 않음 (STEP 5-6)']]);
     if (a) {
       const li = a.rule.cuts.map(n => `${LN(n)}부터 참조 초기화. 원인: ${a.cuts[n].cause || '적지 않음'}. 바뀐 성분: ${a.cuts[n].comp || '적지 않음'}. 이유: ${a.cuts[n].why}`).concat(a.rule.excl.map(n => `${LN(n)} 척 ${a.excl[n].chuck} 웨이퍼 이상, 참조 제외. 이유: ${a.excl[n].why}`));
       if (a.vic) li.push('이상 자재 뒤 Lot이 넘은 이유: ' + a.vic);
@@ -47,7 +47,7 @@
     if (S.p6.report) txt.push(S.p6.report.text, S.p6.report.a); txt.push(S.p5.memo, S.p7.interp.gap, S.p7.interp.limit, S.p7.interp.risk, (S.p7.obs || {}).a, (S.p7.obs || {}).b); S.p7.valid.forEach(v => txt.push(v.why));
     let ns = numsIn(txt.join(' ')).concat([NF, C.nLots, 8, 3, 15, 135]); S.p6.runs.forEach(r => ns.push(r.pass)); ns.push(V.replay({ cuts: [], excl: [] }).pass);
     S.p7.exps.forEach(e => ns.push(+e.train.toFixed(2), +e.train.toFixed(1), +e.mine.toFixed(2))); S.p7.valid.forEach(v => ns.push(+v.valid.toFixed(2), +v.valid.toFixed(1), +v.baseValid.toFixed(2), +v.baseValid.toFixed(1), +v.train.toFixed(1), +(v.baseValid - v.valid).toFixed(2), v.pred)); if (V.p7) { const b = V.p7.base(); ns.push(+b.train.toFixed(2), +b.train.toFixed(1)); S.p7.valid.forEach(v => ns.push(+(b.train - v.train).toFixed(2))); }
-    Object.values(S.p5.tests).forEach(t => t.runs.forEach(r => ns.push(r.exp, +r.out.toFixed(2))));
+    Object.values(S.p5.tests || {}).forEach(t => (t.runs || []).forEach(r => ns.push(r.exp, +r.out.toFixed(2))));
     return ns;
   }
   // 답안 점검: 형식(숫자, 필요한 내용)과 내 기록과 어긋나는 곳만 본다. 내용이 옳은지는 판단하지 않는다.
@@ -90,7 +90,7 @@
     if (k === 1) return a && a.rule.cuts.length ? `내가 원인으로 적은 것은 ${a.rule.cuts.map(n => `${LN(n)}: “${a.cuts[n].cause || '적지 않음'}”`).join(', ')}입니다. 이벤트 기록의 나머지 작업을 왜 뺐는지도 준비하세요.` : '';
     if (k === 2) return a && a.rule.excl.length ? `내가 이상 자재로 본 것은 ${a.rule.excl.map(n => `${LN(n)} 척 ${a.excl[n].chuck}`).join(', ')}입니다.` : a ? '내 최종 판정에는 이상 자재가 없습니다. 왜 없다고 봤는지로 답해 보세요.' : '';
     if (k === 3) return r ? `기록: 그대로 두었을 때 spec in ${V.replay({ cuts: [], excl: [] }).pass}/${NF}, 내 설정으로 다시 돌렸을 때 ${r.pass}/${NF}.` : '';
-    if (k === 4) { const p5 = S.p5; if (!(p5.adopted && p5.adopted.ok)) return ''; const first = V.condOf(p5.first || {}), w = Object.keys(V.COND_OK).filter(x => first[x] !== V.COND_OK[x]); return `기록: AI가 처음 계산에서 정의와 다르게 처리한 것은 ${w.length}가지였습니다. STEP 5-4의 AI 검증 기록 표를 다시 보세요.`; }
+    if (k === 4) { const p5 = S.p5; if (!(p5.adopted && p5.adopted.ok)) return ''; const rs = p5.runs || []; return `기록: AI에게 계산을 ${rs.length}번 요청했고, 그중 기준 계산과 달랐던 실행은 ${rs.filter(r => r.mis).length}번이었습니다. 무엇으로 계산이 맞다고 확인했는지(가상 데이터 테스트, 제외한 점의 잔차, 더하기 식)를 STEP 5-3~5-5에서 다시 보세요.`; }
     if (k === 5) return v && V.p7 ? `기록: 학습 ${fx(V.p7.base().train, 2)} → ${fx(v.train, 2)} nm, 검증 ${fx(v.baseValid, 2)} → ${fx(v.valid, 2)} nm.` : '';
     if (k === 6) return S.p6.report && S.p6.report.reqs.length ? `사수 보고에서 요청한 것은 ${S.p6.report.reqs.map(x => x.to).join(', ')}입니다.` : '';
     return '';
@@ -117,7 +117,7 @@
   // ---------- 제출 ----------
   function checks() {
     const S = V.S, pt = P().pt;
-    return [['PART 5에서 AI 계산 결과를 검증해 채택했다', !!(S.p5.adopted && S.p5.adopted.ok), false], ['PART 6에서 판정을 최종 확정했다', !!S.p6.final, true], ['사수 보고를 보내고 되물음에 답했다', !!(S.p6.report && S.p6.report.a), false], ['PART 7에서 검증하고 해석을 남겼다', !!S.p7.done, false], ['PT 답안 다섯 항목을 모두 썼다 (항목마다 30자 이상)', ITEMS.every(([i]) => !V.textIssue(pt[i], 30)), true]];
+    return [['PART 5에서 A, B, C 계산 결과를 확인해 확정했다', !!(S.p5.adopted && S.p5.adopted.ok), false], ['PART 6에서 판정을 최종 확정했다', !!S.p6.final, true], ['사수 보고를 보내고 되물음에 답했다', !!(S.p6.report && S.p6.report.a), false], ['PART 7에서 검증하고 해석을 남겼다', !!S.p7.done, false], ['PT 답안 다섯 항목을 모두 썼다 (항목마다 30자 이상)', ITEMS.every(([i]) => !V.textIssue(pt[i], 30)), true]];
   }
   function drawSubmit() {
     const box = $('v5-sub-out'); if (!box) return; const S = V.S, sub = P().submitted, ck = checks();
@@ -127,7 +127,7 @@
     const a = finalAtt(), r = a && S.p6.runs.find(x => x.att === a.no), rows = a ? V.p6.judge(a).filter(x => !x.sub) : [], cnt = t => S.log.filter(e => e.type === t).length, v = V.p7 ? V.p7.finalV() : null;
     const stat = [['행동 기록', S.log.length + '건'], ['AI에게 요청', cnt('ai_ask') + '번'], ['담은 근거', S.board.length + '건'], ['판정 확정', S.p6.attempts.length + '번'], ['보정 모델 실험', S.p7.exps.length + '건'], ['검증', S.p7.valid.length + '번']];
     const tb = [['사건', `${C.code} · ${new Date(sub.t).toLocaleString('ko-KR')} 제출`],
-      ['AI 계산 검증', S.p5.adopted && S.p5.adopted.ok ? `${S.p5.adopted.ver}차 계산을 채택. 채택 시도 ${S.p5.tries.length}번, 예제 확인 ${cnt('test_run')}번, 계산 방식 질문 ${cnt('method_ask')}번` : '채택하지 않고 진행'],
+      ['AI 계산 확인', S.p5.adopted && S.p5.adopted.ok ? `${S.p5.adopted.ver} 채택. 실행 ${(S.p5.runs || []).length}번, 핵심 확인 ${cnt('p5_check')}번, 요청문 열람 ${cnt('p5_prompt_view')}번` : '확정하지 않고 진행'],
       ['처음 가설', S.p6.hypo ? S.p6.hypo.text : '남기지 않음'],
       ['최종 판정', a ? V.p6.ruleText(a.rule) + ` (확신: ${V.p6.CONF[a.conf]})` : '없음'],
       ['다시 돌려본 결과', r ? `spec in ${r.pass}/${NF}. 첫 예측에서 실제와 달랐던 Lot ${S.p6.runs[0].miss.length}개` : '없음'],

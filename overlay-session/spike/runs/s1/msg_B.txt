@@ -1,0 +1,3 @@
+방금 결과에서 튄 점(15 nm 기준)을 빼고 다시 피팅해 줘. rsd도 구해 줘.
+
+계산이 끝나면 결과를 ./out/B.json 파일로 저장해 줘. 형식은 {"stage":"B","wafers":[{"lot":..,"chuck":..,"K1":..,...,"K6":..,"rsdX":..,"rsdY":..,"rounds":..}],"removed":[{"lot":..,"chuck":..,"field":..,"mark":..,"round":..}],"lots":[{"lot":..,"avrX":..,"avrY":..,"sig3X":..,"sig3Y":..,"rsdX":..,"rsdY":..,"K1":..,...,"K6":..}]} 이고, 반올림하지 않은 값을 넣어 줘.

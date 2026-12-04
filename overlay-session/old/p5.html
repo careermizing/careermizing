@@ -1,0 +1,124 @@
+<section class="st" id="s-5-1" data-part="5" data-title="사건 브리핑과 받은 자료" data-goal="맡은 레이어에 무슨 일이 있었는지 읽고, 분석에 쓸 자료가 어떻게 생겼는지 확인합니다.">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 맡은 일</h3><div class="v3-sec-b">
+<p>여기부터는 실제 사건을 풉니다. PART 0에서 말한 대로 여러분은 Photo 공정에 막 배치된 신입 엔지니어이고, KrF 노광 공정의 한 레이어를 넘겨받았습니다.<br>이 레이어는 6para(K1~K6)로 Overlay를 보정합니다. 보정값은 사람이 넣지 않고, 시스템이 직전에 측정한 Lot 3개를 참조해 다음 Lot에 자동으로 넣습니다.</p>
+<div class="v5-strip" id="v5-b-sit"></div>
+<p id="v5-b-story"></p>
+<div class="mentor"><small>사수 메시지</small><span>최근 Overlay가 불안정하네요. 측정값만 보지 말고 보정 이력이랑 웨이퍼 이미지도 같이 보세요. 무엇이 언제 바뀌었는지, 이벤트 가운데 실제로 Overlay에 영향을 준 게 뭔지, 뒤 자재가 앞 Lot 중 어떤 데이터를 참조해야 하고 어떤 건 끊어야 하는지 정리해서 알려 주세요.</span></div>
+<p>사수 메시지에는 할 일이 세 가지 들어 있습니다. 무엇이 언제 바뀌었는지 찾기, 이벤트 가운데 실제로 Overlay에 영향을 준 것 가리기, 뒤 자재가 무엇을 참조하고 무엇을 끊을지 정하기입니다.</p>
+</div></div>
+<div class="v3-sec"><h3>02. 받은 자료</h3><div class="v3-sec-b">
+<p>분석에 쓸 자료는 네 가지입니다. 모두 이 화면 안에 들어 있어 따로 내려받을 필요가 없습니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>자료</th><th>내용</th><th>분량</th></tr></thead><tbody>
+<tr><td>측정값</td><td>마크 위치마다 잰 어긋남(dx, dy)입니다. 그 Lot에 걸린 보정이 이미 반영된 값입니다.</td><td id="v5-b-n">Lot 10개</td></tr>
+<tr><td>보정 이력</td><td>시스템이 Lot마다 넣은 보정값(K1~K6)과, 그 값을 정할 때 참조한 Lot입니다.</td><td>Lot마다 한 줄</td></tr>
+<tr><td>이벤트 기록</td><td>장비와 자재에 있었던 작업을 시간순으로 적은 것입니다.</td><td id="v5-b-ne">4건</td></tr>
+<tr><td>웨이퍼 이미지</td><td>측정이 끝난 웨이퍼의 표면 이미지입니다.</td><td>웨이퍼마다 한 장</td></tr>
+</tbody></table></div>
+<h4 class="v3-sub">측정값은 이렇게 생겼습니다</h4>
+<div id="v5-b-meas"></div>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>열</th><th>뜻</th></tr></thead><tbody>
+<tr><td>lot</td><td>Lot 번호입니다.</td></tr>
+<tr><td>chuck</td><td>그 웨이퍼를 찍은 척입니다. 1 또는 2입니다. Lot마다 척 1과 척 2에서 한 장씩, 두 장을 쟀습니다.</td></tr>
+<tr><td>field, mark</td><td>샷 번호와 샷 안의 마크 번호입니다. 웨이퍼마다 샷 13개, 샷마다 네 모서리의 마크 4개를 쟀습니다.</td></tr>
+<tr><td>x_mm, y_mm</td><td>마크 위치입니다. 웨이퍼 중심이 0이고 단위는 mm입니다.</td></tr>
+<tr><td>dx_nm, dy_nm</td><td>그 위치의 어긋남입니다. 그 Lot에 걸린 보정이 이미 반영된 측정값입니다.</td></tr>
+</tbody></table></div>
+<h4 class="v3-sub">보정 이력</h4>
+<div id="v5-b-corr"></div>
+<p>‘참조한 Lot’은 그 보정값을 정할 때 평균한 앞 Lot들입니다. Lot1~Lot3은 화면 밖의 이전 Lot을 함께 참조했고, 그 이전 Lot들은 정상으로 진행했다고 가정합니다.<br>측정값에서 구한 K에 이 표의 보정값을 더하면 Lot마다 보정 전 오차가 나옵니다(STEP 4-4).</p>
+</div></div>
+<div class="v3-sec"><h3>03. 이 실습에서 AI를 쓰는 법</h3><div class="v3-sec-b">
+<p>여기부터 화면의 두 영역이 하는 일이 달라집니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>영역</th><th>하는 일</th></tr></thead><tbody>
+<tr><td>가운데 화면</td><td>내 판단을 넣는 곳입니다. 데이터 위에 직접 표시하고, 근거를 연결하고, 결과를 예측한 뒤 돌려봅니다.</td></tr>
+<tr><td>오른쪽 AI 패널</td><td>모르는 것을 묻고, 필요한 계산과 자료를 말로 요청해 받는 곳입니다.</td></tr>
+</tbody></table></div>
+<div class="v3-key"><b>AI가 하지 않는 일</b><p>AI는 계산하고 자료를 뽑아 줄 뿐, 어디가 문제인지는 말해 주지 않습니다. 그리고 AI의 계산이 맞는지는 여러분이 확인해야 합니다. PART 5에서 그 확인부터 합니다.</p></div>
+</div></div>
+<div class="v3-sec"><h3>04. 앞으로 하는 일과 남는 것</h3><div class="v3-sec-b">
+<p>PART 5부터 8까지는 한 사건을 끝까지 푸는 하나의 흐름입니다. 앞 단계에서 만든 것이 다음 단계의 재료가 되므로, 앞 단계를 끝내야 다음 단계가 열립니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>PART</th><th>하는 일</th><th>끝나면 남는 것</th></tr></thead><tbody>
+<tr><td>5 사건 자료와 AI 계산</td><td>AI에게 계산을 맡기고, 답을 아는 예제로 그 계산이 맞는지 확인합니다.</td><td>믿고 쓸 수 있는 Lot별 계산 결과, AI를 검증한 기록</td></tr>
+<tr><td>6 사건 풀기</td><td>가설을 세우고, 자료를 요청해 조사하고, 변곡점과 이상 자재를 판정한 뒤 다시 돌려봅니다.</td><td>근거가 붙은 판정, 다시 돌려본 결과, 사수 보고</td></tr>
+<tr><td>7 보정 모델</td><td>같은 문제를 보정 규칙 쪽에서 풉니다. 가설을 세워 실험을 맡기고, 처음 보는 데이터로 검증합니다.</td><td>최종 모델과 그 한계에 대한 해석</td></tr>
+<tr><td>8 문제해결 PT</td><td>지금까지의 결과를 PT 답안과 질의 답으로 옮깁니다.</td><td>제출 답안. 현직자가 기록 전체와 함께 리뷰합니다.</td></tr>
+</tbody></table></div>
+<p>이야기 속에서 보고를 받는 사람은 사수이고, 실습이 끝난 뒤 실제로 리뷰하는 사람은 현직자입니다.</p>
+</div></div>
+<aside class="v3-field"><b>현업 적용 포인트</b><p>현업에서도 측정값, 보정 이력, 설비 이벤트, 웨이퍼 이미지는 서로 다른 시스템에 흩어져 있습니다. 문제가 생기면 이 자료들을 같은 Lot 순서로 나란히 놓는 것이 분석의 첫 단계입니다.</p></aside>
+</div>
+</section>
+
+<section class="st" id="s-5-2" data-part="5" data-title="AI에게 계산 맡기기" data-goal="계산할 값의 정의를 읽고, AI에게 말로 지시해 Lot별 계산 결과를 받습니다.">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 계산은 AI에게, 확인은 내가</h3><div class="v3-sec-b">
+<p id="v5-c-why">Lot 10개, 측정점 1,040개를 손으로 계산할 수는 없습니다. 그래서 계산은 AI에게 맡깁니다.<br>다만 AI는 지시에 적히지 않은 부분을 스스로 채웁니다. 그 방식이 이 실습의 정의와 다르면, 그럴듯하지만 틀린 숫자가 나옵니다.</p>
+</div></div>
+<div class="v3-sec"><h3>02. 계산할 값의 정의</h3><div class="v3-sec-b">
+<p>AI가 무엇을 계산해야 하는지는 아래 정의로 정해 둡니다. 정의가 흐리면 AI가 그럴듯한 다른 값을 계산해 옵니다.</p>
+<div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>값</th><th>정의</th><th>무엇을 보나</th></tr></thead><tbody>
+<tr><td>튄 측정점</td><td>웨이퍼(척)마다 따로 6para로 풀어 잔차가 X나 Y로 15 nm를 넘는 점을 빼고 다시 풉니다. 빠지는 점이 없을 때까지 반복합니다. 아래 값은 모두 뺀 뒤 계산합니다.</td><td>마크를 잘못 읽은 점</td></tr>
+<tr><td>avr X, Y</td><td>두 웨이퍼의 남은 점을 모아 dx, dy 평균</td><td>한쪽으로 밀린 정도</td></tr>
+<tr><td>3sig X, Y</td><td>두 웨이퍼의 남은 점을 모아 dx, dy 표본표준편차(n−1) × 3</td><td>퍼진 정도</td></tr>
+<tr><td>rsd X, Y</td><td>웨이퍼마다 6para로 빼고 남은 잔차를 모아 표본표준편차 × 3</td><td>6para로 보정하고도 남는 것</td></tr>
+<tr><td>K1~K6</td><td>웨이퍼마다 X식, Y식을 따로 최소제곱으로 푼 값의 두 장 평균 (측정 K). 식은 STEP 2-8의 K 표기를 따릅니다.</td><td>측정값에 남은 성분</td></tr>
+<tr><td>rawK1~K6</td><td>측정 K + 보정 이력의 그 Lot 보정값</td><td>보정 전 오차. 자재 자체의 상태</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="v3-sec"><h3>03. AI에게 지시하기</h3><div class="v3-sec-b">
+<p>오른쪽 AI 패널에 무엇을 어떻게 계산할지 말로 지시하세요. 내 말로 써도 되고, 여러 번에 나눠 지시해도 됩니다.<br>처음부터 완벽하지 않아도 됩니다. 다음 스텝에서 결과를 검증하고, 틀린 곳은 다시 지시해 고칩니다.</p>
+<div class="panel" id="v5-c-panel">
+  <h4 class="v5-ph">AI가 지금까지 받아들인 지시</h4>
+  <div id="v5-c-said"><p class="locked">아직 지시한 것이 없습니다. 오른쪽 패널에 계산을 요청해 보세요.</p></div>
+</div>
+<div id="v5-c-result"></div>
+<p class="small">AI에게는 계산 방식을 되물을 수도 있습니다. “표준편차는 어떻게 계산했어?”처럼 물으면 AI가 실제로 쓴 방식을 답합니다.</p>
+</div></div>
+<aside class="v3-field"><b>현업 적용 포인트</b><p>AI에게 분석을 맡길 때 결과가 틀어지는 가장 흔한 이유는 정의를 말해 주지 않는 것입니다. 같은 ‘표준편차’, 같은 ‘이상치 제거’라도 방식이 여러 가지라서, 회사에서 쓰는 정의를 그대로 적어 줘야 같은 숫자가 나옵니다.</p></aside>
+</div>
+</section>
+
+<section class="st" id="s-5-3" data-part="5" data-title="답을 아는 예제로 검증하기" data-goal="답을 이미 아는 예제를 AI에게 계산시켜, 틀린 곳을 찾고 다시 지시해 고칩니다.">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 검증하는 법</h3><div class="v3-sec-b">
+<p>결과 표의 숫자가 맞는지는 표만 봐서는 알 수 없습니다. 그래서 <strong>답을 이미 아는 작은 예제</strong>를 같은 방식으로 계산시켜, 아는 답과 견줍니다.</p>
+<ol class="v3-flow">
+<li>예제의 답을 내가 먼저 적습니다</li>
+<li>AI의 지금 방식으로 계산시킵니다</li>
+<li>다르면 원인을 찾아 다시 지시합니다</li>
+<li>같아질 때까지 다시 확인합니다</li>
+</ol>
+<p>답이 다르게 나오면 오른쪽 AI에게 계산 방식을 물어보거나, 무엇을 어떻게 고칠지 지시하세요. 지시가 바뀌면 AI가 Lot 전체를 다시 계산합니다.</p>
+</div></div>
+<div class="v3-sec"><h3>02. 예제로 확인하기</h3><div class="v3-sec-b">
+<p class="v5-rule" id="v5-t-state"></p>
+<div id="v5-tests"></div>
+</div></div>
+<aside class="v3-field"><b>현업 적용 포인트</b><p>현업에는 정답표가 없습니다. 그래서 새 분석 코드를 받으면, 손으로 계산할 수 있는 작은 데이터나 결과를 이미 아는 과거 Lot을 먼저 넣어 봅니다. 이 확인을 거친 도구만 실제 판단에 씁니다.</p></aside>
+</div>
+</section>
+
+<section class="st" id="s-5-4" data-part="5" data-title="결과 채택과 AI 검증 기록" data-goal="검증을 마친 계산 결과를 채택하고, AI가 틀렸던 곳과 내가 찾아낸 방법을 기록으로 남깁니다.">
+<div class="v3-body">
+<div class="v3-sec"><h3>01. 계산 결과 채택하기</h3><div class="v3-sec-b">
+<p>검증을 마쳤다면 이 계산 결과를 사건 분석에 쓰겠다고 채택합니다. 채택한 계산 도구로 PART 6의 모든 자료를 뽑습니다.</p>
+<div id="v5-a-sum"></div>
+<div class="v5-row"><button type="button" class="primary" id="v5-adopt">이 계산 결과를 채택</button><p class="status" id="v5-adopt-st"></p></div>
+<div id="v5-a-out"></div>
+<p class="small">실습에서는 채택할 때 검증된 계산과 견줘 줍니다. 현업에는 이런 대조가 없어서, 채택하기 전의 확인이 전부입니다. 채택을 몇 번 시도했는지도 기록에 남습니다.</p>
+</div></div>
+<div class="v3-sec"><h3>02. AI 검증 기록</h3><div class="v3-sec-b">
+<p>AI가 틀린 곳을 찾아 고친 과정은 이 실습에서 가장 값진 기록입니다. 면접에서 ‘AI를 어떻게 활용했습니까’라는 질문에 답할 재료가 바로 이것입니다. 아래 기록은 내가 한 일에서 자동으로 만들어집니다.</p>
+<div id="v5-a-log"><p class="locked">계산 결과를 채택하면 검증 기록이 여기에 정리됩니다.</p></div>
+<div class="v5-form" id="v5-memo-box" hidden>
+  <label class="v5-lab" for="v5-memo">다음에 AI에게 계산을 맡긴다면, 무엇을 먼저 말해 주고 무엇으로 확인하겠습니까?</label>
+  <p class="small">위 표를 옮겨 적는 칸이 아닙니다. 이번에 겪은 일을 근거로, 다음에는 어떻게 할지를 내 말로 적습니다.</p>
+  <textarea id="v5-memo" rows="4" placeholder="이번에 AI가 틀린 곳 가운데 가장 찾기 어려웠던 것은 무엇이었고, 어떻게 찾았는지. 그래서 다음에는 지시할 때 무엇을 먼저 적고, 결과를 무엇으로 확인할지."></textarea>
+  <div class="v5-row"><button type="button" class="primary" id="v5-memo-save">남기기</button><p class="status" id="v5-memo-st"></p></div>
+<details class="v3-more"><summary>이렇게 적으면 좋습니다</summary><p>무엇이, 어디서, 어떻게 틀렸는지를 숫자와 함께 적습니다. 예를 들어 ‘AI가 K5 부호를 교과서식 표기대로 계산해, STEP 2-7 손 계산 예제(R = 0.1)에서 K5가 +0.1로 나왔다. K 표기(dx에 +K5⋅y)를 다시 알려 주고 K5 = −0.1이 나오는지 확인했다’처럼 씁니다.</p><p>AI가 처음부터 다 맞혔다면 그것도 적습니다. 그 경우에는 어떤 값으로 맞는지 확인했는지를 적으면 됩니다. 확인 없이 믿은 기록과 확인하고 믿은 기록은 평가가 다릅니다.</p></details>
+</div>
+</div></div>
+</div>
+</section>
+
