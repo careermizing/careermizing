@@ -1,0 +1,7 @@
+앞 단계 B에서 정제된 웨이퍼별/Lot별 measured K를 그대로 사용하자. 이 세션에 연결된 보정 이력 데이터(corrections.csv)에는 각 Lot에 실제 적용된 보정 K1~K6(cK1~cK6)과 참조한 Lot 정보가 있어.
+
+1. 같은 Lot에 실제 적용된 correction K를 정제 measured K에 더해 rawK1~rawK6을 구해 줘. rawK = measured K + applied correction 이라는 이 실습의 부호 규약을 반드시 지켜 줘.
+2. Lot 결과를 반환하고, 어떤 B 결과를 사용했는지 표시해 줘.
+3. 계산하지 않은 값은 채우지 마.
+
+계산이 끝나면 결과를 /tmp/out/C.json 파일로 저장해 줘. 형식은 {"stage":"C","lots":[{"lot":..,"K1":..,...,"K6":..,"rawK1":..,...,"rawK6":..}]} 이고, 반올림하지 않은 값을 넣어 줘.
