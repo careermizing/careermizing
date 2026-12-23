@@ -2482,6 +2482,12 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* 공통 UX 개선안 v1 */
+#v3-toc .v3-ti[data-st]:not([data-st=""]){flex-wrap:wrap;height:auto;min-height:36px;row-gap:0;padding-top:6px;padding-bottom:6px}
+#v3-toc .v3-ti[data-st]:not([data-st=""])::after{content:attr(data-st);flex-basis:100%;padding-left:calc(2.4em + var(--gap-100,8px));font-size:11.5px;line-height:1.35;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v3-toc .v3-ti.done[data-st]::after{color:var(--ok)}
+.st .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 4px}
+@media(max-width:720px){.st .cmp2{grid-template-columns:1fr}}
+#p8-effnote{margin:0 0 12px}
 .st .inv-jump{margin:0 0 12px;gap:8px;align-items:center;flex-wrap:wrap}
 .st .retbar{position:sticky;top:0;z-index:8;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px}
 .st .in-peekbox{margin:8px 0 12px}
@@ -5736,7 +5742,7 @@ window.FLP = (function () {
     if (multi) { const g = st.req[k] = st.req[k] || { ids: [], hist: [] }; ids.forEach(id => { if (!g.ids.includes(id)) g.ids.push(id); }); g.hist.push({ ids, reason, period, what, why, at: now() }); }
     else st.req[k] = { reason, period, what, why, at: now() };
     D('req-open', ''); D('req-ids', ''); D('req-period-' + k, ''); D('req-what-' + k, ''); D('req-why-' + k, '');
-    save(); renderInv(); toast(FLE.KINDS[k].name + ' 자료를 받았습니다.');
+    save(); renderInv(); refreshNav(); toast(FLE.KINDS[k].name + ' 자료를 받았습니다.');
   }
   // 자료 요청서의 세 칸. 기간은 시간이 있는 자료에만 묻는다.
   const reqFields = k => (REQ_TIME[k] ? `<label class="f"><b>확인할 기간</b><input type="text" data-d="req-period-${k}" value="${esc(D('req-period-' + k))}" placeholder="언제부터 언제까지의 기록이 필요한지 날짜로 적습니다"></label>` : '')
@@ -5769,7 +5775,7 @@ window.FLP = (function () {
     if (st.insp.some(x => x.id === rows[0].id)) return setMsg('cd-msg', rows[0].id + '은(는) 이미 점검한 장비입니다. 1순위에는 다음에 점검할 장비를 올리세요.');
     const lost = memoIds().filter(id => !rows.some(r => r.id === id)); if (lost.length) return setMsg('cd-msg', '작업 메모를 이미 받은 ' + lost.join(', ') + '은(는) 표에서 뺄 수 없습니다. 순위만 바꿀 수 있습니다.');
     const note = D('cd-note').trim(); if (st.cand.hist.length && note.length < 10) return setMsg('cd-msg', '순위를 고친 이유를 10자 이상 적으세요.');
-    st.cand.hist.push({ rows, note, at: now(), afterInsp: st.insp.length }); D('cd-edit', ''); D('cd-note', ''); save(); renderPane(); toast('후보 순위를 확정했습니다. 이 장비들의 작업 메모를 요청할 수 있습니다.');
+    st.cand.hist.push({ rows, note, at: now(), afterInsp: st.insp.length }); D('cd-edit', ''); D('cd-note', ''); refreshNav(); save(); renderPane(); toast('후보 순위를 확정했습니다. 이 장비들의 작업 메모를 요청할 수 있습니다.');
   }
   function candReviewSend() {
     const r = candPending(), text = D('cd-rv').trim(); if (!r) return;
@@ -5841,7 +5847,7 @@ window.FLP = (function () {
           + `<section class="jsub2"><div class="jsub-r"><h3>제출될 점검 요청</h3><p>기술팀이 이 장비를 세우고 가스 계통을 점검합니다.</p><dl><div><dt>점검할 장비</dt><dd>${esc(D('in-tool'))}</dd></div><div><dt>의심하는 가스와 부위</dt><dd>${esc(D('in-part').trim())}</dd></div><div><dt>점검 횟수</dt><dd>${FLE.LIM.insp}번 가운데 ${n + 1}번째${n + 1 >= FLE.LIM.insp ? ' · 이번이 마지막 요청입니다' : ' · 요청 뒤 ' + (FLE.LIM.insp - n - 1) + '번 남습니다'}</dd></div></dl></div><div class="jsub-m">제출하면 되돌릴 수 없고, 점검 결과가 바로 옵니다.</div><div class="jsub-act"><span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-send">기술팀에 제출 (${n + 1}/${FLE.LIM.insp})</button></div></section>`;
       }
     }
-    const res = st.insp.map((x, i) => { const w = (a, b) => `<div class="jfin-why"><span>${a}</span><p>${b}</p></div>`; return `<div class="in-item ${x.found ? 'hit' : 'miss'}"><div class="in-h"><b>${i + 1}차 점검 · ${esc(x.id)}</b><span class="schip ${x.found ? 's-green' : 's-gray'}">${x.found ? '누설 확인' : '이상 없음'}</span><span>${esc(x.at)}</span></div><div class="mmsg ${x.found ? 'ok' : 'miss'}">${AV}<div class="mm-b"><div class="cm-n"><b>기술팀 회신</b><span>${esc(x.at)}</span></div><p>${esc(x.text)}</p></div></div>${more('내가 낸 요청서', w('의심하는 가스와 부위', esc(x.part)) + w('근거', br(x.basis)) + w('한계', br(x.limit)) + w('2순위', esc(x.second)) + w('확신', esc(x.conf)) + (x.changed ? w('1차 결과를 보고 바꾼 것', br(x.changed)) : ''), false, 'flp-cd in-req')}</div>`; }).join('');
+    const res = st.insp.map((x, i) => { const w = (a, b) => `<div class="jfin-why"><span>${a}</span><p>${b}</p></div>`; return `<div class="in-item ${x.found ? 'hit' : 'miss'}"><div class="in-h"><b>${i + 1}차 점검 · ${esc(x.id)}</b><span class="schip ${x.found ? 's-green' : 's-gray'}">${x.found ? '누설 확인' : '이상 없음'}</span><span>${esc(x.at)}</span></div><div class="mmsg ${x.found ? 'ok' : 'miss'}">${AV}<div class="mm-b"><div class="cm-n"><b>기술팀 회신</b><span>${esc(x.at)}</span></div><p>${esc(x.text)}</p></div></div><div class="cmp2">${w('내가 적은 의심 가스와 부위', esc(x.part))}${w('기술팀이 확인한 것', esc(x.found ? x.text : '이 장비에서는 누설을 찾지 못했습니다.'))}</div><p class="inv-note">부위는 직접 쓴 글이라 일치 여부를 자동으로 판정하지 않습니다. 두 줄을 직접 비교해 보세요.</p>${more('내가 낸 요청서', w('의심하는 가스와 부위', esc(x.part)) + w('근거', br(x.basis)) + w('한계', br(x.limit)) + w('2순위', esc(x.second)) + w('확신', esc(x.conf)) + (x.changed ? w('1차 결과를 보고 바꾼 것', br(x.changed)) : ''), false, 'flp-cd in-req')}</div>`; }).join('');
     if (n) h += `<div id="in-res">` + sec('01', '점검 결과', res + (done ? (st.insp.some(x => x.found) ? '<p>누설 부위를 찾았습니다. 다음 STEP에서 내 조사 과정을 현업 방식과 나란히 놓고 봅니다.</p>' : '<p>두 번의 점검에서 누설을 찾지 못했습니다. 실제 업무라면 여기서 사수와 범위를 다시 잡습니다. 다음 STEP에서 내 조사 과정을 현업 방식과 나란히 놓고, 어느 걸음에서 갈렸는지 확인합니다.</p>') : '<p>이 장비에서는 누설을 찾지 못했습니다. 남은 점검은 한 번입니다. 조사 화면으로 돌아가 남은 한도 안에서 다시 좁힌 뒤 2차 요청서를 냅니다.</p>')) + '</div>';
     root.innerHTML = h;
   }
@@ -6068,12 +6074,12 @@ window.FLP = (function () {
     const root = $('#x-eff2'); if (!root) return; const p = st.p7, E = st.x.eff2; if (!p.effPassed) { root.innerHTML = ''; return; }
     const list = p.ap.map(run).filter(r => r && r.tool === 'segmean' && netOf(r) != null), segs = [...new Set(list.map(segOf))];
     let b = `<p>보고한 값은 조치 전과 뒤의 기간을 어떻게 잡았는지에 따라 달라집니다. 「AI 분석」에서 <b>다른 기간</b>으로 한 번 더 계산해 적용하고, 어느 기간을 채택할지 정합니다.</p>` + (list.length ? tbl(['결과', '기간', '옆 Bay 몫', '줄어든 양 (ppb)'], list.map(r => [r.name, segOf(r), r.res.net != null ? '뺌' : '안 뺌', f3(netOf(r))]), '') : '');
-    if (E) b += said('채택한 기간', E.seg + ' → ' + f3(E.net) + ' ppb', 'val') + said('이유', E.why);
+    if (E && !D('eff2-edit')) b += said('최종 채택', E.seg + ' → ' + f3(E.net) + ' ppb', 'val') + said('이유', E.why) + ((st.x.eff2hist || []).length ? said('이전 채택', st.x.eff2hist.map(h => h.seg + ' → ' + f3(h.net) + ' ppb (' + h.at + ')').join('\n')) : '') + (segs.length > 1 ? '<div class="row"><button type="button" data-act="eff2-edit">채택 바꾸기</button></div>' : '');
     else if (segs.length < 2) b += '<div class="flp-none">기간이 다른 결과를 하나 더 적용하면 여기서 고를 수 있습니다.</div>';
     else b += `<div class="flp-form"><label class="f"><b>채택할 결과</b><select data-d="eff2-pick"><option value="">결과 선택</option>${list.map(r => `<option value="${r.id}"${D('eff2-pick') === r.id ? ' selected' : ''}>${esc(r.name)} · ${esc(segOf(r))} · ${f3(netOf(r))}</option>`).join('')}</select></label>${fld('eff2-why', '이 기간을 채택하는 이유', '조치 전 추세, 조치일, 공통 설비가 바뀐 날을 놓고 적습니다')}<div class="row"><button type="button" class="primary" data-act="eff2-save">남기기</button>${msgEl('eff2-msg')}</div></div>`;
     root.innerHTML = sec('05', '기간을 바꿔도 같은가', b);
   }
-  function eff2Save() { const r = run(D('eff2-pick')); if (!r) { setMsg('eff2-msg', '채택할 결과를 고르세요.'); return; } if (val('eff2-why').length < 20) { setMsg('eff2-msg', '이유를 20자 이상 적으세요.'); return; } st.x.eff2 = { id: r.id, seg: segOf(r), net: netOf(r), why: val('eff2-why'), at: now() }; save(); renderEff2(); refreshNav(); }
+  function eff2Save() { const r = run(D('eff2-pick')); if (!r) { setMsg('eff2-msg', '채택할 결과를 고르세요.'); return; } if (val('eff2-why').length < 20) { setMsg('eff2-msg', '이유를 20자 이상 적으세요.'); return; } if (st.x.eff2 && st.x.eff2.id !== r.id) (st.x.eff2hist = st.x.eff2hist || []).push(st.x.eff2); st.x.eff2 = { id: r.id, name: r.name, seg: segOf(r), net: netOf(r), sub: r.res.net != null, why: val('eff2-why'), at: now() }; D('eff2-edit', ''); save(); renderEff2(); refreshNav(); }
 
   // STEP 7-6 운영안 인계
   function renderOps() {
@@ -6121,6 +6127,7 @@ window.FLP = (function () {
         const R = FLE.soloReveal(k);
         h += sec('05', '인계서', fin('제출한 인계서', esc(S.hand.at) + '에 제출했습니다.', [['잠정 판단', S.hand.judge], ['근거로 쓴 기록', S.hand.evid], ['누구에게 무엇을 먼저 요청할지', S.hand.ask], ['다시 조사할 조건', S.hand.redo]]));
         h += sec('06', '다음 교대조의 회신', `<div class="mentor"><small>다음 교대조</small>${esc(R.follow)}</div><div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` + soloRuleHTML(k));
+        { const o = k === 'A' ? 'B' : 'A', O = st.x.solo[o]; h += O.hand ? `<div class="banner"><span>두 사건을 모두 인계했습니다. PT 과제를 시작할 수 있습니다.</span><button type="button" class="xb primary" data-go="s-9-1">PT 과제 확인 →</button></div>` : `<div class="banner warn"><span>사건 ${o} 인계서가 남았습니다. 두 사건을 모두 인계하면 PT가 열립니다. 먼저 낸 사건 ${k}의 회신과 인계서는 그대로 남습니다.</span><button type="button" class="xb primary" data-go="${o === 'A' ? 's-8-1' : 's-8-2'}">사건 ${o} ${O.start ? '이어서 하기' : '시작하기'} →</button></div>`; }
         h += sec('07', '돌아보기', S.back ? said('회신을 보고 달라진 점', S.back.text) : `<div class="flp-form">${fld(K('back'), '회신과 현업 방식을 보고, 내 인계에서 유지할 것과 고칠 것', '맞았는지보다 어디까지 말할 수 있었는지를 적습니다')}<div class="row"><button type="button" class="primary" data-act="so-back" data-k="${k}">남기기</button>${msgEl(K('msg4'))}</div></div>`);
       } else if (S.reqs.length) {
         h += sec('05', '인계서', `<p>다음 교대조에 넘길 내용입니다. 제출하면 고칠 수 없고, 다음 교대조의 회신이 옵니다.</p><div class="flp-form">` + fld(K('judge'), '잠정 판단', '지금 자료로 어디까지 말할 수 있는지, 다른 팀의 주장을 어떻게 보는지 적습니다') + fld(K('evid'), '근거로 쓴 기록', '어느 기록의 어느 날 값을 무엇과 비교했는지 적습니다') + fld(K('ask'), '누구에게 무엇을 먼저 요청할지', '한 가지만 요청할 수 있습니다', 1) + fld(K('redo'), '다시 조사할 조건', '어떤 값이 나오면 판단을 다시 볼지 적습니다', 1) + `<div class="row"><button type="button" class="primary" data-act="so-hand" data-k="${k}">인계서 제출</button>${msgEl(K('msg3'))}</div></div>`);
@@ -6139,7 +6146,15 @@ window.FLP = (function () {
 
   // ---------- 그리기와 이벤트 ----------
   const RENDER = { 's-7-1': renderP7Own, 's-5-3': renderRaw, 's-6-1': renderHyp, 's-6-3': renderCounter, 's-7-6': renderOps, 's-8-1': () => renderSolo('A'), 's-8-2': () => renderSolo('B'), 's-5-2': renderP5, 's-5-4': renderP5R, 's-6-2': renderInv, 's-6-4': renderInsp, 's-6-5': renderReveal, 's-7-2': () => { renderEff(); renderEff2(); }, 's-7-4': renderNow, 's-7-5': renderRule };
-  function render(step) { const f = RENDER[step]; if (!f) { decorate(step); return; } const s = $('#' + step); if (s && s.dataset.need && !ok(s.dataset.need)) return; try { f(); } catch (e) { console.error(e); } decorate(step); }
+  // 7-2에서 채택을 바꾼 뒤 PT로 오면 알린다. 본문은 자동으로 바꾸지 않는다
+  const effSig = () => (st.x.eff2 ? st.x.eff2.id + '|' + st.x.eff2.at : '');
+  function effNote() {
+    const host = $('#p8-split'); if (!host) return; let n = $('#p8-effnote'); if (!n) { n = document.createElement('div'); n.id = 'p8-effnote'; host.parentNode.insertBefore(n, host); }
+    const E = st.x.eff2, H = st.x.eff2hist || []; if (!E || !H.length || D('eff-ack') === effSig()) { n.innerHTML = ''; return; }
+    let P8 = null; try { P8 = FLP8.state(); } catch (e) { } const cur = P8 ? (P8.submitted ? P8.submitted.secs.s4 : (P8.doc && P8.doc.s4 ? P8.doc.s4.text : '')) : '';
+    n.innerHTML = `<div class="banner warn"><span>조치 효과의 최종 채택이 바뀌었습니다. 지금 ${f3(E.net)} ppb (${esc(E.seg)}), 이전 ${f3(H[H.length - 1].net)} ppb. PT의 「조치」 문장은 자동으로 바뀌지 않습니다.</span><button type="button" class="xb bt-out" data-act="eff-cmp">${D('eff-cmp') ? '비교 닫기' : '기존 문장과 비교'}</button><button type="button" class="xb primary" data-act="eff-ack">확인했습니다</button></div>` + (D('eff-cmp') ? `<div class="req-got">${said('지금 PT의 「조치」', cur || '(아직 쓰지 않았습니다)')}${said('최종 채택한 계산', f3(E.net) + ' ppb 감소 · 기간 ' + E.seg + '\n채택 이유: ' + E.why)}</div>` : '');
+  }
+  function render(step) { if (step === 's-9-2') { try { effNote(); } catch (e) { } } const f = RENDER[step]; if (!f) { decorate(step); return; } const s = $('#' + step); if (s && s.dataset.need && !ok(s.dataset.need)) return; try { f(); } catch (e) { console.error(e); } decorate(step); }
   const ACT = {
     'p5-submit': p5Submit, 'p5r-submit': p5rSubmit, 'p5r-edit': () => { D('p5r-edit', '1'); renderP5R(); },
     'req-open': b => { if (b.dataset.k === 'memo' && !candNow().length) { toast('위의 「후보 순위표」를 먼저 확정하세요. 작업 메모는 순위표에 올린 장비만 요청할 수 있습니다.'); const c = $('#inv-pane .cand'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } D('req-open', b.dataset.k); D('req-ids', ''); renderPane(); }, 'req-cancel': () => { D('req-open', ''); renderPane(); }, 'req-send': b => reqSend(b.dataset.k), 'cd-edit': candEdit, 'cd-cancel': () => { D('cd-edit', ''); renderPane(); }, 'cd-save': candSave, 'cd-review': candReviewSend,
@@ -6147,6 +6162,7 @@ window.FLP = (function () {
     'p7-open': () => { if (!need('p7-pred', 20)) { $('#p7-msg').textContent = '예측을 20자 이상 적으세요.'; return; } st.p7.predict = { text: D('p7-pred').trim(), at: now() }; save(); renderEff(); syncPanel(); },
     're-ask': toAsk, 'to-ask': toAsk, 'note-open': openNotes, 'att-raw': rawView, 'in-go': b => inGo(+b.dataset.i), 'in-next': inNext, 'in-res': () => { const n = $('#in-res'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     'rv-tab': b => { D('rv-tab', b.dataset.i); renderReveal(); }, 'rv-save': () => { const v = D('rv-text').trim() || (st.x.refl6 ? st.x.refl6.text : ''); if (!v) return; st.x.refl6 = { text: v, at: now() }; save(); renderReveal(); toast('돌아보기를 저장했습니다.'); },
+    'eff2-edit': () => { D('eff2-edit', '1'); if (st.x.eff2) D('eff2-pick', st.x.eff2.id); renderEff2(); }, 'eff-ack': () => { D('eff-ack', effSig()); save(); effNote(); }, 'eff-cmp': () => { D('eff-cmp', D('eff-cmp') ? '' : '1'); effNote(); },
     'raw-check': rawCheck, 'raw-save': rawSave, 'hyp-save': hypSave, 'ct-save': ctSave, 'ct-edit': () => { D('ct-edit', '1'); renderCounter(); }, 'eff2-save': eff2Save, 'ops-save': opsSave,
     'so-start': b => soloAct(b.dataset.k, 'start'), 'so-req': b => soloAct(b.dataset.k, 'req'), 'so-hand': b => soloAct(b.dataset.k, 'hand'), 'so-back': b => soloAct(b.dataset.k, 'back'),
     'p7-eff': () => { effSubmit(); renderEff2(); }, 'now-submit': nowSubmit, pick: b => pick(+b.dataset.i), unpick: b => { st.p7.picks.splice(+b.dataset.i, 1); save(); renderRule(); }, valid: b => validate(+b.dataset.i), interp,
@@ -6194,7 +6210,7 @@ window.FLP = (function () {
     put('p6', '점검 요청서', st.insp.map((x, i) => (i + 1) + '차 · ' + x.id + ' · ' + x.part + '\n근거: ' + x.basis + '\n한계: ' + x.limit + '\n2순위: ' + x.second + ' · 확신: ' + x.conf + (x.changed ? '\n1차 결과를 보고 바꾼 것: ' + x.changed : '')).join('\n\n'), 's-6-4');
     put('p6', '점검 결과', st.insp.map((x, i) => (i + 1) + '차 ' + x.id + ': ' + x.text).join('\n'), 's-6-4');
     const p = st.p7;
-    put('p7', '조치 효과', p.effPassed ? '조치로 줄어든 양 ' + p.eff.v.toFixed(2) + ' ppb (' + p.effTries + '번째 보고에서 확인)\n구한 방법: ' + p.eff.basis + (p.predict ? '\n미리 적은 예측: ' + p.predict.text : '') : '', 's-7-2');
+    put('p7', '조치 효과', p.effPassed ? (st.x.eff2 ? '최종 채택: ' + f3(st.x.eff2.net) + ' ppb 감소 · 기간 ' + st.x.eff2.seg + (st.x.eff2.sub != null ? ' · 옆 Bay와 같이 움직인 몫 ' + (st.x.eff2.sub ? '뺌' : '안 뺌') : '') + (st.x.eff2.name ? ' · ' + st.x.eff2.name : '') + '\n채택 이유: ' + st.x.eff2.why + '\n\n최초 보고: ' : '') + '조치로 줄어든 양 ' + p.eff.v.toFixed(2) + ' ppb (' + p.effTries + '번째 보고에서 확인)\n구한 방법: ' + p.eff.basis + (p.predict ? '\n미리 적은 예측: ' + p.predict.text : '') : '', 's-7-2');
     put('p7', '감시 규칙 설정', p.interp ? FLA.KO_P(p.interp.p) + '\n후보: ' + p.picks.map((k, i) => (i + 1) + ') ' + FLA.KO_P(k.p) + (k.why ? ' · 이유: ' + k.why : '')).join(' / ') : '', 's-7-5');
     const x = st.x, nw = p.nowRef;
     if (x.raw && x.raw.at) put('p5', '원자료 대조', x.raw.days.map(q => dstr(q.d) + ': 쓴 값 ' + q.n + '개, 일평균 ' + q.mean.toFixed(3) + (q.gap ? ' (빈 값이 있는 날)' : '')).join('\n') + '\n확인한 것: ' + x.raw.note, 's-5-3');
@@ -6210,7 +6226,29 @@ window.FLP = (function () {
     return L;
   }
   const next = k => { const order = ['a', 'r', 'b', 'h', 'k', 'c', 'd', 'e', 'f', 'o', 'p'], to = { a: 's-5-2', r: 's-5-3', b: 's-5-4', h: 's-6-1', k: 's-6-3', c: 's-6-4', d: 's-7-2', e: 's-7-4', f: 's-7-5', o: 's-7-6', p: st.x.solo.A.hand ? 's-8-2' : 's-8-1' }; for (const x of order) { if (!ok(x)) return to[x]; if (x === k) break; } return to[k]; };
-  return { boot, ok, next, aiOn, aiSend, items, render, state: () => st, reset() { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); } };
+  function stat(id, seen) {
+    const p = st.p5, p7 = st.p7, x = st.x, R = (done, label) => ({ done: !!done, label: label || '' });
+    let P8 = null; try { P8 = window.FLP8 && FLP8.state ? FLP8.state() : null; } catch (e) { }
+    switch (id) {
+      case 's-5-1': case 's-7-1': case 's-7-3': case 's-9-1': case 's-6-5': return R(seen, seen ? '열람' : '');
+      case 's-5-2': return p.passed ? R(1, '기준 통과') : R(0, p.applied ? '검증 전' : '');
+      case 's-5-3': return x.raw && x.raw.at ? R(1, '대조 완료') : R(0, x.raw && x.raw.days && x.raw.days.length ? '대조 중' : '');
+      case 's-5-4': return R(p.report, p.report ? '보고 제출' : '');
+      case 's-6-1': return R(x.hyp, x.hyp ? '가설 저장' : '');
+      case 's-6-2': return st.cand.hist.length ? R(1, '후보 확정') : R(0, Object.keys(st.req).length ? '조사 중 · 순위 미확정' : '');
+      case 's-6-3': return R(x.counter, x.counter ? '검토 저장' : '');
+      case 's-6-4': return inspDone() ? R(1, '점검 종료') : R(0, st.insp.length ? '재조사 가능 · ' + (FLE.LIM.insp - st.insp.length) + '회 남음' : '');
+      case 's-7-2': return p7.effPassed && x.eff2 ? R(1, '채택 완료') : R(0, p7.effPassed ? '보고 확인' : p7.predict ? '작성 중' : '');
+      case 's-7-4': return R(p7.nowPassed, p7.nowPassed ? '점수 확인' : '');
+      case 's-7-5': return p7.interp ? R(1, '해석 제출') : R(0, p7.picks.some(k => k.valid) ? '검증 중' : '');
+      case 's-7-6': return R(x.ops, x.ops ? '운영안 인계' : '');
+      case 's-8-1': case 's-8-2': { const S = x.solo[id === 's-8-1' ? 'A' : 'B']; return S.hand ? R(1, '인계 완료') : R(0, S.start ? '조사 중' : ''); }
+      case 's-9-2': return P8 && P8.submitted ? R(1, '제출 완료') : R(0, P8 && (Object.keys(P8.doc || {}).length || Object.keys((P8.iv || {}).a || {}).length) ? '작성 중' : '');
+      case 's-9-3': return P8 && P8.submitted ? R(1, P8.review ? (P8.final && P8.final.exported ? '경험정리 완료' : '보고서 도착') : '모의 검수 대기') : R(0, '');
+    }
+    return R(seen, '');
+  }
+  return { boot, ok, next, aiOn, aiSend, items, render, stat, state: () => st, reset() { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); } };
 })();
 </script>
 <script>
@@ -6289,10 +6327,12 @@ window.FLP = (function () {
   setTab(0);
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) { go(b.dataset.go); $('#v3-app').classList.remove('menu-open'); } });
 
+  const isPrac = s => !!(s && s.dataset.prac !== undefined && window.FLP && FLP.stat);
   function paint() {
     $$('#v3-toc [data-go]').forEach(b => {
       const s = document.getElementById(b.dataset.go);
-      b.classList.toggle('done', done.has(b.dataset.go));
+      const stt = isPrac(s) ? FLP.stat(b.dataset.go, done.has(b.dataset.go)) : { done: done.has(b.dataset.go), label: '' };
+      b.classList.toggle('done', stt.done); b.dataset.st = stt.label;
       b.classList.toggle('lk', !okNeed(s));
       if (b.dataset.go === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
@@ -6300,7 +6340,7 @@ window.FLP = (function () {
     if (cur !== paintedCur) { paintedCur = cur; const ct = cs && cs.dataset.part !== undefined ? tabOf(cs.dataset.part) : 0; if (ct !== curTab) setTab(ct); }
     const grp = steps.filter(x => tabOf(x.dataset.part) === curTab), gi = grp.findIndex(x => x.id === cur);
     $('#v3-cardlab').textContent = curTab ? '실습 시작' : '개념 학습';
-    const dn = grp.filter(x => done.has(x.id)).length; $('#v3-cardcnt').textContent = dn + ' / ' + grp.length + ' 완료'; $('#v3-cardpct').textContent = Math.round(dn / grp.length * 100) + '%';
+    const dn = grp.filter(x => (isPrac(x) ? FLP.stat(x.id, done.has(x.id)).done : done.has(x.id))).length; $('#v3-cardcnt').textContent = dn + ' / ' + grp.length + ' 완료'; $('#v3-cardpct').textContent = Math.round(dn / grp.length * 100) + '%';
     $('#v3-cardbar').style.width = (dn / grp.length * 100) + '%';
     const on = $('#v3-toc [aria-current]'), sd = $('#v3-side');   // 목차에서 지금 스텝이 보이게
     if (on && sd) { const y = on.getBoundingClientRect().top - sd.getBoundingClientRect().top; if (y < 60 || y > sd.clientHeight - 90) sd.scrollTop += y - sd.clientHeight / 2; }
@@ -7624,7 +7664,7 @@ window.FLP = (function () {
     const st = v.S.st, sub = st.submitted;
     if (!st.review) {
       fixOn = false;
-      box.innerHTML = `<div class="p8-wait"><div class="p8-wait-h"><span class="p8-spin" aria-hidden="true"></span><div><b>현직자 검수 중입니다</b><p>검수가 끝나면 가입한 메일로 알려 드리고, 이 화면에 보고서가 열립니다.</p></div></div>`
+      box.innerHTML = `<div class="p8-wait"><div class="p8-wait-h"><span class="p8-spin" aria-hidden="true"></span><div><b>현직자 검수 중입니다 (데모: 모의 검수 대기 · 메일 미발송)</b><p>검수가 끝나면 가입한 메일로 알려 드리고, 이 화면에 보고서가 열립니다.</p></div></div>`
         + `<ol class="p8-tl"><li class="ok"><b>제출</b><span>${esc(sub.at)}</span></li><li class="on"><b>현직자 검수</b><span>진행 중</span></li><li><b>보고서 도착</b><span>메일 알림</span></li><li><b>PT 고치기</b><span>보고서를 본 뒤</span></li></ol></div>`
         + `<details class="v3-more p8-subview" open><summary>제출한 PT 보기</summary><p class="p8-subview-n">검수가 끝날 때까지 PT는 고칠 수 없습니다.</p><div class="p8-subview-b">${roSecs(sub.secs)}</div></details>`;
       return;
