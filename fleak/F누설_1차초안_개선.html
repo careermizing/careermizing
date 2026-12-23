@@ -2482,6 +2482,8 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* 공통 UX 개선안 v1 */
+html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
+.st .res-per button{margin-left:8px}
 #v3-toc .v3-ti[data-st]:not([data-st=""]){flex-wrap:wrap;height:auto;min-height:36px;row-gap:0;padding-top:6px;padding-bottom:6px}
 #v3-toc .v3-ti[data-st]:not([data-st=""])::after{content:attr(data-st);flex-basis:100%;padding-left:calc(2.4em + var(--gap-100,8px));font-size:11.5px;line-height:1.35;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v3-toc .v3-ti.done[data-st]::after{color:var(--ok)}
@@ -4792,6 +4794,11 @@ window.FLE = (function () {
     return { time: r[0], val: r[1], bay: r[2] };
   }
   function inspect(id) { const r = P.insp[id]; return r ? { found: !!r[0], text: r[1] } : null; }
+  function inspMatch(id, part) {
+    const r = P.insp[id]; if (!r || !r[0]) return { level: 'none' };
+    const t = String(part || ''), gas = /CHF\s*3/i.test(t), other = /(CF\s*4|C4F8|SF\s*6|Cl2|HBr)/i.test(t.replace(/CHF\s*3/ig, '')), where = /가스\s*박스|밸브|피팅/.test(t), elsewhere = /챔버|배기|뷰포트|O-?ring|펌프|로드락/i.test(t);
+    return gas && where && !elsewhere ? { level: 'both' } : (other && !gas) || (elsewhere && !where) ? { level: 'tool' } : { level: 'unsure' };
+  }
   // 후보 검토: 메모 한도를 다 쓴 후보에 점검에서 누설이 확인될 장비가 없으면 기준 수준의 힌트만 돌려준다. 장비 이름은 내보내지 않는다.
   const CAND_HINT = [
     ['후보를 고른 기준을 다시 봅시다. PART 5에서 보고한 상승 시작일을 기준으로, 그 며칠 앞뒤에 가스가 지나가는 부위를 건드린 작업이 있었던 장비를 모두 올렸는지 변경점 이력에서 다시 추려 보세요. 후보를 2대 더 올릴 수 있게 해 두겠습니다.', 2],
@@ -4892,7 +4899,7 @@ window.FLE = (function () {
 
   return {
     id: P.id, t0: P.t0, days: DAYS, limit: P.limit, hours: H, e: P.e, tools: P.tools, LIM, KINDS, POS, COMMON: Object.keys(COMMON).reduce((o, g) => { o[g] = Object.keys(COMMON[g]); return o; }, {}),
-    ALIASN: 5, toolOf, give, memoSearch, judgeDaily, measOptions, measure, inspect, candReview, e7: () => E7, train: () => P.train, judgeEffect, judgeNow, rawDay, judgeRaw, soloPub, soloGive, soloReveal, soloRule, opsNote: () => OPS_NOTE, judgeTrain, validate, okP, reveal, gasRecs,
+    ALIASN: 5, toolOf, give, memoSearch, judgeDaily, measOptions, measure, inspect, inspMatch, candReview, e7: () => E7, train: () => P.train, judgeEffect, judgeNow, rawDay, judgeRaw, soloPub, soloGive, soloReveal, soloRule, opsNote: () => OPS_NOTE, judgeTrain, validate, okP, reveal, gasRecs,
   };
 })();
 </script>
@@ -5666,6 +5673,9 @@ window.FLP = (function () {
     FChart.line(host, { t0: stamp(h0), step: 1, unit: 'ppb', height: 240, series: s, marks, bands, limit: v.res ? null : undefined });
     $('#inv-cap').textContent = cap.join(' · ');
   }
+  const perTable = r => { const v = st.view; if ((r.tool !== 'ew' && r.tool !== 'daily') || !(v.from > 0 || v.to < LAST)) return undefined;
+    const t = FLA.tableOf(r), all = D('res-all') === '1', rows = all ? t.rows : t.rows.filter(x => { const m = /^(\d+)\/(\d+)/.exec(String(x[0])); const d = m ? FLA.dayIdx(+m[1], +m[2]) : -1; return d >= v.from && d <= v.to; });
+    return `<p class="inv-note res-per">조회 기간 ${dstr(v.from)}~${dstr(v.to)} · ${all ? '전체 ' + t.rows.length + '행 표시' : rows.length + '행 표시 · 원본 ' + t.rows.length + '행'}. 조회는 계산을 다시 하지 않습니다. <button type="button" class="xb bt-out sm2" data-act="res-all">${all ? '선택한 기간만 보기' : '전체 ' + t.rows.length + '행 보기'}</button></p>` + tableHTML({ head: t.head, rows }); };
   function renderPane() {
     const pane = $('#inv-pane'); if (!pane) return; const v = st.view, tab = v.tab;
     let h = '';
@@ -5705,7 +5715,7 @@ window.FLP = (function () {
     } else if (tab === 'res') {
       const list = st.ap6.map(run).filter(Boolean);
       h = !list.length ? emptyHTML('적용한 분석 결과가 없습니다. 계산을 요청하고 결과 카드에서 「화면에 적용」을 누르면 여기에 모입니다.')
-        : list.map((r, i) => runBox(r, { open: i === 0, max: r.tool === 'corr' ? 0 : 12, html: r.tool === 'corr' && !r.lite && i === 0 ? `<div class="inv-bar"><label>겹쳐 볼 장비 <select data-v="ovl">${toolOpts(r.res.rows.some(x => x.id === v.ovl) ? v.ovl : r.res.rows[0].id, r.res.rows.map(x => x.id))}</select></label></div><div id="inv-ovl" class="flp-chart"></div><p class="inv-cap">선: 이 결과가 F로 쓴 값. 회색 띠: 이 결과의 조건에서 그 장비가 Run 중이던 시간(40분 중 20분 이상).</p>` : '' })).join('');
+        : list.map((r, i) => runBox(r, Object.assign(perTable(r) === undefined ? {} : { table: perTable(r) }, { open: i === 0, max: r.tool === 'corr' ? 0 : 12, html: r.tool === 'corr' && !r.lite && i === 0 ? `<div class="inv-bar"><label>겹쳐 볼 장비 <select data-v="ovl">${toolOpts(r.res.rows.some(x => x.id === v.ovl) ? v.ovl : r.res.rows[0].id, r.res.rows.map(x => x.id))}</select></label></div><div id="inv-ovl" class="flp-chart"></div><p class="inv-cap">선: 이 결과가 F로 쓴 값. 회색 띠: 이 결과의 조건에서 그 장비가 Run 중이던 시간(40분 중 20분 이상).</p>` : '' }))).join('');
     } else if (tab === 'meas') {
       const left = FLE.LIM.meas - st.meas.length, kind = D('ms-kind') || 'tool', id = D('ms-tool') || 'ET-01', grp = D('ms-grp') || Object.keys(FLE.COMMON)[0];
       h = `<p class="inv-note">현장 측정은 사람이 휴대용 측정기를 들고 가서 잽니다. 최근 사흘(10/9~10/11) 가운데 조건이 맞는 때의 값과, 같은 시각의 Bay 모니터 값을 함께 알려 줍니다. 남은 횟수 ${left}번.</p>`
@@ -5816,6 +5826,7 @@ window.FLP = (function () {
   function inPeek() { const c = lastCaret; D('in-peek', D('in-peek') ? '' : '1'); save(); renderInsp(); if (!D('in-peek')) restoreCaret(c && c.d === 'in-basis' ? c : null); }
   function inBig() { D('ret', JSON.stringify({ step: 's-6-4', inStep: +D('in-step') || 0, y: (document.scrollingElement || document.documentElement).scrollTop || window.scrollY, caret: lastCaret && /^in-/.test(lastCaret.d) ? lastCaret : null, label: '점검 요청서 · 판단 근거' })); save(); location.hash = 's-6-2'; }
   function inCite() { const C = st.x.counter; if (!C || !C.weak) return; const cur = D('in-basis'), add = '[6-3 반대 근거] ' + C.weak; if (cur.includes(C.weak)) { toast('이미 같은 내용이 들어 있습니다.'); return; } D('in-basis', (cur ? cur.replace(/\s+$/, '') + '\n' : '') + add); D('in-cited', '1'); save(); renderInsp(); const n = $('[data-d="in-basis"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+  const MATCH_KO = { both: '장비와 부위가 모두 일치합니다.', tool: '장비는 일치하지만 가스나 부위는 내가 적은 것과 다릅니다.', unsure: '장비는 일치합니다.', none: '이 장비에서는 누설을 찾지 못했습니다.' };
   const candGuard = () => (!st.cand.hist.length ? '조사 화면(STEP 6-2)의 「후보 순위표」를 먼저 확정하세요. 점검은 순위표의 1순위 장비부터 요청합니다.' : st.insp.length === 1 && !st.cand.hist.some(c => c.afterInsp >= 1) ? '1차 점검이 빗나갔습니다. 조사 화면(STEP 6-2)에서 후보 순위표를 고쳐 확정한 뒤 2차 요청서를 냅니다.' : '');
   const inCheck = k => {
     if (k === 0) { const g = candGuard(); if (g) return g; if (!D('in-tool')) return '점검할 장비를 고르세요.'; if (D('in-tool') !== candNow()[0].id) return '점검할 장비가 후보 순위표의 1순위(' + candNow()[0].id + ')와 다릅니다. 판단이 바뀌었다면 조사 화면에서 순위를 고쳐 확정하세요.'; if (!need('in-part', 4)) return '의심하는 가스와 부위를 적으세요.'; }
@@ -5826,6 +5837,7 @@ window.FLP = (function () {
   function renderInsp() {
     const root = $('#insp'); if (!root) return;
     const n = st.insp.length, done = inspDone(), second = n === 1, k = Math.min(3, +D('in-step') || 0);
+    document.documentElement.dataset.inform = done ? '' : '1';
     if (!done && !candGuard()) { const c = candNow(); if (!D('in-tool') && c[0] && !st.insp.some(x => x.id === c[0].id)) D('in-tool', c[0].id); if (!D('in-second') && c[1]) D('in-second', c[1].id + ' '); }
     let h = '';
     if (!done) {
@@ -5847,7 +5859,7 @@ window.FLP = (function () {
           + `<section class="jsub2"><div class="jsub-r"><h3>제출될 점검 요청</h3><p>기술팀이 이 장비를 세우고 가스 계통을 점검합니다.</p><dl><div><dt>점검할 장비</dt><dd>${esc(D('in-tool'))}</dd></div><div><dt>의심하는 가스와 부위</dt><dd>${esc(D('in-part').trim())}</dd></div><div><dt>점검 횟수</dt><dd>${FLE.LIM.insp}번 가운데 ${n + 1}번째${n + 1 >= FLE.LIM.insp ? ' · 이번이 마지막 요청입니다' : ' · 요청 뒤 ' + (FLE.LIM.insp - n - 1) + '번 남습니다'}</dd></div></dl></div><div class="jsub-m">제출하면 되돌릴 수 없고, 점검 결과가 바로 옵니다.</div><div class="jsub-act"><span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-send">기술팀에 제출 (${n + 1}/${FLE.LIM.insp})</button></div></section>`;
       }
     }
-    const res = st.insp.map((x, i) => { const w = (a, b) => `<div class="jfin-why"><span>${a}</span><p>${b}</p></div>`; return `<div class="in-item ${x.found ? 'hit' : 'miss'}"><div class="in-h"><b>${i + 1}차 점검 · ${esc(x.id)}</b><span class="schip ${x.found ? 's-green' : 's-gray'}">${x.found ? '누설 확인' : '이상 없음'}</span><span>${esc(x.at)}</span></div><div class="mmsg ${x.found ? 'ok' : 'miss'}">${AV}<div class="mm-b"><div class="cm-n"><b>기술팀 회신</b><span>${esc(x.at)}</span></div><p>${esc(x.text)}</p></div></div><div class="cmp2">${w('내가 적은 의심 가스와 부위', esc(x.part))}${w('기술팀이 확인한 것', esc(x.found ? x.text : '이 장비에서는 누설을 찾지 못했습니다.'))}</div><p class="inv-note">부위는 직접 쓴 글이라 일치 여부를 자동으로 판정하지 않습니다. 두 줄을 직접 비교해 보세요.</p>${more('내가 낸 요청서', w('의심하는 가스와 부위', esc(x.part)) + w('근거', br(x.basis)) + w('한계', br(x.limit)) + w('2순위', esc(x.second)) + w('확신', esc(x.conf)) + (x.changed ? w('1차 결과를 보고 바꾼 것', br(x.changed)) : ''), false, 'flp-cd in-req')}</div>`; }).join('');
+    const res = st.insp.map((x, i) => { const w = (a, b) => `<div class="jfin-why"><span>${a}</span><p>${b}</p></div>`; return `<div class="in-item ${x.found ? 'hit' : 'miss'}"><div class="in-h"><b>${i + 1}차 점검 · ${esc(x.id)}</b><span class="schip ${x.found ? 's-green' : 's-gray'}">${x.found ? '누설 확인' : '이상 없음'}</span><span>${esc(x.at)}</span></div><div class="mmsg ${x.found ? 'ok' : 'miss'}">${AV}<div class="mm-b"><div class="cm-n"><b>기술팀 회신</b><span>${esc(x.at)}</span></div><p>${esc(x.text)}</p></div></div><div class="cmp2">${w('내가 적은 의심 가스와 부위', esc(x.part))}${w('기술팀이 확인한 것', esc(x.found ? x.text : '이 장비에서는 누설을 찾지 못했습니다.'))}</div><p class="inv-note" data-match="${FLE.inspMatch(x.id, x.part).level}"><b>${esc(MATCH_KO[FLE.inspMatch(x.id, x.part).level])}</b>${FLE.inspMatch(x.id, x.part).level === 'unsure' ? ' 부위는 직접 쓴 글이라 일치 여부를 단정하지 않습니다. 두 줄을 직접 비교해 보세요.' : ''}</p>${more('내가 낸 요청서', w('의심하는 가스와 부위', esc(x.part)) + w('근거', br(x.basis)) + w('한계', br(x.limit)) + w('2순위', esc(x.second)) + w('확신', esc(x.conf)) + (x.changed ? w('1차 결과를 보고 바꾼 것', br(x.changed)) : ''), false, 'flp-cd in-req')}</div>`; }).join('');
     if (n) h += `<div id="in-res">` + sec('01', '점검 결과', res + (done ? (st.insp.some(x => x.found) ? '<p>누설 부위를 찾았습니다. 다음 STEP에서 내 조사 과정을 현업 방식과 나란히 놓고 봅니다.</p>' : '<p>두 번의 점검에서 누설을 찾지 못했습니다. 실제 업무라면 여기서 사수와 범위를 다시 잡습니다. 다음 STEP에서 내 조사 과정을 현업 방식과 나란히 놓고, 어느 걸음에서 갈렸는지 확인합니다.</p>') : '<p>이 장비에서는 누설을 찾지 못했습니다. 남은 점검은 한 번입니다. 조사 화면으로 돌아가 남은 한도 안에서 다시 좁힌 뒤 2차 요청서를 냅니다.</p>')) + '</div>';
     root.innerHTML = h;
   }
@@ -6158,7 +6170,7 @@ window.FLP = (function () {
   const ACT = {
     'p5-submit': p5Submit, 'p5r-submit': p5rSubmit, 'p5r-edit': () => { D('p5r-edit', '1'); renderP5R(); },
     'req-open': b => { if (b.dataset.k === 'memo' && !candNow().length) { toast('위의 「후보 순위표」를 먼저 확정하세요. 작업 메모는 순위표에 올린 장비만 요청할 수 있습니다.'); const c = $('#inv-pane .cand'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } D('req-open', b.dataset.k); D('req-ids', ''); renderPane(); }, 'req-cancel': () => { D('req-open', ''); renderPane(); }, 'req-send': b => reqSend(b.dataset.k), 'cd-edit': candEdit, 'cd-cancel': () => { D('cd-edit', ''); renderPane(); }, 'cd-save': candSave, 'cd-review': candReviewSend,
-    'memo-find': memoFind, 'ms-send': msSend, 'in-send': inSend, 'inv-jump': b => invJump(b.dataset.to), 'req-go': b => reqGo(b.dataset.k), 'ret-go': retGo, 'in-peek': inPeek, 'in-big': inBig, 'in-cite': inCite,
+    'memo-find': memoFind, 'ms-send': msSend, 'in-send': inSend, 'res-all': () => { D('res-all', D('res-all') === '1' ? '' : '1'); renderPane(); }, 'inv-jump': b => invJump(b.dataset.to), 'req-go': b => reqGo(b.dataset.k), 'ret-go': retGo, 'in-peek': inPeek, 'in-big': inBig, 'in-cite': inCite,
     'p7-open': () => { if (!need('p7-pred', 20)) { $('#p7-msg').textContent = '예측을 20자 이상 적으세요.'; return; } st.p7.predict = { text: D('p7-pred').trim(), at: now() }; save(); renderEff(); syncPanel(); },
     're-ask': toAsk, 'to-ask': toAsk, 'note-open': openNotes, 'att-raw': rawView, 'in-go': b => inGo(+b.dataset.i), 'in-next': inNext, 'in-res': () => { const n = $('#in-res'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     'rv-tab': b => { D('rv-tab', b.dataset.i); renderReveal(); }, 'rv-save': () => { const v = D('rv-text').trim() || (st.x.refl6 ? st.x.refl6.text : ''); if (!v) return; st.x.refl6 = { text: v, at: now() }; save(); renderReveal(); toast('돌아보기를 저장했습니다.'); },
@@ -6208,7 +6220,7 @@ window.FLP = (function () {
     put('p6', '분석에 쓴 조건', st.ap6.map(run).filter(Boolean).slice(0, 4).map(r => '[' + r.name + '] ' + FLA.TOOL_KO[r.tool] + '\n' + cs(r)).join('\n\n'), 's-6-2');
     put('p6', '현장 측정', st.meas.map(m => m.label + ': ' + m.val.toFixed(2) + ' ppb (같은 시각 Bay 모니터 ' + m.bay.toFixed(2) + ')\n이유: ' + m.why + '\n예상: ' + m.exp).join('\n\n'), 's-6-2');
     put('p6', '점검 요청서', st.insp.map((x, i) => (i + 1) + '차 · ' + x.id + ' · ' + x.part + '\n근거: ' + x.basis + '\n한계: ' + x.limit + '\n2순위: ' + x.second + ' · 확신: ' + x.conf + (x.changed ? '\n1차 결과를 보고 바꾼 것: ' + x.changed : '')).join('\n\n'), 's-6-4');
-    put('p6', '점검 결과', st.insp.map((x, i) => (i + 1) + '차 ' + x.id + ': ' + x.text).join('\n'), 's-6-4');
+    put('p6', '점검 결과', st.insp.map((x, i) => (i + 1) + '차 ' + x.id + ': ' + x.text + '\n   내가 적은 의심 가스와 부위: ' + x.part + ' → ' + MATCH_KO[FLE.inspMatch(x.id, x.part).level]).join('\n'), 's-6-4');
     const p = st.p7;
     put('p7', '조치 효과', p.effPassed ? (st.x.eff2 ? '최종 채택: ' + f3(st.x.eff2.net) + ' ppb 감소 · 기간 ' + st.x.eff2.seg + (st.x.eff2.sub != null ? ' · 옆 Bay와 같이 움직인 몫 ' + (st.x.eff2.sub ? '뺌' : '안 뺌') : '') + (st.x.eff2.name ? ' · ' + st.x.eff2.name : '') + '\n채택 이유: ' + st.x.eff2.why + '\n\n최초 보고: ' : '') + '조치로 줄어든 양 ' + p.eff.v.toFixed(2) + ' ppb (' + p.effTries + '번째 보고에서 확인)\n구한 방법: ' + p.eff.basis + (p.predict ? '\n미리 적은 예측: ' + p.predict.text : '') : '', 's-7-2');
     put('p7', '감시 규칙 설정', p.interp ? FLA.KO_P(p.interp.p) + '\n후보: ' + p.picks.map((k, i) => (i + 1) + ') ' + FLA.KO_P(k.p) + (k.why ? ' · 이유: ' + k.why : '')).join(' / ') : '', 's-7-5');
@@ -6329,6 +6341,7 @@ window.FLP = (function () {
 
   const isPrac = s => !!(s && s.dataset.prac !== undefined && window.FLP && FLP.stat);
   function paint() {
+    document.documentElement.dataset.step = cur || '';
     $$('#v3-toc [data-go]').forEach(b => {
       const s = document.getElementById(b.dataset.go);
       const stt = isPrac(s) ? FLP.stat(b.dataset.go, done.has(b.dataset.go)) : { done: done.has(b.dataset.go), label: '' };
