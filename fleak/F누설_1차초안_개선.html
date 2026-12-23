@@ -5314,7 +5314,7 @@ window.FLP = (function () {
   const memoLim = () => FLE.LIM.memo + st.cand.reviews.reduce((a, r) => a + (r.extra || 0), 0);
   const candNow = () => (st.cand.hist.length ? st.cand.hist[st.cand.hist.length - 1].rows : []);
   const candPending = () => (memoIds().length >= memoLim() ? FLE.candReview(memoIds(), st.cand.reviews.length) : null);
-  const REQ_TIME = { west: 1, events: 1, changes: 1, memo: 1, log: 1 };
+  const REQ_TIME = { memo: 1, log: 1 };
   function mat(step) {
     const p7 = /^s-7-/.test(step) && w7();
     return { e: p7 ? FLE.e7() : FLE.e, west: p7 || st.req.west ? FLE.give('west', null, p7) : null, guide: st.req.guide ? FLE.give('guide') : null,
@@ -5643,7 +5643,7 @@ window.FLP = (function () {
         if (got) body += `<div class="req-got">` + (multi ? said('받음', got.ids.join(', '), 'val') + got.hist.map(x => said('사유 (' + x.ids.join(', ') + ')', x.reason)).join('') : said('사유', got.reason)) + `</div>`;
         if (got && k === 'layout') body += `<ul class="req-doc">${FLE.give('layout').map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
         if (got && k === 'guide') { const g = FLE.give('guide'); body += `<div class="tablewrap flp-tw"><table><thead><tr><th>레시피</th><th>대상 장비</th><th>공정 사용 Gas</th><th>Run 시간 (분)</th></tr></thead><tbody>${g.recipes.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="req-proc"><b>정기 PM 절차</b> ${g.pm.map(esc).join(' → ')}</p><p class="req-proc"><b>BM 절차</b> ${g.bm.map(esc).join(' → ')}</p>`; }
-        if (open === k && can) body += `<div class="req-form flp-form">${multi ? `<div class="req-pick"><span>대상 장비 (${k === 'memo' ? '남은 ' + left + '대' : '한 번에 ' + FLE.LIM.logK + '대까지, 남은 ' + left + '번'})</span><div class="chips">${FLE.tools.filter(t => k !== 'memo' || candNow().some(c => c.id === t[0])).map(t => { const dis = k === 'memo' && memoIds().includes(t[0]); return `<label class="cchip"><input type="checkbox" data-pick="${t[0]}"${dis ? ' disabled checked' : ''}${(D('req-ids') || '').split(',').includes(t[0]) ? ' checked' : ''}>${t[0]}</label>`; }).join('')}</div></div>` : ''}${k === 'memo' && !candNow().length ? '<p class="inv-note">위의 「후보 순위표」를 먼저 확정하면 그 장비들이 여기에 나옵니다.</p>' : ''}${reqFields(k)}<div class="row"><button type="button" class="primary" data-act="req-send" data-k="${k}">요청 보내기</button><button type="button" data-act="req-cancel">취소</button><span class="status bad" id="req-msg"></span></div></div>`;
+        if (open === k && can) body += `<div class="req-form flp-form">${multi ? `<div class="req-pick"><span>대상 장비 (${k === 'memo' ? '남은 ' + left + '대' : '한 번에 ' + FLE.LIM.logK + '대까지, 남은 ' + left + '번'})</span><div class="chips">${FLE.tools.filter(t => k !== 'memo' || candNow().some(c => c.id === t[0])).map(t => { const dis = k === 'memo' && memoIds().includes(t[0]); return `<label class="cchip"><input type="checkbox" data-pick="${t[0]}"${dis ? ' disabled checked' : ''}${(D('req-ids') || '').split(',').includes(t[0]) ? ' checked' : ''}>${t[0]}</label>`; }).join('')}</div></div>` : ''}${reqFields(k)}<div class="row"><button type="button" class="primary" data-act="req-send" data-k="${k}">요청 보내기</button><button type="button" data-act="req-cancel">취소</button><span class="status bad" id="req-msg"></span></div></div>`;
         return (k === 'memo' ? candCard() : '') + `<div class="req-item${got ? ' got' : ''}"><div class="req-h"><div><small>${esc(K.sys)}</small><b>${esc(K.name)}</b><p>${esc(K.what)}</p></div><div class="req-r">${got ? `<span class="schip s-green">${CHECK}받음</span>` : ''}${K.limit ? `<span class="req-lim">${esc(K.limit)}</span>` : ''}${can && open !== k ? `<button type="button" class="xb bt-out" data-act="req-open" data-k="${k}">${got ? '더 요청' : '요청'}</button>` : (!can && multi ? '<span class="req-lim">한도를 다 썼습니다</span>' : '')}</div></div>${body}</div>`;
       }).join('') + '</div>';
     } else if (tab === 'events') {
@@ -5717,7 +5717,9 @@ window.FLP = (function () {
     const mentor = t => `<div class="mline">${AV}<div class="mline-b"><b>기반기술팀 사수</b><p>${esc(t)}</p></div></div>`;
     let h = `<div class="req-item cand${cur.length ? ' got' : ''}"><div class="req-h"><div><small>조사 계획</small><b>후보 순위표</b><p>작업 메모를 요청할 후보 장비를 의심하는 순서대로 올리고, 장비마다 올린 이유를 한 줄씩 적습니다. 작업 메모는 이 표에 올린 장비만 요청할 수 있습니다. 조사하며 생각이 바뀌면 고쳐서 다시 확정합니다. 앞의 순위는 기록으로 남습니다.</p></div><div class="req-r">${cur.length ? `<span class="schip s-green">${CHECK}확정 ${st.cand.hist.length}회</span>` : ''}<span class="req-lim">장비 ${n}대까지</span>${cur.length && !edit ? '<button type="button" class="xb bt-out" data-act="cd-edit">순위 고치기</button>' : ''}</div></div>`;
     if (edit) {
-      h += '<div class="req-form flp-form">' + Array.from({ length: n }, (_, i) => `<div class="inv-bar"><label>${i + 1}순위 <select data-d="cd-id-${i}" data-re="1">${toolOpts(D('cd-id-' + i), null, '선택 안 함')}</select></label><label class="grow">이 장비를 올린 이유<input type="text" data-d="cd-why-${i}" value="${esc(D('cd-why-' + i))}" placeholder="어느 기록의 무엇 때문에 의심하는지 적습니다"></label></div>`).join('')
+      let shown = 0; for (let i = 0; i < n; i++) if (D('cd-id-' + i)) shown = i + 1; shown = Math.max(2, Math.min(n, shown + 1));
+      h += '<div class="req-form flp-form">' + Array.from({ length: shown }, (_, i) => `<div class="inv-bar"><label>${i + 1}순위 <select data-d="cd-id-${i}" data-re="1">${toolOpts(D('cd-id-' + i), null, '선택 안 함')}</select></label><label class="grow">이 장비를 올린 이유<input type="text" data-d="cd-why-${i}" value="${esc(D('cd-why-' + i))}" placeholder="어느 기록의 무엇 때문에 의심하는지 적습니다"></label></div>`).join('')
+        + (shown < n ? '<p class="inv-note">장비를 고르면 다음 순위 칸이 열립니다. 장비 ' + n + '대까지 올릴 수 있습니다.</p>' : '')
         + (cur.length ? `<label class="f"><b>순위를 고친 이유</b>${ta('cd-note', '무엇을 보고 순위를 바꿨는지 적습니다', 2)}</label>` : '')
         + `<div class="row"><button type="button" class="primary" data-act="cd-save">후보 순위 확정</button>${cur.length ? '<button type="button" data-act="cd-cancel">취소</button>' : ''}<span class="status bad" id="cd-msg"></span></div></div>`;
     } else {
@@ -5734,6 +5736,7 @@ window.FLP = (function () {
     if (!rows.length) return setMsg('cd-msg', '후보 장비를 한 대 이상 올리세요.');
     if (new Set(rows.map(r => r.id)).size < rows.length) return setMsg('cd-msg', '같은 장비가 두 번 들어 있습니다.');
     const short1 = rows.find(r => r.why.length < 10); if (short1) return setMsg('cd-msg', short1.id + '을(를) 올린 이유를 10자 이상 적으세요.');
+    if (st.insp.some(x => x.id === rows[0].id)) return setMsg('cd-msg', rows[0].id + '은(는) 이미 점검한 장비입니다. 1순위에는 다음에 점검할 장비를 올리세요.');
     const lost = memoIds().filter(id => !rows.some(r => r.id === id)); if (lost.length) return setMsg('cd-msg', '작업 메모를 이미 받은 ' + lost.join(', ') + '은(는) 표에서 뺄 수 없습니다. 순위만 바꿀 수 있습니다.');
     const note = D('cd-note').trim(); if (st.cand.hist.length && note.length < 10) return setMsg('cd-msg', '순위를 고친 이유를 10자 이상 적으세요.');
     st.cand.hist.push({ rows, note, at: now(), afterInsp: st.insp.length }); D('cd-edit', ''); D('cd-note', ''); save(); renderPane(); toast('후보 순위를 확정했습니다. 이 장비들의 작업 메모를 요청할 수 있습니다.');
@@ -5764,8 +5767,9 @@ window.FLP = (function () {
   const IN_STEPS = ['점검 대상', '근거', '한계와 2순위', '확인·제출'];
   const IN_Q = ['어느 장비의 어디를 점검할지 정해 주세요.|이 요청서로 기술팀이 장비 한 대를 세웁니다.', '그 장비를 고른 근거를 적어 주세요.|자료에서 확인한 것을 숫자, 날짜와 함께 적습니다.', '이 근거로 말할 수 없는 것을 적어 주세요.|빗나갔을 때 다음에 볼 곳도 함께 정합니다.'];
   const PEN = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>';
+  const candGuard = () => (!st.cand.hist.length ? '조사 화면(STEP 6-2)의 「후보 순위표」를 먼저 확정하세요. 점검은 순위표의 1순위 장비부터 요청합니다.' : st.insp.length === 1 && !st.cand.hist.some(c => c.afterInsp >= 1) ? '1차 점검이 빗나갔습니다. 조사 화면(STEP 6-2)에서 후보 순위표를 고쳐 확정한 뒤 2차 요청서를 냅니다.' : '');
   const inCheck = k => {
-    if (k === 0) { if (!st.cand.hist.length) return '조사 화면의 「후보 순위표」를 먼저 확정하세요.'; if (st.insp.length === 1 && !st.cand.hist.some(c => c.afterInsp >= 1)) return '1차 점검이 빗나갔습니다. 조사 화면에서 후보 순위표를 다시 확정한 뒤 요청하세요.'; if (!D('in-tool')) return '점검할 장비를 고르세요.'; if (!need('in-part', 4)) return '의심하는 가스와 부위를 적으세요.'; }
+    if (k === 0) { const g = candGuard(); if (g) return g; if (!D('in-tool')) return '점검할 장비를 고르세요.'; if (D('in-tool') !== candNow()[0].id) return '점검할 장비가 후보 순위표의 1순위(' + candNow()[0].id + ')와 다릅니다. 판단이 바뀌었다면 조사 화면에서 순위를 고쳐 확정하세요.'; if (!need('in-part', 4)) return '의심하는 가스와 부위를 적으세요.'; }
     if (k === 1) { if (!need('in-basis', 40)) return '근거를 40자 이상 적으세요.'; if (st.insp.length === 1 && !need('in-changed', 15)) return '1차 결과를 보고 바꾼 것을 15자 이상 적으세요.'; }
     if (k === 2) { if (!need('in-limit', 15)) return '근거의 한계를 15자 이상 적으세요.'; if (!need('in-second', 4)) return '2순위를 적으세요.'; if (!D('in-conf')) return '확신의 정도를 고르세요.'; }
     return '';
@@ -5773,6 +5777,7 @@ window.FLP = (function () {
   function renderInsp() {
     const root = $('#insp'); if (!root) return;
     const n = st.insp.length, done = inspDone(), second = n === 1, k = Math.min(3, +D('in-step') || 0);
+    if (!done && !candGuard()) { const c = candNow(); if (!D('in-tool') && c[0] && !st.insp.some(x => x.id === c[0].id)) D('in-tool', c[0].id); if (!D('in-second') && c[1]) D('in-second', c[1].id + ' '); }
     let h = '';
     if (!done) {
       h += `<ol class="jstep">${IN_STEPS.map((t, i) => `<li class="${i < k ? 'done' : i === k ? 'cur' : ''}"><button type="button" class="xb" data-act="in-go" data-i="${i}"${i === k ? ' aria-current="step"' : ''}${i > k ? ' disabled' : ''}><i>${i < k ? '✓' : i + 1}</i><span>${t}</span></button></li>`).join('')}</ol>`;
@@ -5780,7 +5785,7 @@ window.FLP = (function () {
       if (k < 3) {
         const q = IN_Q[k].split('|');
         h += `<section class="jq"><div class="mentor"><small>기반기술팀 사수</small>${q[0]}<br>${q[1]}${k === 0 ? '<br>점검은 ' + FLE.LIM.insp + '번 가운데 <b>' + (n + 1) + '번째</b>입니다.' : ''}</div><div class="jq-a"><h3 class="jgrp-t">${k + 1}. ${IN_STEPS[k]}</h3><div class="flp-form">`
-          + (k === 0 ? `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"></label>`
+          + (k === 0 ? (candGuard() ? `<div class="banner warn"><span>${esc(candGuard())}</span></div>` : `<p class="inv-note">내 후보 순위: ${candNow().map((c, i) => (i + 1) + '. ' + esc(c.id)).join(' · ')}. 점검은 1순위 장비부터 요청합니다.</p>`) + `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"></label>`
             : k === 1 ? `<label class="f"><b>판단 과정과 근거</b><span class="jr-btns"><button type="button" class="xb bt-out sm2" data-go="s-6-2">자료 다시 보기</button><button type="button" class="xb bt-out sm2" data-act="note-open">관찰 노트 보기</button></span>${ta('in-basis', '어느 자료의 어느 값이 이 장비를 가리키는지, 숫자와 날짜를 넣어 적습니다', 5)}</label>${second ? `<label class="f"><b>1차 결과를 보고 바꾼 것</b>${ta('in-changed', '1차 점검 결과를 보고 무엇을 다시 확인했고 판단을 어떻게 바꿨는지 적습니다', 3)}</label>` : ''}`
             : `<label class="f"><b>이 근거의 한계</b>${ta('in-limit', '확인하지 못한 것, 다르게 설명될 수 있는 것을 적습니다', 3)}</label><label class="f"><b>빗나갈 경우의 2순위</b><input type="text" data-d="in-second" value="${esc(D('in-second'))}" placeholder="다음으로 볼 장비와 이유"></label><label class="f"><b>확신</b><select data-d="in-conf">${['', '낮음', '보통', '높음'].map(x => `<option value="${x}"${D('in-conf') === x ? ' selected' : ''}>${x || '선택'}</option>`).join('')}</select></label>`)
           + `<div class="jnav">${k ? `<button type="button" data-act="in-go" data-i="${k - 1}">이전</button>` : '<button type="button" data-go="s-6-2">조사 화면으로</button>'}<span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-next">다음 · ${k + 2}. ${IN_STEPS[k + 1]}</button></div></div></div></section>`;
@@ -6076,7 +6081,7 @@ window.FLP = (function () {
   function render(step) { const f = RENDER[step]; if (!f) { decorate(step); return; } const s = $('#' + step); if (s && s.dataset.need && !ok(s.dataset.need)) return; try { f(); } catch (e) { console.error(e); } decorate(step); }
   const ACT = {
     'p5-submit': p5Submit, 'p5r-submit': p5rSubmit, 'p5r-edit': () => { D('p5r-edit', '1'); renderP5R(); },
-    'req-open': b => { D('req-open', b.dataset.k); D('req-ids', ''); renderPane(); }, 'req-cancel': () => { D('req-open', ''); renderPane(); }, 'req-send': b => reqSend(b.dataset.k), 'cd-edit': candEdit, 'cd-cancel': () => { D('cd-edit', ''); renderPane(); }, 'cd-save': candSave, 'cd-review': candReviewSend,
+    'req-open': b => { if (b.dataset.k === 'memo' && !candNow().length) { toast('위의 「후보 순위표」를 먼저 확정하세요. 작업 메모는 순위표에 올린 장비만 요청할 수 있습니다.'); const c = $('#inv-pane .cand'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } D('req-open', b.dataset.k); D('req-ids', ''); renderPane(); }, 'req-cancel': () => { D('req-open', ''); renderPane(); }, 'req-send': b => reqSend(b.dataset.k), 'cd-edit': candEdit, 'cd-cancel': () => { D('cd-edit', ''); renderPane(); }, 'cd-save': candSave, 'cd-review': candReviewSend,
     'memo-find': memoFind, 'ms-send': msSend, 'in-send': inSend,
     'p7-open': () => { if (!need('p7-pred', 20)) { $('#p7-msg').textContent = '예측을 20자 이상 적으세요.'; return; } st.p7.predict = { text: D('p7-pred').trim(), at: now() }; save(); renderEff(); syncPanel(); },
     're-ask': toAsk, 'to-ask': toAsk, 'note-open': openNotes, 'att-raw': rawView, 'in-go': b => inGo(+b.dataset.i), 'in-next': inNext, 'in-res': () => { const n = $('#in-res'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
