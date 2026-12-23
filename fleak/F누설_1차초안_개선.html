@@ -2480,6 +2480,13 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 공통 UX 개선안 v1 */
+.st .inv-jump{margin:0 0 12px;gap:8px;align-items:center;flex-wrap:wrap}
+.st .retbar{position:sticky;top:0;z-index:8;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px}
+.st .in-peekbox{margin:8px 0 12px}
+@media(max-width:720px){.st .inv-tabs{flex-wrap:wrap;overflow-x:visible;position:static;background:var(--bg-base-light)}.st .inv-tabs button{flex:1 1 30%;text-align:center}.st .inv-jump button{flex:1 1 28%;min-height:44px}}
+</style>
 </head>
 <body>
 
@@ -4989,7 +4996,8 @@ function runInSandbox(code, input, ms) {
       else if ((m = /(?:지난|이전|직전|최근|뒤로)\s*(\d{1,2})\s*시간/.exec(t))) { p.win = 't'; p.len = +m[1]; }
       if (/있는 값만|남은 값만|가능한 값만|모자라도|다 차지 않(아도|으면|는)[^.]{0,20}(있는|계산)|양\s*끝[^.]{0,20}(있는|계산)/.test(t)) p.edge = 'avail';
       else if (/(다 차지 않|모자라|양\s*끝)[^.]{0,20}(비워|비움|제외|빼)/.test(t)) p.edge = 'full';
-      m = /(?:튐|잔차)[^.]{0,24}?(\d?\.\d+)\s*(?:ppb)?\s*(?:초과|넘|이상|보다|를 넘)/.exec(t); if (m) p.thr = +m[1];
+      m = /(?:튐|잔차)[^.]{0,24}?(\d?\.\d+)\s*(?:ppb)?\s*(?:을|를|이|가)?\s*(?:초과|넘|이상|보다)/.exec(t) || /(?:튐|잔차)[^.\d]{0,24}?[>＞≥]\s*=?\s*(\d?\.\d+)/.exec(t) || /(\d?\.\d+)\s*(?:ppb)?\s*(?:을|를)?\s*(?:초과|넘)[^.]{0,14}?(?:튐|잔차)/.exec(t); if (m) p.thr = +m[1];
+      else if (/튐/.test(t) && (m = /(\d?\.\d+)\s*ppb/.exec(t))) return { kind: 'ask', say: '튐 기준을 잔차 ' + m[1] + ' ppb 초과로 적용할까요? 맞다면 「튐은 잔차 ' + m[1] + ' ppb 초과」처럼 적어 다시 보내 주세요. 기준을 적지 않으면 제가 정하고 「AI가 정함」으로 표시합니다.' };
       if (/빈 값|결측|누락/.test(t) && /건너|빼고|제외|무시|채우지/.test(t)) p.skip = true;
     }
     if (tool === 'daycmp') { const ds = t.match(/\d{1,2}\/\d{1,2}/g) || []; if (ds.length >= 4) p.dates = ds.slice(0, 4); else if (ds.length === 2) p.split = ds; }
@@ -5612,13 +5620,23 @@ window.FLP = (function () {
 
   // ---------- PART 6: 조사 화면 ----------
   const TABS = [['req', '자료 요청'], ['events', '설비 이벤트'], ['changes', '변경점 이력'], ['memo', '작업 메모'], ['log', '가동 로그'], ['res', '분석 결과'], ['meas', '현장 측정']];
-  const noMat = name => `<div class="flp-none">${name}은(는) 아직 받지 않은 자료입니다. 「자료 요청」 탭에서 확인할 것과 이유를 적어 요청할 수 있습니다.</div>`;
+  const NOMAT_K = { '설비 이벤트': 'events', '장비 변경점 이력': 'changes', '작업 메모': 'memo', '가동 로그': 'log' };
+  const noMat = name => `<div class="flp-none">${name}은(는) 아직 받지 않은 자료입니다. 확인할 것과 이유를 적어 요청할 수 있습니다.${NOMAT_K[name] ? `<div class="row"><button type="button" class="xb bt-out" data-act="req-go" data-k="${NOMAT_K[name]}">${name} 요청</button></div>` : ''}</div>`;
   const inRange = s => { const h = hourOf(s); return h >= st.view.from * 24 && h < (st.view.to + 1) * 24; };
+  // 자료를 보러 갔다가 쓰던 자리로 돌아오기: 단계, 칸, 커서, 화면 위치를 기억한다
+  let lastCaret = null;
+  document.addEventListener('focusout', e => { const t = e.target; if (t && t.dataset && t.dataset.d && typeof t.selectionStart === 'number') lastCaret = { d: t.dataset.d, s: t.selectionStart, e: t.selectionEnd }; });
+  const restoreCaret = c => { c = c || lastCaret; if (!c) return; const n = $('[data-d="' + c.d + '"]'); if (!n) return; n.focus({ preventScroll: true }); try { n.setSelectionRange(c.s, c.e); } catch (e) { } };
+  const retGet = () => { try { return JSON.parse(D('ret') || 'null'); } catch (e) { return null; } };
+  function retGo() { const r = retGet(); if (!r) return; D('ret', ''); D('in-step', String(r.inStep)); save(); location.hash = r.step; setTimeout(() => { renderInsp(); restoreCaret(r.caret); window.scrollTo(0, r.y); const sc = document.scrollingElement; if (sc) sc.scrollTop = r.y; }, 160); }
+  function invJump(to) { st.view.tab = to === 'meas' ? 'meas' : 'req'; save(); $$('.inv-tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === st.view.tab))); renderPane(); const n = to === 'cand' ? $('#inv-pane .cand') : $('#inv .inv-tabs'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function reqGo(k) { st.view.tab = 'req'; save(); $$('.inv-tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'req'))); if (k === 'memo' && !candNow().length) { renderPane(); toast('「후보 순위표」를 먼저 확정하세요. 작업 메모는 순위표에 올린 장비만 요청할 수 있습니다.'); const c = $('#inv-pane .cand'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } D('req-open', k); D('req-ids', ''); renderPane(); const f = $('#inv-pane .req-form:not(.cand .req-form)') || $('#inv-pane .req-form'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   function renderInv() {
     const root = $('#inv'); if (!root) return;
     const v = st.view, std = run(st.p5.std);
     const ck = (k, on, t) => `<label class="cchip"><input type="checkbox" data-v="${k}"${on ? ' checked' : ''}>${t}</label>`;
-    root.innerHTML = `<div class="viz sim inv-top"><div class="obs-head"><div class="obs-top"><span class="obs-i">${FILE_IC}</span><b>관찰 기록</b></div><p>추세가 달라진 날이 있다면, 그 날짜와 그 무렵의 기록을 찾아 적어 두세요.</p><p>지금은 본 것만 적습니다. 판단은 STEP 6-3 반증 검토에서 정리합니다.</p></div><div class="pickbar inv-filters">
+    const ret = retGet();
+    root.innerHTML = (ret ? `<div class="banner retbar"><span>${esc(ret.label)}를 쓰던 중입니다. 쓰던 문장과 자리는 그대로 있습니다.</span><button type="button" class="xb primary" data-act="ret-go">${esc(ret.label)}로 돌아가기</button></div>` : '') + `<div class="row inv-jump" role="group" aria-label="조사 도구"><span class="pick-l">조사 도구</span><button type="button" class="xb bt-out" data-act="inv-jump" data-to="req">자료 요청</button><button type="button" class="xb bt-out" data-act="inv-jump" data-to="cand">후보 순위</button><button type="button" class="xb bt-out" data-act="inv-jump" data-to="meas">현장 측정</button></div><div class="viz sim inv-top"><div class="obs-head"><div class="obs-top"><span class="obs-i">${FILE_IC}</span><b>관찰 기록</b></div><p>추세가 달라진 날이 있다면, 그 날짜와 그 무렵의 기록을 찾아 적어 두세요.</p><p>지금은 본 것만 적습니다. 판단은 STEP 6-3 반증 검토에서 정리합니다.</p></div><div class="pickbar inv-filters">
         <div class="pick-g"><span class="pick-l">기간</span><select data-v="from" aria-label="기간 시작">${dayOpts(v.from)}</select><span class="pick-l">~</span><select data-v="to" aria-label="기간 끝">${dayOpts(v.to)}</select></div>
         <div class="pick-g"><span class="pick-l">장비</span><select data-v="tool" aria-label="장비">${toolOpts(v.tool, null, '전체')}</select></div>
         <div class="pick-g">${ck('res', v.res, '잔차로 보기')}${st.req.west ? ck('w', v.w, '옆 Bay') : ''}${st.req.events ? ck('ev', v.ev, '설비 이벤트') : ''}</div>
@@ -5779,6 +5797,19 @@ window.FLP = (function () {
   const IN_STEPS = ['점검 대상', '근거', '한계와 2순위', '확인·제출'];
   const IN_Q = ['어느 장비의 어디를 점검할지 정해 주세요.|이 요청서로 기술팀이 장비 한 대를 세웁니다.', '그 장비를 고른 근거를 적어 주세요.|자료에서 확인한 것을 숫자, 날짜와 함께 적습니다.', '이 근거로 말할 수 없는 것을 적어 주세요.|빗나갔을 때 다음에 볼 곳도 함께 정합니다.'];
   const PEN = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>';
+  // 6-4에서 쓰던 칸을 떠나지 않고 보는 자료 요약
+  function peekHTML() {
+    const rep = st.p5.report, c = st.ap6.map(run).filter(r => r && r.tool === 'corr')[0], C = st.x.counter, L = [];
+    if (rep) L.push(said('시점 보고', '상승 시작일 ' + dstr(rep.date) + ' · ' + rep.basis));
+    if (candNow().length) L.push(said('후보 순위', candNow().map((x, i) => (i + 1) + '. ' + x.id + ' · ' + x.why).join('\n')));
+    if (c) L.push(said('적용한 가동 대조 (' + c.name + ')', c.cond.map(x => x.k + ': ' + x.v + ' (' + BY[x.by] + ')').join('\n') + '\n상관: ' + c.res.rows.slice(0, 3).map((x, i) => (i + 1) + '위 ' + x.id + ' ' + x.r.toFixed(3)).join(', ')));
+    if (st.meas.length) L.push(said('현장 측정', st.meas.map(m => m.label + ' → ' + m.val.toFixed(2) + ' ppb (같은 시각 Bay 모니터 ' + m.bay.toFixed(2) + ')').join('\n')));
+    if (C) L.push(said('6-3에서 적은 반대 근거', C.weak));
+    return `<div class="req-got in-peekbox" role="region" aria-label="자료 다시 보기">${L.join('') || '<div class="flp-none">조사 화면에서 남긴 기록이 없습니다.</div>'}<div class="row"><button type="button" class="xb bt-out sm2" data-act="in-peek">작성하던 칸으로 돌아가기</button><button type="button" class="xb bt-out sm2" data-act="in-big">조사 화면에서 크게 보기</button></div></div>`;
+  }
+  function inPeek() { const c = lastCaret; D('in-peek', D('in-peek') ? '' : '1'); save(); renderInsp(); if (!D('in-peek')) restoreCaret(c && c.d === 'in-basis' ? c : null); }
+  function inBig() { D('ret', JSON.stringify({ step: 's-6-4', inStep: +D('in-step') || 0, y: (document.scrollingElement || document.documentElement).scrollTop || window.scrollY, caret: lastCaret && /^in-/.test(lastCaret.d) ? lastCaret : null, label: '점검 요청서 · 판단 근거' })); save(); location.hash = 's-6-2'; }
+  function inCite() { const C = st.x.counter; if (!C || !C.weak) return; const cur = D('in-basis'), add = '[6-3 반대 근거] ' + C.weak; if (cur.includes(C.weak)) { toast('이미 같은 내용이 들어 있습니다.'); return; } D('in-basis', (cur ? cur.replace(/\s+$/, '') + '\n' : '') + add); D('in-cited', '1'); save(); renderInsp(); const n = $('[data-d="in-basis"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
   const candGuard = () => (!st.cand.hist.length ? '조사 화면(STEP 6-2)의 「후보 순위표」를 먼저 확정하세요. 점검은 순위표의 1순위 장비부터 요청합니다.' : st.insp.length === 1 && !st.cand.hist.some(c => c.afterInsp >= 1) ? '1차 점검이 빗나갔습니다. 조사 화면(STEP 6-2)에서 후보 순위표를 고쳐 확정한 뒤 2차 요청서를 냅니다.' : '');
   const inCheck = k => {
     if (k === 0) { const g = candGuard(); if (g) return g; if (!D('in-tool')) return '점검할 장비를 고르세요.'; if (D('in-tool') !== candNow()[0].id) return '점검할 장비가 후보 순위표의 1순위(' + candNow()[0].id + ')와 다릅니다. 판단이 바뀌었다면 조사 화면에서 순위를 고쳐 확정하세요.'; if (!need('in-part', 4)) return '의심하는 가스와 부위를 적으세요.'; }
@@ -5798,7 +5829,7 @@ window.FLP = (function () {
         const q = IN_Q[k].split('|');
         h += `<section class="jq"><div class="mentor"><small>기반기술팀 사수</small>${q[0]}<br>${q[1]}${k === 0 ? '<br>점검은 ' + FLE.LIM.insp + '번 가운데 <b>' + (n + 1) + '번째</b>입니다.' : ''}</div><div class="jq-a"><h3 class="jgrp-t">${k + 1}. ${IN_STEPS[k]}</h3><div class="flp-form">`
           + (k === 0 ? (candGuard() ? `<div class="banner warn"><span>${esc(candGuard())}</span></div>` : `<p class="inv-note">내 후보 순위: ${candNow().map((c, i) => (i + 1) + '. ' + esc(c.id)).join(' · ')}. 점검은 1순위 장비부터 요청합니다.</p>`) + `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"></label>`
-            : k === 1 ? `<label class="f"><b>판단 과정과 근거</b><span class="jr-btns"><button type="button" class="xb bt-out sm2" data-go="s-6-2">자료 다시 보기</button><button type="button" class="xb bt-out sm2" data-act="note-open">관찰 노트 보기</button></span>${ta('in-basis', '어느 자료의 어느 값이 이 장비를 가리키는지, 숫자와 날짜를 넣어 적습니다', 5)}</label>${second ? `<label class="f"><b>1차 결과를 보고 바꾼 것</b>${ta('in-changed', '1차 점검 결과를 보고 무엇을 다시 확인했고 판단을 어떻게 바꿨는지 적습니다', 3)}</label>` : ''}`
+            : k === 1 ? `<label class="f"><b>판단 과정과 근거</b><span class="jr-btns"><button type="button" class="xb bt-out sm2" data-act="in-peek" aria-expanded="${D('in-peek') ? 'true' : 'false'}">${D('in-peek') ? '자료 닫기' : '자료 다시 보기'}</button><button type="button" class="xb bt-out sm2" data-act="in-cite">6-3 기록 인용하기</button><button type="button" class="xb bt-out sm2" data-act="note-open">관찰 노트 보기</button></span>${D('in-peek') ? peekHTML() : ''}${ta('in-basis', '어느 자료의 어느 값이 이 장비를 가리키는지, 숫자와 날짜를 넣어 적습니다', 5)}</label>${D('in-cited') ? '<p class="inv-note" role="status">6-3에서 적은 반대 근거를 사본으로 덧붙였습니다. 이 근거를 보고도 먼저 점검할 이유는 무엇인지 이어서 적어 주세요. 여기서 고쳐도 6-3 기록은 그대로입니다.</p>' : ''}${second ? `<label class="f"><b>1차 결과를 보고 바꾼 것</b>${ta('in-changed', '1차 점검 결과를 보고 무엇을 다시 확인했고 판단을 어떻게 바꿨는지 적습니다', 3)}</label>` : ''}`
             : `<label class="f"><b>이 근거의 한계</b>${ta('in-limit', '확인하지 못한 것, 다르게 설명될 수 있는 것을 적습니다', 3)}</label><label class="f"><b>빗나갈 경우의 2순위</b><input type="text" data-d="in-second" value="${esc(D('in-second'))}" placeholder="다음으로 볼 장비와 이유"></label><label class="f"><b>확신</b><select data-d="in-conf">${['', '낮음', '보통', '높음'].map(x => `<option value="${x}"${D('in-conf') === x ? ' selected' : ''}>${x || '선택'}</option>`).join('')}</select></label>`)
           + `<div class="jnav">${k ? `<button type="button" data-act="in-go" data-i="${k - 1}">이전</button>` : '<button type="button" data-go="s-6-2">조사 화면으로</button>'}<span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-next">다음 · ${k + 2}. ${IN_STEPS[k + 1]}</button></div></div></div></section>`;
       } else {
@@ -5807,7 +5838,7 @@ window.FLP = (function () {
           + `<div class="jfin-i"><div class="jfin-h"><b>01. 점검 대상</b>${ed(0)}</div><div class="jfin-g">${row('점검할 장비', D('in-tool'))}${row('의심하는 가스와 부위', D('in-part').trim())}</div></div>`
           + `<div class="jfin-i"><div class="jfin-h"><b>02. 근거</b>${ed(1)}</div>${why('판단 과정과 근거', D('in-basis').trim())}${second ? why('1차 결과를 보고 바꾼 것', D('in-changed').trim()) : ''}</div>`
           + `<div class="jfin-i"><div class="jfin-h"><b>03. 한계와 2순위</b>${ed(2)}</div><div class="jfin-g">${row('빗나갈 경우의 2순위', D('in-second').trim())}${row('확신', D('in-conf'))}</div>${why('이 근거의 한계', D('in-limit').trim())}</div></section>`
-          + `<section class="jsub2"><div class="jsub-r"><h3>제출될 점검 요청</h3><p>기술팀이 이 장비를 세우고 가스 계통을 점검합니다.</p><dl><div><dt>점검할 장비</dt><dd>${esc(D('in-tool'))}</dd></div><div><dt>의심하는 가스와 부위</dt><dd>${esc(D('in-part').trim())}</dd></div><div><dt>점검 횟수</dt><dd>${FLE.LIM.insp}번 가운데 ${n + 1}번째</dd></div></dl></div><div class="jsub-m">제출하면 되돌릴 수 없고, 점검 결과가 바로 옵니다.</div><div class="jsub-act"><span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-send">기술팀에 제출 (${n + 1}/${FLE.LIM.insp})</button></div></section>`;
+          + `<section class="jsub2"><div class="jsub-r"><h3>제출될 점검 요청</h3><p>기술팀이 이 장비를 세우고 가스 계통을 점검합니다.</p><dl><div><dt>점검할 장비</dt><dd>${esc(D('in-tool'))}</dd></div><div><dt>의심하는 가스와 부위</dt><dd>${esc(D('in-part').trim())}</dd></div><div><dt>점검 횟수</dt><dd>${FLE.LIM.insp}번 가운데 ${n + 1}번째${n + 1 >= FLE.LIM.insp ? ' · 이번이 마지막 요청입니다' : ' · 요청 뒤 ' + (FLE.LIM.insp - n - 1) + '번 남습니다'}</dd></div></dl></div><div class="jsub-m">제출하면 되돌릴 수 없고, 점검 결과가 바로 옵니다.</div><div class="jsub-act"><span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-send">기술팀에 제출 (${n + 1}/${FLE.LIM.insp})</button></div></section>`;
       }
     }
     const res = st.insp.map((x, i) => { const w = (a, b) => `<div class="jfin-why"><span>${a}</span><p>${b}</p></div>`; return `<div class="in-item ${x.found ? 'hit' : 'miss'}"><div class="in-h"><b>${i + 1}차 점검 · ${esc(x.id)}</b><span class="schip ${x.found ? 's-green' : 's-gray'}">${x.found ? '누설 확인' : '이상 없음'}</span><span>${esc(x.at)}</span></div><div class="mmsg ${x.found ? 'ok' : 'miss'}">${AV}<div class="mm-b"><div class="cm-n"><b>기술팀 회신</b><span>${esc(x.at)}</span></div><p>${esc(x.text)}</p></div></div>${more('내가 낸 요청서', w('의심하는 가스와 부위', esc(x.part)) + w('근거', br(x.basis)) + w('한계', br(x.limit)) + w('2순위', esc(x.second)) + w('확신', esc(x.conf)) + (x.changed ? w('1차 결과를 보고 바꾼 것', br(x.changed)) : ''), false, 'flp-cd in-req')}</div>`; }).join('');
@@ -5820,7 +5851,7 @@ window.FLP = (function () {
     for (let i = 0; i < 3; i++) { const m = inCheck(i); if (m) { inGo(i); const e = $('#in-msg'); if (e) e.textContent = m; return; } }
     const id = D('in-tool'), r = FLE.inspect(id); if (!r) return;
     st.insp.push({ id, part: D('in-part').trim(), basis: D('in-basis').trim(), limit: D('in-limit').trim(), second: D('in-second').trim(), conf: D('in-conf'), changed: D('in-changed').trim(), found: r.found, text: r.text, at: now() });
-    ['in-tool', 'in-part', 'in-basis', 'in-limit', 'in-second', 'in-conf', 'in-changed', 'in-confirm', 'in-step'].forEach(k => D(k, ''));
+    ['in-tool', 'in-part', 'in-basis', 'in-limit', 'in-second', 'in-conf', 'in-changed', 'in-confirm', 'in-step', 'in-peek', 'in-cited', 'ret'].forEach(k => D(k, ''));
     save(); renderInsp(); refreshNav();
   }
 
@@ -5991,13 +6022,13 @@ window.FLP = (function () {
     root.innerHTML = sec('04', '조사 착수 보고', H ? fin('내가 남긴 조사 착수 보고', esc(H.at) + '에 남겼습니다. 처음 적은 가설은 고치지 않습니다. 조사하며 달라진 생각은 STEP 6-3 반증 검토에 적습니다.', [['지금 가장 그럴듯한 설명', H.guess], ['그 설명이 맞다면 보일 것', H.expect], ['판단을 바꿀 조건', H.flip], ['먼저 요청할 자료와 이유', H.first]])
       : `<div class="mentor"><small>기반기술팀 사수</small>자료를 보기 전에 지금 생각을 남겨 두세요. 맞히라는 것이 아닙니다. 조사가 끝난 뒤 처음 생각과 무엇이 달라졌는지 보려는 것입니다. 남기면 조사 화면이 열립니다.</div><div class="flp-form">`
         + fld('hy-guess', '지금 가장 그럴듯한 설명', '시점 보고에서 본 추세를 바탕으로, 무엇이 농도를 올렸다고 보는지 적습니다') + fld('hy-expect', '그 설명이 맞다면 보일 것', '어느 자료에서 무엇이 어떻게 보여야 하는지 적습니다') + fld('hy-flip', '판단을 바꿀 조건', '어떤 관측이 나오면 이 설명을 버릴지 적습니다') + fld('hy-first', '먼저 요청할 자료와 이유', '자료마다 한도가 있습니다. 무엇부터 볼지 적습니다')
-        + `<div class="row"><button type="button" class="primary" data-act="hyp-save">남기고 조사 시작</button>${msgEl('hy-msg')}</div></div>`);
+        + `<div class="row"><button type="button" class="primary" data-act="hyp-save">첫 가설 저장하고 조사 시작</button><span class="inv-note">저장한 첫 가설은 고칠 수 없습니다.</span>${msgEl('hy-msg')}</div></div>`);
   }
   function hypSave() {
     if (val('hy-guess').length < 20) { setMsg('hy-msg', '설명을 20자 이상 적으세요.'); return; }
     if (val('hy-expect').length < 15 || val('hy-flip').length < 15) { setMsg('hy-msg', '맞다면 보일 것과 판단을 바꿀 조건을 15자 이상씩 적으세요.'); return; }
     if (val('hy-first').length < 10) { setMsg('hy-msg', '먼저 요청할 자료와 이유를 적으세요.'); return; }
-    st.x.hyp = { guess: val('hy-guess'), expect: val('hy-expect'), flip: val('hy-flip'), first: val('hy-first'), at: now() }; save(); renderHyp(); refreshNav();
+    st.x.hyp = { guess: val('hy-guess'), expect: val('hy-expect'), flip: val('hy-flip'), first: val('hy-first'), at: now() }; save(); renderHyp(); refreshNav(); setTimeout(() => { location.hash = 's-6-2'; }, 0);
   }
 
   // STEP 6-4 반증 검토
@@ -6112,7 +6143,7 @@ window.FLP = (function () {
   const ACT = {
     'p5-submit': p5Submit, 'p5r-submit': p5rSubmit, 'p5r-edit': () => { D('p5r-edit', '1'); renderP5R(); },
     'req-open': b => { if (b.dataset.k === 'memo' && !candNow().length) { toast('위의 「후보 순위표」를 먼저 확정하세요. 작업 메모는 순위표에 올린 장비만 요청할 수 있습니다.'); const c = $('#inv-pane .cand'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } D('req-open', b.dataset.k); D('req-ids', ''); renderPane(); }, 'req-cancel': () => { D('req-open', ''); renderPane(); }, 'req-send': b => reqSend(b.dataset.k), 'cd-edit': candEdit, 'cd-cancel': () => { D('cd-edit', ''); renderPane(); }, 'cd-save': candSave, 'cd-review': candReviewSend,
-    'memo-find': memoFind, 'ms-send': msSend, 'in-send': inSend,
+    'memo-find': memoFind, 'ms-send': msSend, 'in-send': inSend, 'inv-jump': b => invJump(b.dataset.to), 'req-go': b => reqGo(b.dataset.k), 'ret-go': retGo, 'in-peek': inPeek, 'in-big': inBig, 'in-cite': inCite,
     'p7-open': () => { if (!need('p7-pred', 20)) { $('#p7-msg').textContent = '예측을 20자 이상 적으세요.'; return; } st.p7.predict = { text: D('p7-pred').trim(), at: now() }; save(); renderEff(); syncPanel(); },
     're-ask': toAsk, 'to-ask': toAsk, 'note-open': openNotes, 'att-raw': rawView, 'in-go': b => inGo(+b.dataset.i), 'in-next': inNext, 'in-res': () => { const n = $('#in-res'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     'rv-tab': b => { D('rv-tab', b.dataset.i); renderReveal(); }, 'rv-save': () => { const v = D('rv-text').trim() || (st.x.refl6 ? st.x.refl6.text : ''); if (!v) return; st.x.refl6 = { text: v, at: now() }; save(); renderReveal(); toast('돌아보기를 저장했습니다.'); },
