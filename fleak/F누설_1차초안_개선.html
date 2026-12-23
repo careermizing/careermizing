@@ -3132,6 +3132,7 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 <h4 class="v3-sub">시뮬레이션 결과 해석</h4>
 <p>모든 Run을 더하면 선택한 가스를 쓰지 않은 시간까지 섞입니다. 새는 배관과 관계없는 시간이 많아질수록 F와의 관계가 흐려집니다.</p>
 <p>반대로 가스를 잘못 고르면 엉뚱한 Run만 남습니다. <strong>어느 가스를 볼지는 기록의 근거로 정해야 합니다.</strong></p>
+<p>현업에서는 가스별 Run 시간을 따로 집계한 자료가 없는 경우가 많습니다. 그래서 먼저 전체 Run 시간으로 비교하고, 그것만으로 후보가 갈리지 않을 때 레시피 자료로 그 가스를 쓰는 Run을 골라 한 번 더 봅니다.</p>
 <p>다음 학습에서는 PM과 BM의 작업 과정과 누설 점검을 알아봅니다.</p>
 </div></div>
 </div>
@@ -5285,6 +5286,7 @@ window.FLP = (function () {
     x: { raw: null, hyp: null, counter: null, eff2: null, ops: null, refl6: null, solo: { A: { start: null, reqs: [], ap: [], hand: null, back: null }, B: { start: null, reqs: [], ap: [], hand: null, back: null } } } });
   let st = def(), fresh = false;
   try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1 && Array.isArray(o.runs) && o.p5 && o.p7 && o.view) { const d = def(); st = Object.assign(d, o); st.view = Object.assign(d.view, o.view); st.p5 = Object.assign(d.p5, o.p5); st.p7 = Object.assign(d.p7, o.p7); st.x = Object.assign(d.x, o.x || {}); st.x.solo = Object.assign({}, d.x.solo, st.x.solo || {}); st.cand = Object.assign({ hist: [], reviews: [] }, o.cand || {}); } else if (o) fresh = true; } catch (e) { fresh = true; }
+  if (!st.cand.hist.length) { const ids = (st.req.memo ? st.req.memo.ids : []).concat(st.insp.map(x => x.id)).filter((id, i, a) => a.indexOf(id) === i); if (ids.length) st.cand.hist.push({ rows: ids.map(id => ({ id, why: '이전 기록에서 옮김' })), note: '', at: '', afterInsp: st.insp.length, migrated: true }); }
   const HEAVY = ['base', 'res', 'x', 'y'];
   function save() {
     const pinned = new Set([st.p5.std, st.p5.applied].concat(st.ap6.slice(0, 4), st.p7.ap.slice(0, 3)));
@@ -7020,7 +7022,7 @@ window.FLP = (function () {
   function clean(v) {
     if (!obj(v) || v.v !== 2) return null;
     const o = EMPTY();
-    if (!obj(v.iv) || !obj(v.iv.a) || !Object.keys(v.iv.a).every(k => /^q[1-6]$/.test(k) && goodAns(v.iv.a[k]))) return null;
+    if (!obj(v.iv) || !obj(v.iv.a) || !Object.keys(v.iv.a).every(k => /^q[1-7]$/.test(k) && goodAns(v.iv.a[k]))) return null;
     o.iv = { a: v.iv.a };
     if (!obj(v.doc) || !Object.keys(v.doc).every(k => SK.includes(k) && obj(v.doc[k]) && str(v.doc[k].text) && SRC.includes(v.doc[k].src))) return null;
     o.doc = v.doc;
