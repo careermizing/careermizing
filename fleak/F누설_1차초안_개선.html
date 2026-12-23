@@ -4844,6 +4844,18 @@ window.FLE = (function () {
   const soloPub = k => { const c = SOLO[k]; return { code: c.code, zone: c.zone, from: c.from, title: c.title, brief: c.brief, claim: c.claim, days: c.days, y: c.y, kinds: Object.keys(c.kinds).map(x => [x, c.kinds[x][0]]) }; };
   const soloGive = (k, kind) => SOLO[k].kinds[kind];
   const soloReveal = k => ({ follow: SOLO[k].follow, review: SOLO[k].review });
+  // 감시 규칙을 독립 사건에 적용: 사건 전 4주(변화가 없던 기간)를 앞에 붙여 E-Bay와 같은 방식으로 계산한다. 인계서를 낸 뒤에만 화면에 쓴다.
+  function soloRule(k, p) {
+    const c = SOLO[k], y = c.y, w = c.kinds.peer[1], PRE = 28, by = (y[0] + y[1] + y[2]) / 3, bw = (w[0] + w[1] + w[2]) / 3, wig = (i, f) => Math.round(Math.sin(i * f) * 6) / 1000;
+    const E = [], W = []; for (let i = 0; i < PRE; i++) { E.push(by + wig(i, 1.7)); W.push(bw + wig(i, 2.3)); }
+    const x = E.concat(y).map((v, i) => v - (p.sub ? W.concat(w)[i] : 0)), med = a => { const b = a.slice().sort((m, n) => m - n), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; };
+    let run = 0, hit = -1; for (let d = 7 + p.N; d < x.length && hit < 0; d++) { const base = med(x.slice(d - 7 - p.N + 1, d - 7 + 1)); run = Math.round((x[d] - base) * 1e4) / 1e4 >= p.th ? run + 1 : 0; if (run >= p.M) hit = d; }
+    const day = hit < 0 ? null : hit >= PRE ? c.days[hit - PRE] : '사건 ' + (PRE - hit) + '일 전', last = c.days[c.days.length - 1];
+    const note = hit < 0 ? (k === 'A' && p.sub ? '옆 구역을 뺀 값은 거의 그대로이기 때문입니다. 두 구역이 같이 오른 공통 변화를 걸러 낸 것은 규칙이 의도대로 움직인 결과입니다. 대신 공용 설비의 변화는 이 규칙이 알려 주지 않으므로 설비 기록을 따로 봐야 합니다.' : '기준선보다 ' + p.th + ' ppb 넘게 높은 날이 ' + p.M + '일 이어져야 울리는 설정이라, 기록이 끝나는 ' + last + '까지는 조건이 차지 않았습니다.')
+      : k === 'A' ? '두 구역이 같이 오른 공통 변화에도 울린 것입니다. 경보가 울렸다는 것과 이 구역의 장비가 샌다는 것은 다릅니다. 옆 구역을 뺀 값으로 보는 설정이었다면 울리지 않았습니다.'
+      : '규칙은 고정 모니터 값으로 계산하므로 모니터 자체가 달라진 경우에도 울립니다. 경보는 조사의 출발점이고, 측정이 믿을 만한지부터 확인해야 합니다.';
+    return { day, fired: hit >= 0, note };
+  }
   const OPS_NOTE = ['거짓 경보의 무게는 팀이 정한 약속입니다. 무게가 바뀌면 순위가 바뀔 수 있고, 그때 다시 고를 수 있어야 합니다. 그래서 설정과 함께 고른 이유를 남깁니다.', '현업에서는 규칙을 적용할 때 되돌릴 조건을 같이 정합니다. 예를 들어 한 달에 거짓 경보가 몇 번을 넘으면 문턱을 올린다, 실제 누설을 놓치면 규칙을 다시 본다 같은 것입니다.', '인계받는 사람이 같은 값을 다시 계산할 수 있도록 설정값과 계산 조건을 그대로 적습니다.'];
 
   // ---- 마감 뒤 공개: 현업 방식 ----
@@ -4867,7 +4879,7 @@ window.FLE = (function () {
 
   return {
     id: P.id, t0: P.t0, days: DAYS, limit: P.limit, hours: H, e: P.e, tools: P.tools, LIM, KINDS, POS, COMMON: Object.keys(COMMON).reduce((o, g) => { o[g] = Object.keys(COMMON[g]); return o; }, {}),
-    ALIASN: 5, toolOf, give, memoSearch, judgeDaily, measOptions, measure, inspect, candReview, e7: () => E7, train: () => P.train, judgeEffect, judgeNow, rawDay, judgeRaw, soloPub, soloGive, soloReveal, opsNote: () => OPS_NOTE, judgeTrain, validate, okP, reveal, gasRecs,
+    ALIASN: 5, toolOf, give, memoSearch, judgeDaily, measOptions, measure, inspect, candReview, e7: () => E7, train: () => P.train, judgeEffect, judgeNow, rawDay, judgeRaw, soloPub, soloGive, soloReveal, soloRule, opsNote: () => OPS_NOTE, judgeTrain, validate, okP, reveal, gasRecs,
   };
 })();
 </script>
@@ -6058,6 +6070,9 @@ window.FLP = (function () {
         + ' 여기서부터는 이 조치가 실제로 효과가 있었는지 확인합니다.'; }
     decorate('s-7-1');
   }
+  // 내가 PART 7에서 해석까지 마친 감시 규칙을 이 사건에 대어 본 결과 (인계서를 낸 뒤에만)
+  const soloRuleText = k => { const it = st.p7.interp; if (!it || !it.p) return ''; const r = FLE.soloRule(k, it.p); return '내 감시 규칙(' + FLA.KO_P(it.p) + ')을 이 사건에 대어 보면 ' + (r.fired ? r.day + '에 경보가 울립니다. ' : '경보가 울리지 않습니다. ') + r.note; };
+  const soloRuleHTML = k => { const t = soloRuleText(k); return t ? `<div class="flp-reveal"><b>내 감시 규칙을 이 사건에 대어 보면</b><p>${esc(t)}</p><p class="inv-note">E-Bay 건에서 해석까지 보고한 규칙을, 이 구역의 사건 전 4주(변화가 없던 기간)와 사건 기록에 같은 방식으로 적용한 결과입니다.</p></div>` : ''; };
   // 독립 사건 A, B
   function renderSolo(k) {
     const root = $('#x-solo-' + k); if (!root) return; const c = FLE.soloPub(k), S = st.x.solo[k], left = 3 - S.reqs.length, K = x => 'so' + k + '-' + x;
@@ -6074,7 +6089,7 @@ window.FLP = (function () {
       if (S.hand) {
         const R = FLE.soloReveal(k);
         h += sec('05', '인계서', fin('제출한 인계서', esc(S.hand.at) + '에 제출했습니다.', [['잠정 판단', S.hand.judge], ['근거로 쓴 기록', S.hand.evid], ['누구에게 무엇을 먼저 요청할지', S.hand.ask], ['다시 조사할 조건', S.hand.redo]]));
-        h += sec('06', '다음 교대조의 회신', `<div class="mentor"><small>다음 교대조</small>${esc(R.follow)}</div><div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`);
+        h += sec('06', '다음 교대조의 회신', `<div class="mentor"><small>다음 교대조</small>${esc(R.follow)}</div><div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` + soloRuleHTML(k));
         h += sec('07', '돌아보기', S.back ? said('회신을 보고 달라진 점', S.back.text) : `<div class="flp-form">${fld(K('back'), '회신과 현업 방식을 보고, 내 인계에서 유지할 것과 고칠 것', '맞았는지보다 어디까지 말할 수 있었는지를 적습니다')}<div class="row"><button type="button" class="primary" data-act="so-back" data-k="${k}">남기기</button>${msgEl(K('msg4'))}</div></div>`);
       } else if (S.reqs.length) {
         h += sec('05', '인계서', `<p>다음 교대조에 넘길 내용입니다. 제출하면 고칠 수 없고, 다음 교대조의 회신이 옵니다.</p><div class="flp-form">` + fld(K('judge'), '잠정 판단', '지금 자료로 어디까지 말할 수 있는지, 다른 팀의 주장을 어떻게 보는지 적습니다') + fld(K('evid'), '근거로 쓴 기록', '어느 기록의 어느 날 값을 무엇과 비교했는지 적습니다') + fld(K('ask'), '누구에게 무엇을 먼저 요청할지', '한 가지만 요청할 수 있습니다', 1) + fld(K('redo'), '다시 조사할 조건', '어떤 값이 나오면 판단을 다시 볼지 적습니다', 1) + `<div class="row"><button type="button" class="primary" data-act="so-hand" data-k="${k}">인계서 제출</button>${msgEl(K('msg3'))}</div></div>`);
@@ -6158,7 +6173,7 @@ window.FLP = (function () {
     if (x.refl6) put('p6', '현업 방식과 비교한 돌아보기', x.refl6.text, 's-6-5');
     if (x.eff2) put('p7', '조치 효과의 기간 검토', '채택: ' + x.eff2.seg + ' → ' + x.eff2.net + ' ppb\n이유: ' + x.eff2.why, 's-7-2');
     if (x.ops) put('p7', '운영안 인계', '권고: ' + x.ops.pick + '\n이유: ' + x.ops.why + '\n적용 중단 조건: ' + x.ops.stop + '\n넘길 말: ' + x.ops.note, 's-7-6');
-    ['A', 'B'].forEach(k => { const S = x.solo[k]; if (S.hand) put('p8', '독립 사건 ' + k + ' 인계', '요청한 자료: ' + S.reqs.map(q => FLE.soloGive(k, q.kind)[0]).join(', ') + '\n잠정 판단: ' + S.hand.judge + '\n근거: ' + S.hand.evid + '\n요청: ' + S.hand.ask + '\n다시 조사할 조건: ' + S.hand.redo + (S.back ? '\n돌아보기: ' + S.back.text : ''), k === 'A' ? 's-8-1' : 's-8-2'); });
+    ['A', 'B'].forEach(k => { const S = x.solo[k]; if (S.hand) put('p8', '독립 사건 ' + k + ' 인계', '요청한 자료: ' + S.reqs.map(q => FLE.soloGive(k, q.kind)[0]).join(', ') + '\n잠정 판단: ' + S.hand.judge + '\n근거: ' + S.hand.evid + '\n요청: ' + S.hand.ask + '\n다시 조사할 조건: ' + S.hand.redo + (S.back ? '\n돌아보기: ' + S.back.text : '') + (soloRuleText(k) ? '\n감시 규칙 적용(시스템 계산): ' + soloRuleText(k) : ''), k === 'A' ? 's-8-1' : 's-8-2'); });
     put('p7', '점수', p.interp ? (nw ? '지금 방식(기준값 1.50): ' + nw.base.toFixed(2) + ', 기준값만 낮췄을 때 가장 낮은 점수: ' + nw.best.toFixed(2) + ' (기준값 ' + nw.limit.toFixed(2) + ')\n' : '') + '내 설정: 학습 ' + p.interp.train.toFixed(2) + ' → 검증 ' + p.interp.valid.toFixed(2) + '\n검증한 후보: ' + p.picks.filter(k => k.valid).map(k => FLA.KO_P(k.p) + ' 학습 ' + k.train.toFixed(2) + ' / 검증 ' + k.valid.valid.toFixed(2) + ' (' + k.valid.label + ')').join(' ; ') : '', 's-7-5');
     put('p7', '해석', p.interp ? p.interp.text : '', 's-7-5');
     return L;
