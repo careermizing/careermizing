@@ -2482,6 +2482,8 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* 공통 UX 개선안 v1 */
+#v3-toc .v3-ti[data-st="복습"]::after{color:var(--warn)}
+.st details.onb{margin:12px 0}
 html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 .st .res-per button{margin-left:8px}
 #v3-toc .v3-ti[data-st]:not([data-st=""]){flex-wrap:wrap;height:auto;min-height:36px;row-gap:0;padding-top:6px;padding-bottom:6px}
@@ -2516,7 +2518,8 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 <section class="st" id="s-0-1" data-part="0" data-title="이 실습에서 할 일" data-goal="실습 전체의 흐름과 끝났을 때 남는 것을 확인합니다.">
 <div class="v3-body">
 <div class="v3-sec"><h3>01. 이 실습에서 하는 일</h3><div class="v3-sec-b">
-<p>이 실습에서 여러분은 기반기술팀에 배치된 신입 엔지니어가 됩니다. 담당 구역인 E-Bay의 F 농도가 몇 주째 오르고 있습니다. 사수는 어느 장비를 점검할지 근거를 갖고 정해 오라고 합니다.</p>
+<p>이 실습에서 여러분은 기반기술팀에 배치된 신입 엔지니어가 됩니다. 어제 담당 구역인 E-Bay의 F 일평균은 0.95 ppb입니다. 관리 기준 1.50 ppb 아래지만 2주 동안 0.38 ppb 올랐고, 장비를 세워 점검할 기회는 두 번뿐입니다.</p>
+<p>끝까지 따라가면 세 가지에 답하게 됩니다. <b>언제부터 이상했는가, 어느 장비를 왜 점검할 것인가, 조치의 효과를 어떻게 확인할 것인가.</b></p>
 <p>반도체를 처음 보는 분도 따라올 수 있게 전체를 45개 스텝으로 나눴습니다. 「개념 학습」 25개 스텝에서 개념을 하나씩 익히고, 「실습 시작」 20개 스텝에서 사수에게 받은 업무를 직접 풉니다.</p>
 </div></div>
 <div class="v3-sec"><h3>02. 파트별로 하는 일</h3><div class="v3-sec-b">
@@ -2549,13 +2552,13 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 <p>내가 내린 판단과 근거가 기록으로 남습니다. 시점 보고, 후보 순위표, 자료 요청서, 분석에 쓴 조건, 점검 요청서, 조치 효과, 감시 규칙의 해석입니다. PART 9에서 이 기록을 보며 문제해결 PT를 쓰고 현직자의 검수를 받습니다.</p>
 <p>그리고 설명할 수 있는 경험이 남습니다. 원인을 어떻게 찾았는지 물으면, 자료를 고르고 확인한 순서대로 답할 수 있게 됩니다.</p>
 </div></div>
-<div class="v3-sec"><h3>05. 준비물</h3><div class="v3-sec-b">
+<details class="flp-cd onb"><summary>준비물</summary><div class="v3-sec-b">
 <ul>
 <li>PC와 브라우저(크롬이나 엣지). 휴대폰으로도 열리지만 PART 5부터는 PC를 권합니다.</li>
 <li>따로 받을 파일이나 설치할 프로그램은 없습니다. 자료는 실습 안에서 요청해 받습니다.</li>
 </ul>
-</div></div>
-<div class="v3-sec"><h3>06. 잠긴 스텝과 진행 저장</h3><div class="v3-sec-b">
+</div></details>
+<details class="flp-cd onb"><summary>잠긴 스텝이 열리는 조건과 진행 저장</summary><div class="v3-sec-b">
 <div class="v3-tblwrap"><table class="v3-tbl">
 <thead><tr><th>스텝</th><th>열리는 때</th></tr></thead>
 <tbody>
@@ -2572,8 +2575,8 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 <tr><td>PART 9</td><td>PART 8의 두 사건을 인계한 뒤</td></tr>
 </tbody></table></div>
 <p>진행 위치, 쓰던 글, 실습 기록은 이 브라우저에 자동으로 저장됩니다. 창을 닫았다가 다시 열어도 이어서 할 수 있습니다. 다른 PC나 다른 브라우저로 옮기면 처음부터 다시 해야 합니다.</p>
+</div></details>
 <p>다음 PART에서는 반도체 공장과 식각 공정, F가 든 가스를 알아봅니다.</p>
-</div></div>
 </div>
 </section>
 
@@ -4010,10 +4013,10 @@ window.V3_QUIZ = {
     why: '함께 쓰는 배기나 공조가 바뀌면 두 구역이 같이 움직입니다.', hint: '두 구역이 나눠 쓰는 것을 떠올려 보세요.' },
   's-2-4': { q: '10:00 기록은 어느 시간의 평균입니까?', o: ['09:00부터 10:00까지', '09:40부터 10:20까지', '10:00부터 11:00까지'], a: 1,
     why: '기록 시각 앞뒤 20분, 모두 40분의 평균입니다.', hint: '04:00 기록의 예를 다시 보세요.' },
-  's-2-5': { q: '모니터 값만으로 새는 장비를 알 수 없는 이유는 무엇입니까?', o: ['모니터가 느려서', 'Bay 전체의 섞인 공기를 재기 때문', '모니터가 밤에 꺼져서'], a: 1,
-    why: '어느 장비가 새더라도 섞인 공기의 값은 비슷합니다.', hint: '장비를 여러 대 눌러 값이 어떻게 달라지는지 보세요.' },
-  's-2-6': { q: '재기 전에 먼저 적어야 하는 것은 무엇입니까?', o: ['측정기의 가격', '확인하려는 것과 값에 따른 판단', '다음 날의 일정'], a: 1,
-    why: '예상과 판단 기준을 먼저 적어야 결과에 끌려가지 않습니다.', hint: '마지막 문단을 다시 읽어 보세요.' },
+  's-2-5': { q: '한 구역의 모니터 값이 올랐습니다. 이 값만으로 새는 장비 한 대를 특정할 수 있습니까?', o: ['있다. 모니터에서 가장 가까운 장비다', '없다. Bay 전체의 섞인 공기를 재므로 다른 기록과 맞춰 봐야 한다', '있다. 가장 최근에 정비한 장비다'], a: 1,
+    why: '모니터는 Bay 전체의 공기가 섞인 값을 잽니다. 가까운 장비나 최근에 정비한 장비라는 것만으로는 근거가 되지 않고, 작업 기록과 가동 기록을 맞춰 봐야 좁힐 수 있습니다.', hint: '모니터가 어느 공기를 재는지 다시 보세요.' },
+  's-2-6': { q: '현장 측정을 요청하기 전에 예상하는 값과 그에 따른 판단을 먼저 적습니다. 왜 그렇게 합니까?', o: ['결과를 보고 나서 설명을 끼워 맞추지 않으려고', '측정 횟수를 더 받을 수 있어서', '측정기가 예상값에 맞춰 보정되기 때문에'], a: 0,
+    why: '결과를 본 뒤에는 어떤 값이 나와도 그럴듯한 설명을 붙일 수 있습니다. 먼저 적어 두어야 측정이 판단을 실제로 바꾸는지 알 수 있습니다.', hint: '측정 횟수가 정해져 있을 때, 한 번의 측정이 무엇을 정해 줘야 하는지 생각해 보세요.' },
   's-3-1': { q: '한 시간만 크게 튄 날, 일평균은 어떻게 됩니까?', o: ['튄 값과 같아진다', '조금만 오른다', '내려간다'], a: 1,
     why: '스물네 개 가운데 하나라서 일평균은 조금만 움직입니다.', hint: '위젯에서 튄 시간을 하나만 켜 보세요.' },
   's-3-2': { q: '날마다 조금씩 오르는 변화를 보면 가장 먼저 무엇을 찾습니까?', o: ['가장 높은 값', '오르기 시작한 때', '가장 낮은 값'], a: 1,
@@ -4024,12 +4027,12 @@ window.V3_QUIZ = {
     why: '함께 움직인 양은 빼면 사라지고, 한 구역만의 변화가 남습니다.', hint: '차이 그래프를 켜 보세요.' },
   's-3-5': { q: '상관이 0에 가깝다는 것은 무엇을 뜻합니까?', o: ['두 값이 반대로 움직인다', '함께 오르내리는 관계가 보이지 않는다', '두 값이 같다'], a: 1,
     why: '0에 가까우면 함께 움직이는 관계가 보이지 않는 것입니다.', hint: '−1, 0, 1이 각각 무엇인지 다시 보세요.' },
-  's-3-6': { q: '긴 기간의 원값으로 구한 상관이 높게 나왔습니다. 먼저 할 일은 무엇입니까?', o: ['바로 점검을 요청한다', '기준선을 걷어 내고 다시 구해 본다', '그 장비의 사진을 찍는다'], a: 1,
-    why: '추세가 섞여 높아졌을 수 있으므로 기준선을 걷어 내고 확인합니다.', hint: '상관이 속이는 첫째 경우를 다시 읽어 보세요.' },
+  's-3-6': { q: '장비 A는 원값으로 구한 상관이 0.45였는데, 기준선을 걷어 낸 잔차로 다시 구하자 0.05로 떨어졌습니다. 이 결과로 가장 약해진 설명은 무엇입니까?', o: ['장비 A의 가동 자체가 농도의 오르내림과 강하게 이어져 있다', '두 값이 같은 기간에 함께 오른 추세가 상관을 키웠다', '두 기록의 시각이 맞는지는 따로 확인해야 한다'], a: 0,
+    why: '추세를 걷어 내자 관계가 약해졌으므로, 가동 자체가 원인이라는 설명의 근거가 약해졌습니다. 함께 오른 추세가 상관을 키웠다는 설명은 오히려 힘을 얻었고, 시각이 맞는지는 이 비교로는 알 수 없어 STEP 4-6에서 따로 확인합니다.', hint: '추세를 걷어 냈더니 무엇이 사라졌는지 생각해 보세요. 사라진 만큼은 가동 때문이 아니었습니다.' },
   's-4-1': { q: 'Run 가동 시간은 언제 끝납니까?', o: ['마지막 웨이퍼의 공정이 끝났을 때', '공정이 끝나고 장비 안이 배기됐을 때', '다음 Lot이 도착했을 때'], a: 1,
     why: '공정이 끝난 뒤 장비 안을 배기하는 시간까지 들어갑니다.', hint: '위젯의 마지막 구간을 보세요.' },
-  's-4-2': { q: '어느 가스 배관이 새는지 짐작될 때, 어떤 Run을 봅니까?', o: ['가장 긴 Run', '그 가스를 쓰는 레시피의 Run', '밤에 돈 Run'], a: 1,
-    why: '그 가스가 흐른 시간만 봐야 관계가 또렷해집니다.', hint: '가스를 바꿔 가며 남는 Run을 보세요.' },
+  's-4-2': { q: '전체 Run 시간으로 비교했더니 후보 두 대의 상관이 비슷하게 나왔습니다. 다음에 해 볼 수 있는 것은 무엇입니까?', o: ['상관이 조금이라도 높은 장비를 바로 점검한다', '의심하는 가스를 쓰는 레시피의 Run만 골라 다시 본다', '두 장비를 모두 후보에서 뺀다'], a: 1,
+    why: '새는 배관과 관계없는 시간이 섞이면 관계가 흐려집니다. 의심하는 가스를 쓰는 Run만 고르면 차이가 더 또렷해질 수 있습니다. 어느 가스를 볼지는 기록의 근거로 정합니다.', hint: '모든 Run을 더하면 무엇이 섞이는지 위젯에서 확인해 보세요.' },
   's-4-3': { q: "메모에 '온도 확인은 다음에 진행'이라고 적혀 있습니다. 무엇을 합니까?", o: ['확인을 한 것으로 본다', '그 뒤에 실제로 확인한 기록이 있는지 찾는다', '무시한다'], a: 1,
     why: '했다는 기록이 없으면 아직 확인되지 않은 것입니다.', hint: '미룬 점검을 다룬 문단을 다시 보세요.' },
   's-4-4': { q: '장비가 수십 대일 때 먼저 보는 기록은 무엇입니까?', o: ['모든 장비의 작업 메모', '장비 변경점 이력', '가동 로그 전부'], a: 1,
@@ -5849,7 +5852,7 @@ window.FLP = (function () {
       if (k < 3) {
         const q = IN_Q[k].split('|');
         h += `<section class="jq"><div class="mentor"><small>기반기술팀 사수</small>${q[0]}<br>${q[1]}${k === 0 ? '<br>점검은 ' + FLE.LIM.insp + '번 가운데 <b>' + (n + 1) + '번째</b>입니다.' : ''}</div><div class="jq-a"><h3 class="jgrp-t">${k + 1}. ${IN_STEPS[k]}</h3><div class="flp-form">`
-          + (k === 0 ? (candGuard() ? `<div class="banner warn"><span>${esc(candGuard())}</span></div>` : `<p class="inv-note">내 후보 순위: ${candNow().map((c, i) => (i + 1) + '. ' + esc(c.id)).join(' · ')}. 점검은 1순위 장비부터 요청합니다.</p>`) + `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"></label>`
+          + (k === 0 ? (candGuard() ? `<div class="banner warn"><span>${esc(candGuard())}</span></div>` : `<p class="inv-note">내 후보 순위: ${candNow().map((c, i) => (i + 1) + '. ' + esc(c.id)).join(' · ')}. 점검은 1순위 장비부터 요청합니다.</p>`) + `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"></label><p class="inv-note">부위를 적기 어렵다면 개념을 다시 볼 수 있습니다. 쓰던 내용은 그대로 남습니다. <button type="button" class="xb bt-out sm2" data-go="s-2-1">가스가 지나가는 길</button> <button type="button" class="xb bt-out sm2" data-go="s-2-2">누설 방향과 점검법</button></p>`
             : k === 1 ? `<label class="f"><b>판단 과정과 근거</b><span class="jr-btns"><button type="button" class="xb bt-out sm2" data-act="in-peek" aria-expanded="${D('in-peek') ? 'true' : 'false'}">${D('in-peek') ? '자료 닫기' : '자료 다시 보기'}</button><button type="button" class="xb bt-out sm2" data-act="in-cite">6-3 기록 인용하기</button><button type="button" class="xb bt-out sm2" data-act="note-open">관찰 노트 보기</button></span>${D('in-peek') ? peekHTML() : ''}${ta('in-basis', '어느 자료의 어느 값이 이 장비를 가리키는지, 숫자와 날짜를 넣어 적습니다', 5)}</label>${D('in-cited') ? '<p class="inv-note" role="status">6-3에서 적은 반대 근거를 사본으로 덧붙였습니다. 이 근거를 보고도 먼저 점검할 이유는 무엇인지 이어서 적어 주세요. 여기서 고쳐도 6-3 기록은 그대로입니다.</p>' : ''}${second ? `<label class="f"><b>1차 결과를 보고 바꾼 것</b>${ta('in-changed', '1차 점검 결과를 보고 무엇을 다시 확인했고 판단을 어떻게 바꿨는지 적습니다', 3)}</label>` : ''}`
             : `<label class="f"><b>이 근거의 한계</b>${ta('in-limit', '확인하지 못한 것, 다르게 설명될 수 있는 것을 적습니다', 3)}</label><label class="f"><b>빗나갈 경우의 2순위</b><input type="text" data-d="in-second" value="${esc(D('in-second'))}" placeholder="다음으로 볼 장비와 이유. 후보 순위표의 이유를 가져왔으니 고쳐 쓸 수 있습니다"></label><label class="f"><b>확신</b><select data-d="in-conf">${['', '낮음', '보통', '높음'].map(x => `<option value="${x}"${D('in-conf') === x ? ' selected' : ''}>${x || '선택'}</option>`).join('')}</select></label>`)
           + `<div class="jnav">${k ? `<button type="button" data-act="in-go" data-i="${k - 1}">이전</button>` : '<button type="button" data-go="s-6-2">조사 화면으로</button>'}<span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-next">다음 · ${k + 2}. ${IN_STEPS[k + 1]}</button></div></div></div></section>`;
@@ -5893,7 +5896,7 @@ window.FLP = (function () {
     const myReq = st.insp.map((x, i) => `<b>${i + 1}차 · ${esc(x.id)}</b> (${x.found ? '누설 확인' : '이상 없음'})<br>${esc(x.part)}<br>근거: ${br(x.basis)}<br>한계: ${br(x.limit)}<br>2순위: ${esc(x.second)}`).join('<br><br>');
     let h = `<section class="cmp7"><div class="c7-sec"><h3>01. 내 점검과 현업 점검 비교</h3><p class="c7-d">점검이 끝났으므로 현업 엔지니어가 이 사건을 조사한 과정을 공개합니다. 결과가 같았는지보다 어느 걸음에서 무엇이 달랐는지를 봅니다.</p>
       <div class="c7-stats"><div class="c7-s mine"><span>내 점검</span><b>${st.insp.length}<small> / ${FLE.LIM.insp}번</small></b><i><u style="width:${hit >= 0 ? 100 : 0}%"></u></i><em>${hit >= 0 ? (hit + 1) + '번째 점검에서 누설을 확인했습니다' : '누설을 찾지 못했습니다'}</em></div><div class="c7-s prac"><span>현업 점검</span><b>1<small> / ${FLE.LIM.insp}번</small></b><i><u style="width:100%"></u></i><em>첫 점검에서 누설을 확인했습니다</em></div></div>
-      <table class="c7-t"><thead><tr><th>구분</th><th>내 조치</th><th>현업 조치</th></tr></thead><tbody><tr><th scope="row">점검한 장비</th><td>${st.insp.map((x, i) => (i + 1) + '차 ' + esc(x.id)).join(', ')}</td><td>ET-05</td></tr><tr><th scope="row">의심한 부위</th><td>${st.insp.map(x => esc(x.part)).join(' / ')}</td><td>가스박스 CHF3 라인 밸브와 하류 피팅</td></tr><tr><th scope="row">확신</th><td>${st.insp.map(x => esc(x.conf)).join(' / ')}</td><td>근거 네 가지가 서로 다른 자료에서 나옴</td></tr></tbody></table></div>
+      <table class="c7-t"><thead><tr><th>구분</th><th>내 조치</th><th>현업 조치</th></tr></thead><tbody><tr><th scope="row">점검한 장비</th><td>${st.insp.map((x, i) => (i + 1) + '차 ' + esc(x.id)).join(', ')}</td><td>ET-05</td></tr><tr><th scope="row">의심한 부위</th><td>${st.insp.map(x => esc(x.part)).join(' / ')}</td><td>가스박스 CHF3 라인 밸브와 하류 피팅</td></tr><tr><th scope="row">판단을 지지하는 근거</th><td>${br((st.insp.find(x => x.found) || st.insp[st.insp.length - 1]).basis)}</td><td>변경 기록, 두 구역의 차이, 가동과의 대조, 현장 측정. 네 가지가 서로 다른 자료에서 나옴</td></tr><tr><th scope="row">남은 한계</th><td>${br((st.insp.find(x => x.found) || st.insp[st.insp.length - 1]).limit)}</td><td>상관은 가동과 F가 같이 움직인다는 것까지만 말해 줌. 누설 부위는 점검으로 확인해야 함</td></tr></tbody></table></div>
       <div class="c7-sec"><h4>02. 걸음별 판단과 근거 비교</h4><p class="c7-d">왼쪽은 내 기록에서 그대로 가져온 것입니다.</p><div class="c7-box"><div class="c7-tabs" role="tablist">${tabs.map((t, i) => `<button type="button" class="xb" role="tab" data-act="rv-tab" data-i="${i}" aria-selected="${i === k}">${i + 1}. ${t}</button>`).join('')}</div>
         <div class="c7-qh"><h5>${k + 1}. ${tabs[k]}</h5></div>
         <div class="c7-2"><div class="c7-c mine"><span class="c7-k">내 기록</span><div class="c7-v"><p>${k < S.length ? mine[k] : myReq}</p></div></div><div class="c7-c prac"><span class="c7-k">현업</span><div class="c7-v"><p>${k < S.length ? esc(S[k][1]) : br(FLE.reveal('insp'))}</p></div>${k === S.length ? '<div class="c7-end"><span>이 요청서에서 볼 것</span><p>근거는 네 줄이고, 줄마다 다른 종류의 자료에서 나왔습니다. 변경 기록, 두 구역의 차이, 가동과의 대조, 현장 측정입니다. 하나가 틀려도 나머지가 버팁니다.</p></div>' : ''}</div></div>
@@ -6024,7 +6027,7 @@ window.FLP = (function () {
     else if (done) body += '';
     h += sec('03', '직접 계산해 대조', body || '<div class="flp-none">대조할 날을 고르세요.</div>');
     if (done) h += sec('04', '대조 기록', said('대조하며 확인한 것', R.note) + passHTML('원자료 두 날과 요약표가 일치합니다. 이 요약표로 시점을 판단합니다.'));
-    else if (R.days.length >= 2) h += sec('04', '대조 기록', hasGap ? `<div class="flp-form">${fld('raw-note', '대조하며 확인한 것', '빈 값이 있는 날을 요약표가 어떻게 계산했는지, 직접 계산하며 알게 된 것을 적습니다', 2)}<div class="row"><button type="button" class="primary" data-act="raw-save">기록 남기기</button>${msgEl('raw-msg2')}</div></div>` : '<div class="flp-none">값이 빈 시각이 있는 날을 한 날 더 대조하세요.</div>');
+    else if (R.days.length >= 2) h += sec('04', '대조 기록', hasGap ? `<div class="flp-form">${fld('raw-note', '두 날 가운데 어느 날의 평균이 빈 값 처리 방식에 더 민감했습니까? 그 차이가 상승 시작일 판단을 바꿀 정도였습니까?', '빈 값을 0으로 채웠다면 평균이 얼마나 달라졌을지, 그 차이가 시점 판단에 영향을 주는지 적습니다', 3)}<div class="row"><button type="button" class="primary" data-act="raw-save">기록 남기기</button>${msgEl('raw-msg2')}</div></div>` : '<div class="flp-none">값이 빈 시각이 있는 날을 한 날 더 대조하세요.</div>');
     root.innerHTML = h;
   }
   function rawCheck() {
@@ -6125,6 +6128,7 @@ window.FLP = (function () {
   // 내가 PART 7에서 해석까지 마친 감시 규칙을 이 사건에 대어 본 결과 (인계서를 낸 뒤에만)
   const soloRuleText = k => { const it = st.p7.interp; if (!it || !it.p) return ''; const r = FLE.soloRule(k, it.p); return '내 감시 규칙(' + FLA.KO_P(it.p) + ')을 이 사건에 대어 보면 ' + (r.fired ? r.day + '에 경보가 울립니다. ' : '경보가 울리지 않습니다. ') + r.note; };
   const soloRuleHTML = k => { const t = soloRuleText(k); return t ? `<div class="flp-reveal"><b>내 감시 규칙을 이 사건에 대어 보면</b><p>${esc(t)}</p><p class="inv-note">E-Bay 건에서 해석까지 보고한 규칙을, 이 구역의 사건 전 4주(변화가 없던 기간)와 사건 기록에 같은 방식으로 적용한 결과입니다.</p></div>` : ''; };
+  const soloBoth = () => { const it = st.p7.interp; if (!it || !it.p || !st.x.solo.A.back || !st.x.solo.B.back) return ''; const a = FLE.soloRule('A', it.p).fired, b = FLE.soloRule('B', it.p).fired; return ' ' + (a !== b ? '내 감시 규칙은 사건 ' + (a ? 'A' : 'B') + '에서만 울렸습니다. 같은 규칙이 한 사건에서만 울린 이유를 PT에서 설명해 보세요.' : '내 감시 규칙은 두 사건에서 ' + (a ? '모두 울렸습니다' : '모두 울리지 않았습니다') + '. 경보는 같았는데 먼저 확인할 자료가 달라진 이유를 PT에서 설명해 보세요.'); };
   // 독립 사건 A, B
   function renderSolo(k) {
     const root = $('#x-solo-' + k); if (!root) return; const c = FLE.soloPub(k), S = st.x.solo[k], left = 3 - S.reqs.length, K = x => 'so' + k + '-' + x;
@@ -6142,7 +6146,7 @@ window.FLP = (function () {
         const R = FLE.soloReveal(k);
         h += sec('05', '인계서', fin('제출한 인계서', esc(S.hand.at) + '에 제출했습니다.', [['잠정 판단', S.hand.judge], ['근거로 쓴 기록', S.hand.evid], ['누구에게 무엇을 먼저 요청할지', S.hand.ask], ['다시 조사할 조건', S.hand.redo]]));
         h += sec('06', '다음 교대조의 회신', `<div class="mentor"><small>다음 교대조 · 인계 후 확인된 관측</small>${esc(R.follow)}</div><p class="inv-note">인계서를 낼 때는 볼 수 없었던 자료입니다. 내 인계서는 위에 그대로 남아 있습니다.</p>`);
-        const soloNext = k => { const o = k === 'A' ? 'B' : 'A', O = st.x.solo[o]; return O.hand ? `<div class="banner"><span>두 사건을 모두 인계했습니다. PT 과제를 시작할 수 있습니다.</span><button type="button" class="xb primary" data-go="s-9-1">PT 과제 확인 →</button></div>` : `<div class="banner warn"><span>사건 ${o} 인계서가 남았습니다. 두 사건을 모두 인계하면 PT가 열립니다. 먼저 낸 사건 ${k}의 회신과 인계서는 그대로 남습니다.</span><button type="button" class="xb primary" data-go="${o === 'A' ? 's-8-1' : 's-8-2'}">사건 ${o} ${O.start ? '이어서 하기' : '시작하기'} →</button></div>`; };
+        const soloNext = k => { const o = k === 'A' ? 'B' : 'A', O = st.x.solo[o]; return O.hand ? `<div class="banner"><span>두 사건을 모두 인계했습니다. PT 과제를 시작할 수 있습니다.${soloBoth()}</span><button type="button" class="xb primary" data-go="s-9-1">PT 과제 확인 →</button></div>` : `<div class="banner warn"><span>사건 ${o} 인계서가 남았습니다. 두 사건을 모두 인계하면 PT가 열립니다. 먼저 낸 사건 ${k}의 회신과 인계서는 그대로 남습니다.</span><button type="button" class="xb primary" data-go="${o === 'A' ? 's-8-1' : 's-8-2'}">사건 ${o} ${O.start ? '이어서 하기' : '시작하기'} →</button></div>`; };
         h += sec('07', '다시 판단하기', S.back ? said('회신을 보고 유지하거나 고친 판단', S.back.text) : `<div class="mentor"><small>기반기술팀 사수</small>회신을 확인한 지금, 처음 쓴 인계서에서 어떤 판단을 유지하고 어떤 판단을 고치겠습니까? 그렇게 보는 근거가 된 관측도 적어 주세요. 현업 해설은 이 글을 남긴 뒤에 열립니다.</div><div class="flp-form">${fld(K('back'), '유지하거나 고칠 판단과 그 근거', '인계서의 어느 문장을 유지하거나 고치는지, 회신의 어느 값 때문인지 적습니다')}<div class="row"><button type="button" class="primary" data-act="so-back" data-k="${k}">남기고 현업 해설 보기</button>${msgEl(K('msg4'))}</div></div>`);
         if (S.back) h += sec('08', '현업 해설', `<div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` + soloRuleHTML(k)) + soloNext(k);
       } else if (S.reqs.length) {
@@ -6344,11 +6348,12 @@ window.FLP = (function () {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) { go(b.dataset.go); $('#v3-app').classList.remove('menu-open'); } });
 
   const isPrac = s => !!(s && s.dataset.prac !== undefined && window.FLP && FLP.stat);
+  const conStat = id => { const z = window.__qz; if (!z || !z.has(id)) return { done: done.has(id), label: '' }; return z.done.has(id) ? { done: true, label: '' } : { done: false, label: z.wrong.has(id) ? '복습' : done.has(id) ? '열람' : '' }; };
   function paint() {
     document.documentElement.dataset.step = cur || '';
     $$('#v3-toc [data-go]').forEach(b => {
       const s = document.getElementById(b.dataset.go);
-      const stt = isPrac(s) ? FLP.stat(b.dataset.go, done.has(b.dataset.go)) : { done: done.has(b.dataset.go), label: '' };
+      const stt = isPrac(s) ? FLP.stat(b.dataset.go, done.has(b.dataset.go)) : conStat(b.dataset.go);
       b.classList.toggle('done', stt.done); b.dataset.st = stt.label;
       b.classList.toggle('lk', !okNeed(s));
       if (b.dataset.go === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
@@ -6357,7 +6362,7 @@ window.FLP = (function () {
     if (cur !== paintedCur) { paintedCur = cur; const ct = cs && cs.dataset.part !== undefined ? tabOf(cs.dataset.part) : 0; if (ct !== curTab) setTab(ct); }
     const grp = steps.filter(x => tabOf(x.dataset.part) === curTab), gi = grp.findIndex(x => x.id === cur);
     $('#v3-cardlab').textContent = curTab ? '실습 시작' : '개념 학습';
-    const dn = grp.filter(x => (isPrac(x) ? FLP.stat(x.id, done.has(x.id)).done : done.has(x.id))).length; $('#v3-cardcnt').textContent = dn + ' / ' + grp.length + ' 완료'; $('#v3-cardpct').textContent = Math.round(dn / grp.length * 100) + '%';
+    const dn = grp.filter(x => (isPrac(x) ? FLP.stat(x.id, done.has(x.id)).done : conStat(x.id).done)).length; $('#v3-cardcnt').textContent = dn + ' / ' + grp.length + ' 완료'; $('#v3-cardpct').textContent = Math.round(dn / grp.length * 100) + '%';
     $('#v3-cardbar').style.width = (dn / grp.length * 100) + '%';
     const on = $('#v3-toc [aria-current]'), sd = $('#v3-side');   // 목차에서 지금 스텝이 보이게
     if (on && sd) { const y = on.getBoundingClientRect().top - sd.getBoundingClientRect().top; if (y < 60 || y > sd.clientHeight - 90) sd.scrollTop += y - sd.clientHeight / 2; }
@@ -6407,6 +6412,8 @@ window.FLP = (function () {
   const Q = window.V3_QUIZ || {};
   const order = (id, n) => { const k = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % n; return Array.from({ length: n }, (_, i) => (i + k) % n); };   // 보기 순서를 스텝마다 돌린다
   let qdone = new Set(); try { qdone = new Set(JSON.parse(ls.get('fl3-quiz') || '[]')); } catch (e) { }
+  let qwrong = new Set(); try { qwrong = new Set(JSON.parse(ls.get('fl3-qwrong') || '[]')); } catch (e) { }
+  window.__qz = { done: qdone, wrong: qwrong, has: id => !!Q[id] };
   Object.entries(Q).forEach(([id, q]) => {
     const s = document.getElementById(id); if (!s) return;
     const box = document.createElement('div'); box.className = 'quiz';
@@ -6423,7 +6430,8 @@ window.FLP = (function () {
     box.addEventListener('click', e => {
       const b = e.target.closest('button[data-i]'); if (!b) return;
       const i = +b.dataset.i; mark(i);
-      if (i === q.a) { qdone.add(id); ls.set('fl3-quiz', JSON.stringify([...qdone])); }
+      if (i === q.a) { qdone.add(id); qwrong.delete(id); ls.set('fl3-quiz', JSON.stringify([...qdone])); } else if (!qdone.has(id)) qwrong.add(id);
+      ls.set('fl3-qwrong', JSON.stringify([...qwrong])); try { paint(); } catch (e2) { }
     });
     if (qdone.has(id)) mark(q.a);
   });
@@ -7217,18 +7225,18 @@ window.FLP = (function () {
   const cite = (part, s) => { const x = items().find(i => i.part === part && i.s === s); return x ? { t: x.t, v: x.v, none: x.none, part: x.part, to: x.to } : null; };
   const IVQ = [
     { id: 'q1', sec: 's1', num: true, cites: () => [cite('p5', '추세 정리 결과'), cite('p5', '시점 보고')], q: 'E-Bay의 F는 언제부터 어떤 모양으로 얼마나 올랐나요? 그대로 두었다면 어떻게 됐을지도 내 말로 설명해 주세요.' },
-    { id: 'q2', sec: 's2', cites: () => [cite('p6', '점검 요청서'), cite('p6', '분석에 쓴 조건')], q: '점검을 요청한 장비는 무엇이고, 무엇을 근거로 그 장비를 골랐나요? 다른 후보를 뒤로 둔 이유도 말해 주세요.' },
+    { id: 'q2', sec: 's2', cites: () => [cite('p6', '후보 순위표'), cite('p6', '점검 요청서'), cite('p6', '분석에 쓴 조건')], q: '처음 의심한 장비와 마지막에 점검을 요청한 장비는 무엇이었나요? 무엇을 보고 순위를 유지하거나 바꿨는지, 끝까지 확정할 수 없었던 부분은 어디였는지도 말해 주세요.' },
     { id: 'q3', sec: 's3', cites: () => [cite('p6', '자료 요청'), cite('p6', '분석에 쓴 조건')], q: '서로 다른 시스템에서 받은 기록을 같이 볼 때 기준을 어떻게 맞췄나요? 무엇을 보고 그렇게 맞췄는지도 말해 주세요.' },
     { id: 'q4', sec: 's3', cites: () => [cite('p5', '추세 정리 결과'), cite('p6', 'AI 결과 검증'), cite('p6', '현장 측정')], q: 'AI가 낸 분석 결과를 무엇으로 확인했나요? 요청에 적지 않아 AI가 정한 조건이 있었다면, 그것을 어떻게 다뤘는지도 말해 주세요.' },
     { id: 'q5', sec: 's4', num: true, cites: () => [cite('p6', '점검 결과'), cite('p7', '조치 효과')], q: '점검 결과는 어땠고 어떤 조치가 있었나요? 조치로 줄어든 양은 얼마로 봤고, 어떻게 구했는지도 말해 주세요.' },
     { id: 'q6', sec: 's5', cites: () => [cite('p7', '감시 규칙 설정'), cite('p7', '점수'), cite('p7', '해석')], q: '같은 일이 다시 생기지 않게 누구에게 무엇을 요청하겠나요? 감시 규칙은 어떻게 두겠는지도 이유와 함께 말해 주세요.' },
-    { id: 'q7', sec: 's5', cites: () => [cite('p8', '독립 사건 A 인계'), cite('p8', '독립 사건 B 인계')], q: '마지막 질문입니다. E-Bay 사건에서 익힌 조사 순서를 독립 사건 두 건에 어떻게 적용했나요? E-Bay와 달랐던 점과, 다음 사건에서 가장 먼저 확인할 것도 말해 주세요.' },
+    { id: 'q7', sec: 's5', cites: () => [cite('p8', '독립 사건 A 인계'), cite('p8', '독립 사건 B 인계')], q: '마지막 질문입니다. 독립 사건 두 건 가운데 한 건을 골라 주세요. 인계할 때의 판단과 회신을 본 뒤 고친 판단은 각각 무엇이었나요? E-Bay에서 익힌 순서 가운데 무엇을 그대로 썼는지도 말해 주세요.' },
   ];
   // the question card: the first sentence (up to its question mark) is the title and the rest is the line under it; the words are q.q, only split
   IVQ.forEach(q => { let s = q.q, pre = ''; const m = s.match(/^(마지막 질문입니다\.)\s*/); if (m) { pre = m[1] + ' '; s = s.slice(m[0].length); } const k = s.indexOf('?'); q.t = s.slice(0, k + 1); q.h = (pre + s.slice(k + 1).trim()).trim(); });
   // one fixed line after an answer: it says back what the question asked about and nothing about the answer (no judgement, not written by Claude); a skipped question has none
-  const REACT = { q1: 'F가 언제부터 어떤 모양으로 얼마나 올랐는지 들었습니다.', q2: '점검을 요청한 장비와 그 근거를 들었습니다.', q3: '기록의 기준을 어떻게 맞췄는지 들었습니다.',
-    q4: 'AI가 낸 분석 결과를 무엇으로 확인했는지 들었습니다.', q5: '점검 결과와 조치, 줄어든 양을 들었습니다.', q6: '누구에게 무엇을 요청할지와 감시 규칙을 어떻게 둘지 들었습니다.', q7: '독립 사건에 무엇을 적용했고 무엇이 달랐는지 들었습니다.' };
+  const REACT = { q1: 'F가 언제부터 어떤 모양으로 얼마나 올랐는지 들었습니다.', q2: '처음 의심한 장비와 마지막에 요청한 장비, 순위를 유지하거나 바꾼 이유를 들었습니다.', q3: '기록의 기준을 어떻게 맞췄는지 들었습니다.',
+    q4: 'AI가 낸 분석 결과를 무엇으로 확인했는지 들었습니다.', q5: '점검 결과와 조치, 줄어든 양을 들었습니다.', q6: '누구에게 무엇을 요청할지와 감시 규칙을 어떻게 둘지 들었습니다.', q7: '인계할 때의 판단과 회신을 본 뒤 고친 판단을 들었습니다.' };
   const INTRO = '내 기록을 바탕으로 정해진 질문 일곱 개를 차례로 묻습니다. 내 말로 답해 주세요.';
   const lead = (t, cls) => (t ? `<p class="p8-lead${cls ? ' ' + cls : ''}">${t.split(/(?<=[.!?])\s+/).filter(Boolean).map(esc).join('<br>')}</p>` : '');
   const reactOf = (q, a, f) => ((f ? a.fu.a === '' : a.skip) ? '' : REACT[q.id]);
@@ -7476,7 +7484,7 @@ window.FLP = (function () {
   const emptyHTML = () => '<div class="p8-es"><span class="p8-es-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4.75 6.5A1.75 1.75 0 0 1 6.5 4.75h11A1.75 1.75 0 0 1 19.25 6.5v8A1.75 1.75 0 0 1 17.5 16.25H10l-3.6 3.1a.4.4 0 0 1-.65-.3v-2.8A1.75 1.75 0 0 1 4.75 14.5v-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 8.75h7M8.5 12h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>'
     + '<b>PT 인터뷰를 통해 실습 내용을 정리해 보세요.</b>'
     + '<p>인터뷰 질문에 답변하며 지금까지 수행한 분석 과정과 판단 근거, 조치 결과를 되돌아보세요. 인터뷰를 바탕으로 PT 답안을 작성할 수 있습니다.</p>'
-    + '<button type="button" class="primary" data-ivopen="1">PT 인터뷰하기</button></div>';
+    + '<p>오른쪽 「PT 인터뷰」의 첫 질문에 답해 주세요. 패널이 닫혀 있으면 아래 버튼으로 엽니다.</p><button type="button" class="primary" data-ivopen="1">인터뷰 열기</button></div>';
   // between the empty state and the first 「저장」 or 「PT 답안 생성」 the five fields are put away and the records take the whole width
   function waitView(st, empty) {
     const sec = $('s-9-2'), p = $('p8-recs'), b = $('p8-recbtn'), sp = $('p8-split'); if (!sec || !p || !b || !sp) return;
@@ -7540,7 +7548,7 @@ window.FLP = (function () {
   }
   let armedSub = null;
   const subSay = (t, warn) => { const s = $('p8-subst'); if (s) { s.textContent = t; s.classList.toggle('warn', !!warn); } };
-  const GUIDE0 = '<p>PT 인터뷰에서 질문에 답하고 「PT 답안 생성」을 누르면, 답변이 PT 답안 다섯 항목에 채워집니다. 채워진 내용은 직접 고칠 수 있습니다.</p><button type="button" class="primary" id="p8-ivbtn" data-ivopen="1">PT 인터뷰하기</button>';
+  const GUIDE0 = '<p>PT 인터뷰에서 질문에 답하고 「PT 답안 생성」을 누르면, 답변이 PT 답안 다섯 항목에 채워집니다. 채워진 내용은 직접 고칠 수 있습니다.</p><button type="button" class="primary" id="p8-ivbtn" data-ivopen="1">인터뷰 열기</button>';
   // the card above the document: the way into the interview, and after submission what happens next
   function guideSync() {
     const g = document.querySelector('#s-9-2 .p8-ivguide'); if (!g) return; const sub = own.st.submitted, k = sub ? 'done:' + sub.at : 'open';
