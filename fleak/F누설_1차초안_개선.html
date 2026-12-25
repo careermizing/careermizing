@@ -2483,6 +2483,22 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 <style>
 /* 공통 UX 개선안 v1 */
 /* 개인 실무 프로젝트: 인터뷰 없이 PT를 직접 쓴다 */
+#p8-chat{display:flex;flex-direction:column;gap:12px;margin:8px 0 32px}
+#p8-chat #fla-log{flex:none;overflow:visible;max-height:none;height:auto;padding:0;min-height:120px}
+#p8-chat #v3-ag-form{margin:0;padding:9px 13px!important;border:1px solid var(--border-neutral-secondary)!important;border-radius:var(--rounded-xl)!important;background:var(--bg-base-light,#fff)!important;gap:8px}
+#p8-chat #v3-ag-form:focus-within{border-color:var(--border-brand-active)!important}
+#p8-chat #v3-ag-form textarea{min-height:44px!important;height:auto;max-height:200px;field-sizing:content;margin:0!important;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;resize:none;background:transparent!important;font-size:15px}
+#p8-chat #v3-ag-form .v3-send{align-self:flex-end;width:28px!important;height:28px!important;min-height:0!important;padding:0!important;display:grid;place-items:center;border:0!important;border-radius:999px!important;background:var(--bg-brand-primary-default)!important;color:#fff!important}
+.p8-hello{font-size:15px;line-height:1.7}
+.p8-mat{display:flex;flex-direction:column;gap:12px;padding:4px 2px 16px}
+.p8-mat-c{border:1px solid var(--border-neutral-tertiary,var(--line));border-radius:12px;padding:14px}
+.p8-mat-c>small{display:block;margin-bottom:6px;color:var(--muted);font-weight:600}
+.p8-mat-c p{margin:0 0 8px;font-size:14px;line-height:1.6}
+.p8-mat-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 0;font-size:13.5px}
+.p8-mat-dl dt{color:var(--muted)}
+.p8-mat-dl dd{margin:0}
+body:has(#p8-chat #fla-log) #fla-ctx{display:none!important}
+.p8-mat details{margin:6px 0}
 #p8-ivspot,.v3-ag-tabs [data-ag="iv"]{display:none!important}
 .p8-sec .p8-secq{margin:4px 0 8px;color:var(--fg-neutral-secondary,var(--muted));font-size:14px;line-height:1.6}
 #v3-toc .v3-ti[data-st="복습"]::after{color:var(--warn)}
@@ -3462,7 +3478,7 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 </section>
 
 <section class="st" id="s-8-2" data-part="8" data-prac="a" data-title="분석" data-goal="받은 자료를 AI와 함께 분석하고, PT에 담을 근거를 고릅니다." data-need="q">
-<div class="v3-body"><div id="x-p8-work"></div></div>
+<div class="v3-body"><div id="x-p8-top"></div><div id="p8-chat" class="p8-chat"></div><div id="x-p8-work"></div></div>
 </section>
 
 <section class="st" id="s-8-3" data-part="8" data-prac="pt" data-need="q" data-title="PT 작성과 제출" data-goal="회의에서 요청할 결정과 그 근거를 여섯 항목의 PT로 정리해 현직자에게 제출합니다.">
@@ -3494,9 +3510,10 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 <div class="v3-sheet-bd" id="v3-sheet-bd" aria-hidden="true"></div>
 <div id="v3-fabbar"><button type="button" id="v3-memo-fab">관찰 노트</button><button type="button" id="v3-ai-fab">채팅</button></div>
 <aside id="v3-agent" aria-label="에이전트 패널">
-  <div class="v3-ag-h"><div class="v3-ag-tabs" role="tablist"><button type="button" role="tab" data-ag="chat" aria-selected="true">채팅</button><button type="button" role="tab" data-ag="memo" aria-selected="false">메모</button><button type="button" role="tab" data-ag="iv" aria-selected="false" hidden>PT 인터뷰</button></div><button type="button" class="v3-ib" id="v3-ag-close" aria-label="패널 접기" title="패널 접기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 6h12M6 6v7.5" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="v3-ib" id="v3-sheet-x" aria-label="닫기" title="닫기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+  <div class="v3-ag-h"><div class="v3-ag-tabs" role="tablist"><button type="button" role="tab" data-ag="chat" aria-selected="true">채팅</button><button type="button" role="tab" data-ag="mat" aria-selected="false" hidden>업무 자료</button><button type="button" role="tab" data-ag="memo" aria-selected="false">메모</button><button type="button" role="tab" data-ag="iv" aria-selected="false" hidden>PT 인터뷰</button></div><button type="button" class="v3-ib" id="v3-ag-close" aria-label="패널 접기" title="패널 접기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 6h12M6 6v7.5" stroke="currentColor" stroke-width="1.3"/></svg></button><button type="button" class="v3-ib" id="v3-sheet-x" aria-label="닫기" title="닫기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
   <div class="v3-ag-body">
     <div class="v3-ag-slot" id="v3-ag-chat" aria-live="polite"></div>
+    <div class="v3-ag-slot" id="v3-ag-mat" hidden></div>
     <div class="v3-ag-slot" id="v3-ag-iv" hidden></div>
     <div class="v3-notes" id="v3-ag-notes" hidden>
       <div class="v3-notes-list" id="v3-notes-list">
@@ -5369,7 +5386,7 @@ window.FLP = (function () {
     return `<div class="fcard${on ? ' on' : ''}" data-run="${r.id}"><div class="fc-top"><span class="fc-ico">${FILE_IC}</span><div class="fc-t"><b>${esc(r.name)}</b><span>${esc(FLA.TOOL_KO[r.tool])}</span></div>${passedRun(r) ? `<span class="schip s-green">${CHECK}사수 확인 완료</span>` : ''}</div>`
       + `<dl class="fc-meta"><dt>결과</dt><dd>${t.rows.length}행 · ${esc(t.head.slice(0, 4).join(', '))}${t.head.length > 4 ? ' 외' : ''}</dd><dt>계산 조건</dt><dd>내가 정함 ${mine}개${ai ? ' · <b class="ai">AI가 정함 ' + ai + '개</b>' : ''}</dd></dl>`
       + `<details class="fc-d"${ai ? ' open' : ''}><summary class="fc-tg"><span>계산 조건 보기</span>${CHEV}</summary>${condHTML(r.cond)}</details><details class="fc-d"${full ? ' open' : ''}><summary class="fc-tg"><span>결과 미리 보기</span>${CHEV}</summary>${tableHTML(t, full ? 0 : 5)}</details>`
-      + `<div class="fc-act"><button type="button" class="xb bt-pri sm2 fc-apply" data-apply="${r.id}"${on ? ' disabled' : ''}>${on ? '화면에 적용됨' : '화면에 적용'}</button>${t.rows.length > 5 ? `<button type="button" class="xb bt-ghost fc-tx" data-full="${r.id}">${full ? '접기' : '전체 보기'}</button>` : ''}</div></div>`;
+      + `<div class="fc-act"><button type="button" class="xb bt-pri sm2 fc-apply" data-apply="${r.id}"${on ? ' disabled' : ''}>${soloK(r.step) ? (on ? 'PT에 담음' : 'PT에 담기') : on ? '화면에 적용됨' : '화면에 적용'}</button>${t.rows.length > 5 ? `<button type="button" class="xb bt-ghost fc-tx" data-full="${r.id}">${full ? '접기' : '전체 보기'}</button>` : ''}</div></div>`;
   }
   // 패널 위: 지금 할 일과 입력·결과 파일
   const CTX = {
@@ -5410,7 +5427,7 @@ window.FLP = (function () {
     if (out.type === 'run') {
       const r = out.run; st.seq++; r.id = 'r' + st.seq; r.step = step; r.text = text; r.at = now(); r.name = r.file + '_' + String(st.seq).padStart(2, '0') + '.csv';
       st.runs.push(r); L.push({ who: 'run', id: r.id });
-      const aiC = r.cond.filter(c => c.by === 'ai'); L.push({ who: 'ai', text: '계산 코드를 실행해 결과 파일을 만들었습니다.' + (aiC.length ? '\n\n요청에 없어 제가 정한 조건\n' + aiC.map(c => '- ' + c.k + ': ' + c.v).join('\n') : '') + '\n\n결과를 화면에 적용해 직접 확인해 주세요.' });
+      const aiC = r.cond.filter(c => c.by === 'ai'); L.push({ who: 'ai', text: '계산 코드를 실행해 결과 파일을 만들었습니다.' + (aiC.length ? '\n\n요청에 없어 제가 정한 조건\n' + aiC.map(c => '- ' + c.k + ': ' + c.v).join('\n') : '') + (soloK(curStep()) ? '\n\n결과를 확인하고, 근거로 쓸 것은 「PT에 담기」를 눌러 주세요' : '\n\n결과를 화면에 적용해 직접 확인해 주세요')+'.' });
     } else L.push({ who: 'ai', text: out.text, back: out.back, err: out.err });
     if (L.length > 60) L.splice(0, L.length - 60);
     save(); if (curStep() === step) paintLog();
@@ -5420,11 +5437,11 @@ window.FLP = (function () {
     if (r.lite) { toast('오래된 결과라 그림에 쓸 값이 남아 있지 않습니다. 같은 요청을 다시 보내 주세요.'); return; }
     if (r.step === 's-5-2') { if (r.tool !== 'daily') return; st.p5.applied = id; st.p5.fb = null; }
     else if (r.step === 's-6-2') { st.ap6 = [id].concat(st.ap6.filter(x => x !== id)); st.view.tab = 'res'; }
-    else if (soloK(r.step)) { const S = st.x.solo[soloK(r.step)]; S.ap = [id].concat(S.ap.filter(x => x !== id)); if (r.step === 's-8-3') { S.ev = S.ev || []; if (!S.ev.includes(id)) S.ev.push(id); } }
+    else if (soloK(r.step)) { const S = st.x.solo[soloK(r.step)]; S.ap = [id].concat(S.ap.filter(x => x !== id)); S.ev = S.ap.slice(); }
     else if (r.step === 's-7-2') st.p7.ap = [id].concat(st.p7.ap.filter(x => x !== id));
     else if (r.step === 's-7-4') { if (r.tool !== 'rule_now') return; st.p7.nowAp = [id].concat(st.p7.nowAp.filter(x => x !== id && run(x))).slice(0, 8); st.p7.nowFb = null; }
     else if (r.step === 's-7-5') { if (r.tool !== 'rule_search' && r.tool !== 'rule_score') { toast('이 STEP에서는 설정의 점수나 탐색 결과를 적용합니다.'); return; } st.p7.ruleAp = id; }
-    save(); paintLog(); render(r.step); toast('결과를 화면에 적용했습니다.');
+    save(); paintLog(); render(r.step); if (soloK(r.step)) { render('s-8-2'); refreshNav(); } toast(soloK(r.step) ? 'PT에 담았습니다. 8-3의 「내 실행 기록」에 근거로 들어갑니다.' : '결과를 화면에 적용했습니다.');
     { const app = $('#v3-app'), x = $('#v3-sheet-x'); if (app && x && app.classList.contains('sheet') && !app.classList.contains('agent-off')) x.click(); }   // 좁은 화면: 아래 판을 닫아 적용된 화면을 보여 준다
   }
   function syncPanel() {
@@ -5437,14 +5454,36 @@ window.FLP = (function () {
       ctxEl.addEventListener('click', e => { if (e.target.closest('[data-ctxfold]')) { ctxShut = !ctxShut; paintCtx(); } });
       logEl = document.createElement('div'); logEl.className = 'v3-ag-slot'; logEl.id = 'fla-log'; logEl.setAttribute('aria-live', 'polite'); ctxEl.after(logEl); logEl.addEventListener('click', onLogClick);
     }
-    logEl.hidden = !(on && cur === 'chat'); if (cur === 'chat') chat.hidden = on;
-    noteMode(prac); sugBar(on, inp, cur);
+    p8Layout(); const inC = !!($('#p8-chat') && $('#p8-chat').contains(logEl)), cur2 = (tabs.find(b => b.getAttribute('aria-selected') === 'true') || { dataset: {} }).dataset.ag;
+    logEl.hidden = !(on && (cur2 === 'chat' || inC)); if (cur2 === 'chat') chat.hidden = on;
+    noteMode(prac); sugBar(on, inp, inC ? 'chat' : cur2); if (inC) { const cx = $('#fla-ctx'); if (cx) cx.hidden = true; }
     if (inp) { if (!inp.dataset.ph) inp.dataset.ph = inp.placeholder; inp.placeholder = on ? '사수의 업무 요청을 보고, 자신의 말로 요청해 보세요' : inp.dataset.ph; }
     if (on) paintLog(); else paintCtx();
   }
   // 입력창 위 「추천 질문」: 누르면 그 자리에서 위로 열린다. AI 분석 스텝은 요청문 틀(직접 채울 곳은 □)을 입력창에 넣고, 그 밖의 실습 스텝은 채팅의 예시 질문을 보낸다
   const X_IC = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9"/></svg>';
   function sugOpen(v) { const bar = $('#fla-sug'); if (!bar) return; bar.classList.toggle('open', !!v); const p = $('.sug-pill', bar); if (p) p.setAttribute('aria-expanded', String(!!v)); }
+  // 8-2에서는 AI 대화(기록, 추천 질문, 입력창)를 가운데로 옮기고 오른쪽에는 업무 자료를 둔다. 8-3에서는 오른쪽에 AI 분석과 업무 자료가 함께 있다
+  let p8Home = null;
+  function p8Layout() {
+    const step = curStep(), on = ok('q'), center = step === 's-8-2' && on, matOn = (step === 's-8-2' || step === 's-8-3') && on;
+    const host = $('#p8-chat'), form = $('#v3-ag-form'), sug = $('#fla-sug'), matTab = $('.v3-ag-tabs [data-ag=mat]'), chatTab = $('.v3-ag-tabs [data-ag=chat]');
+    if (!host || !form || !logEl || !matTab || !chatTab) return;
+    matTab.hidden = !matOn; const inHost = host.contains(logEl);
+    if (center && !inHost) { p8Home = { log: [logEl.parentNode, logEl.nextSibling], form: [form.parentNode, form.nextSibling] }; host.append(logEl); if (sug) host.append(sug); host.append(form); form.hidden = false; chatTab.hidden = true; renderMat8(); if (matTab.getAttribute('aria-selected') !== 'true') matTab.click(); }
+    else if (!center && inHost) { p8Home.log[0].insertBefore(logEl, p8Home.log[1]); p8Home.form[0].insertBefore(form, p8Home.form[1]); if (sug) form.before(sug); chatTab.hidden = false; chatTab.click(); }
+    else if (!matOn && matTab.getAttribute('aria-selected') === 'true') chatTab.click();
+    if (center && sug && sug.parentNode !== host) host.insertBefore(sug, form);
+    if (center && chatTab.getAttribute('aria-selected') === 'true') { chatTab.hidden = true; matTab.click(); }
+    if (matOn) renderMat8();
+  }
+  function renderMat8() {
+    const box = $('#v3-ag-mat'); if (!box) return; const c = FLE.soloPub(P8K), key = P8K + '|' + st.x.solo[P8K].ap.length; if (box.dataset.k === key) return; box.dataset.k = key;
+    const recs = [['대상 구역 고정 모니터 일평균 (ppb)', c.y.map(v => v.toFixed(2))]].concat(c.kinds.map(q => { const g = FLE.soloGive(P8K, q[0]); return [g[0], g[1].map(v => typeof v === 'number' ? v.toFixed(2) : v)]; }));
+    box.innerHTML = `<div class="p8-mat"><div class="p8-mat-c"><small>업무 요청</small><p><b>${esc(p8Line())}</b></p>${more('사수의 요청 전문', p8Mail().map(x => `<p>${esc(x)}</p>`).join(''), false, 'flp-cd')}</div><div class="p8-mat-c"><small>첨부자료 ${p8Files().length}건</small>`
+      + recs.map(r => more(esc(r[0]), `<dl class="p8-mat-dl">${c.days.map((d, i) => `<dt>${esc(d)}</dt><dd>${esc(r[1][i])}</dd>`).join('')}</dl>`, false, 'flp-cd')).join('')
+      + more('지난달 E-Bay 건 점검 요청서와 결과', `<p class="req flp-req">${br(FLE.reveal('insp'))}</p><p>결과: 10월 13일 PM에서 ET-05 가스박스의 CHF3 라인 밸브 하류 피팅에서 미세 누설을 찾아 재체결했습니다.</p>`, false, 'flp-cd') + `</div></div>`;
+  }
   function sugBar(on, inp, cur) {
     let bar = $('#fla-sug'); const form = inp && inp.closest('form'); if (!form) return;
     if (!bar) { bar = document.createElement('div'); bar.id = 'fla-sug'; form.before(bar);
@@ -5521,7 +5560,7 @@ window.FLP = (function () {
     const r = run(id); if (!r) return; const k = soloK(r.step);
     if (r.step === 's-5-2') { if (st.p5.passed) { toast('사수 확인이 끝난 결과는 해제할 수 없습니다.'); return; } st.p5.applied = null; }
     else if (r.step === 's-6-2') st.ap6 = st.ap6.filter(x => x !== id);
-    else if (k) st.x.solo[k].ap = st.x.solo[k].ap.filter(x => x !== id);
+    else if (k) { st.x.solo[k].ap = st.x.solo[k].ap.filter(x => x !== id); st.x.solo[k].ev = st.x.solo[k].ap.slice(); }
     else if (r.step === 's-7-2') { if (st.x.eff2 && st.x.eff2.id === id) { toast('채택한 기간의 결과는 해제할 수 없습니다.'); return; } st.p7.ap = st.p7.ap.filter(x => x !== id); }
     else if (r.step === 's-7-4') { if (st.p7.nowPassed) { toast('사수 확인이 끝난 결과는 해제할 수 없습니다.'); return; } st.p7.nowAp = st.p7.nowAp.filter(x => x !== id); }
     else if (r.step === 's-7-5') st.p7.ruleAp = null;
@@ -6114,14 +6153,10 @@ window.FLP = (function () {
     root.innerHTML = h;
   }
   function renderWork8() {
-    const root = $('#x-p8-work'); if (!root) return; const c = FLE.soloPub(P8K), S = p8S(); S.ev = S.ev || [];
-    const rows = [['대상 구역 고정 모니터 일평균 (ppb)'].concat(c.y.map(v => v.toFixed(2)))].concat(c.kinds.map(q => { const g = FLE.soloGive(P8K, q[0]); return [g[0]].concat(g[1].map(v => typeof v === 'number' ? v.toFixed(2) : v)); }));
-    let h = `<div class="v3-sec"><h3>01. 업무 요청</h3><div class="v3-sec-b"><p><b>${esc(p8Line())}</b></p>${more('사수의 요청 전문', mailHTML('기반기술팀 사수', '', p8Mail()), false, 'flp-cd')}</div></div>`;
-    h += sec('02', '첨부자료 ' + p8Files().length + '건', tbl(['기록'].concat(c.days), rows, '') + more('지난달 E-Bay 건 점검 요청서와 결과', `<p class="req flp-req">${br(FLE.reveal('insp'))}</p><p>결과: 10월 13일 PM에서 ET-05 가스박스의 CHF3 라인 밸브 하류 피팅에서 미세 누설을 찾아 재체결했습니다.</p>`, false, 'flp-cd') + '<p class="inv-note">자료는 모두 받은 상태입니다. 무엇부터 볼지, 어디까지 말할 수 있는지는 직접 정합니다.</p>');
+    const top = $('#x-p8-top'), root = $('#x-p8-work'); if (!root || !top) return; const S = p8S(); S.ev = S.ap.slice();
+    top.innerHTML = `<p class="p8-hello">사수가 전달한 자료 ${p8Files().length}건을 읽을 수 있고, 요청하시면 계산합니다. 접근 방법을 같이 정하거나, 세운 가설에 반론을 드릴 수도 있습니다.<br>결론과 조치는 직접 정해 주세요. 무엇부터 확인할까요?</p><p class="inv-note">자료는 오른쪽 「업무 자료」에 있습니다. 결과 카드의 「PT에 담기」를 누르면 PT의 근거로 들어갑니다.</p>`;
     const ap = S.ap.map(run).filter(Boolean);
-    h += sec('03', '분석 결과와 PT에 담을 근거', (ap.length ? ap.map(r => runBox(r, { open: false, html: `<div class="row"><button type="button" class="xb ${S.ev.includes(r.id) ? 'primary' : 'bt-out'}" data-act="p8-ev" data-id="${r.id}">${S.ev.includes(r.id) ? 'PT에 담음 · 빼기' : 'PT에 담기'}</button></div>` })).join('') : emptyHTML('오른쪽 「AI 분석」에 계산을 요청하고 결과 카드에서 「화면에 적용」을 누르면 여기에 모입니다. 접근 방법이나 가설에 대한 반론을 물어봐도 됩니다.')) + `<p class="inv-note">PT에 담은 근거 ${S.ev.length}건. PT를 제출하려면 한 건 이상 담아야 합니다.</p>`);
-    h += `<div class="row"><button type="button" class="primary" data-go="s-8-3">PT 작성으로</button></div>`;
-    root.innerHTML = h;
+    root.innerHTML = sec('', 'PT에 담은 근거 ' + ap.length + '건', (ap.length ? ap.map(r => runBox(r, { open: false })).join('') : '<div class="flp-none">아직 담은 근거가 없습니다. PT를 제출하려면 한 건 이상 담아야 합니다.</div>')) .replace('<h3>. ', '<h3>') + `<div class="row"><button type="button" class="primary" data-go="s-8-3">PT 작성으로</button></div>`;
   }
   function renderAfter8() {
     const a = $('#x-p8-after'), b = $('#x-p8-after2'); if (!a || !b) return; let P = null; try { P = FLP8.state(); } catch (e) { }
@@ -6623,7 +6658,7 @@ window.FLP = (function () {
     const t = b.dataset.ag;
     const apply = () => {
       document.querySelectorAll('.v3-ag-tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-      chat.hidden = t !== 'chat'; memoPanel.hidden = t !== 'memo'; form.hidden = t !== 'chat';
+      chat.hidden = t !== 'chat'; memoPanel.hidden = t !== 'memo'; { const ph = document.getElementById('p8-chat'); form.hidden = t !== 'chat' && !(ph && ph.contains(form)); const ms = document.getElementById('v3-ag-mat'); if (ms) ms.hidden = t !== 'mat'; }
       const nf = document.querySelector('.v3-ag-h .v3-nf'); if (nf) nf.hidden = t !== 'memo';
       const ivs = document.getElementById('v3-ag-iv'); if (ivs) ivs.hidden = t !== 'iv';
       document.dispatchEvent(new CustomEvent('v3-tab', { detail: t }));
