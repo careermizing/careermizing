@@ -1925,6 +1925,25 @@ html.p8-adm-on, html.p8-adm-on body { overflow:hidden; }
 .fcard .fc-apply:disabled{background:var(--bg-neutral-primary-default);color:var(--fg-disabled)}
 .fcard .fc-tx{height:36px;padding:0 12px;border:0;background:transparent;color:var(--fg-neutral-secondary);font-size:14px;font-weight:500}
 .fcard .fc-tx:hover{background:var(--bg-base-normal);border-radius:var(--rounded-lg)}
+.fc-day{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:20px}
+.fc-day b{font-weight:600}
+.fc-day small,.fc-note{margin:2px 0 0;font-size:12px;line-height:18px;color:var(--fg-neutral-tertiary)}
+.fc-ask{padding:10px 12px;border-radius:var(--rounded-lg);background:var(--bg-base-normal);font-size:13px;line-height:20px}
+.fc-ask p{margin:0 0 8px}
+.fc-ask>div,.fla-opts{display:flex;flex-wrap:wrap;gap:6px}
+.fla-opts{margin-top:10px}
+.fla-pick{margin-top:10px}
+.pk-row{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px}
+.pk-row>span{flex:none;width:52px}
+.pk-row i{font-style:normal}
+#x-p8-after:not(:empty){margin-bottom:24px}
+.pk-row select{flex:1 1 0;min-width:0;height:34px;padding:0 6px;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-lg);background:var(--bg-base-light);font:inherit}
+#pk-msg:empty{display:none}
+#pk-msg{margin:6px 0 0;font-size:12px}
+#fla-mod{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:6px 6px 6px 12px;border-radius:var(--rounded-lg);background:var(--bg-base-normal);font-size:13px;line-height:18px}
+#fla-mod[hidden]{display:none}
+.st .f-help{display:block;margin:4px 0 0;font-size:13px;line-height:20px;font-weight:400;color:var(--fg-neutral-tertiary)}
+.inv-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:8px 8px 8px 14px;border-radius:var(--rounded-lg);background:var(--bg-base-normal);font-size:14px;line-height:22px}
 #fla-sug{position:relative;flex:none;margin:0 0 8px}
 #fla-sug[hidden]{display:none}
 #fla-sug .sug-pill{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border:1px solid var(--border-neutral-tertiary);border-radius:var(--rounded-full);background:var(--bg-base-light);font-size:14px;font-weight:500;color:var(--fg-neutral-secondary)}
@@ -2794,7 +2813,7 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 <p>안쪽 압력이 Bay 공기보다 높으면 가스가 밖으로 나옵니다. 안쪽 압력이 낮으면 바깥 공기가 안으로 들어갑니다.</p>
 </div></div>
 <div class="v3-sec"><h3>02. 위치별 압력과 F 농도 변화</h3><div class="v3-sec-b">
-<p>가스박스는 밸브를 기준으로 나누어 봅니다. 앞쪽에는 늘 압력이 걸리고, 뒤쪽에는 밸브를 연 동안에만 압력이 걸립니다.<br>이 실습은 해당 가스를 쓰는 동안에만 밸브를 연다고 가정합니다.</p>
+<p>가스박스는 밸브를 기준으로 나누어 봅니다. 가스가 흐르는 방향을 기준으로 밸브 앞쪽을 상류, 뒤쪽을 하류라고 합니다. 앞쪽에는 늘 압력이 걸리고, 뒤쪽에는 밸브를 연 동안에만 압력이 걸립니다.<br>이 실습은 해당 가스를 쓰는 동안에만 밸브를 연다고 가정합니다.</p>
 <div class="v3-tblwrap"><table class="v3-tbl"><thead><tr><th>새는 곳</th><th>안쪽 압력</th><th>Bay의 F에 나타나는 모양</th></tr></thead><tbody>
 <tr><td>공급 배관, 밸브 앞쪽</td><td>늘 높음</td><td>장비가 돌든 쉬든 비슷하게 나옵니다.</td></tr>
 <tr><td>밸브 뒤쪽에서 MFC까지</td><td>밸브를 연 동안 높음</td><td>그 가스를 쓰는 동안 많이 나오고, 밸브를 닫으면 남은 가스만 조금 나옵니다.</td></tr>
@@ -4753,7 +4772,7 @@ window.FLE = (function () {
       if ((bad.resMax || bad.spikes) && c('기준선').raw && c('기준선').raw.win === 'c' && c('기준선').raw.half !== 12) how.push('제출한 표의 기준선은 앞뒤 ' + c('기준선').raw.half + '시간으로 계산됐습니다.');
       if ((bad.resMax || bad.spikes) && c('창이 다 차지 않는 곳').raw === 'full') how.push('제출한 표는 창이 값으로 다 차지 않는 시각의 기준선을 비워 두었습니다. 기간의 양 끝과 빈 값 주변이 여기에 해당합니다.');
       if (bad.spikes && c('튐 기준').raw == null) how.push('제출한 표는 튐을 잔차 표준편차의 3배 초과로 셌습니다.');
-      if (bad.spikes && c('튐 기준').raw != null && c('튐 기준').raw !== 0.25) how.push('제출한 표는 튐을 잔차 ' + c('튐 기준').raw + ' ppb 초과로 셌습니다.');
+      if (bad.spikes && c('튐 기준').raw != null && c('튐 기준').raw !== 0.25) how.push('제출한 표는 튐을 잔차 ' + c('튐 기준').raw + (/이상/.test(c('튐 기준').v) ? ' ppb 이상으로 셌습니다.' : ' ppb 초과로 셌습니다.'));
       how.forEach(s => fb.push(s));
     }
     if (tries >= 3) fb.push('팀 기준은 STEP 5-1 업무 지시의 「팀 분석 기준」 네 줄입니다. AI가 정한 조건이 그 네 줄과 같은지 결과의 계산 조건에서 하나씩 맞춰 보세요.');
@@ -4773,10 +4792,13 @@ window.FLE = (function () {
   function inspect(id) { const r = P.insp[id]; return r ? { found: !!r[0], text: r[1] } : null; }
   function inspMatch(id, part) {
     const r = P.insp[id]; if (!r || !r[0]) return { level: 'none', text: '이 장비에서는 누설을 찾지 못했습니다.' };
-    const t = String(part || ''), gasOk = /CHF\s*3/i.test(t), gasOther = /(CF\s*4|C4F8|SF\s*6|Cl2|HBr)/i.test(t.replace(/CHF\s*3/ig, '')), up = /상류|앞단|전단|입구/.test(t), down = /하류|뒷단|후단|출구/.test(t), place = /밸브|피팅/.test(t), elsewhere = /챔버|배기|뷰포트|O-?ring|펌프|로드락/i.test(t);
-    const gas = gasOk && !gasOther ? 'ok' : gasOther && !gasOk ? 'diff' : 'hold', pos = (elsewhere && !place) || (up && !down) ? 'diff' : down && !up && place ? 'ok' : 'hold';
+    const t = String(part || ''), gasOk = /CHF\s*3/i.test(t), gasOther = /(CF\s*4|C4F8|SF\s*6|Cl2|HBr)/i.test(t.replace(/CHF\s*3/ig, '')), neg = /아니|아닌|않|말고|제외/.test(t), place = /밸브|피팅/.test(t), elsewhere = /챔버|배기|뷰포트|O-?ring|펌프|로드락/i.test(t);
+    // 위치 낱말은 어느 부품을 기준으로 한 말인지와 함께 읽는다. 밸브 앞쪽 = 상류, 밸브 뒤쪽 = 하류. 기준이 밸브가 아니거나 분명하지 않으면 보류한다
+    const dirs = []; t.replace(/(밸브|피팅|MFC|장비|챔버|펌프|가스\s*박스|배관)\s*(?:의|와|과|보다|기준(?:으로)?)?\s*(상류|하류|앞쪽|뒤쪽|앞단|뒷단|전단|후단|입구|출구|앞|뒤)/gi, (_, ref, d) => { dirs.push([ref, /상류|앞|전단|입구/.test(d) ? 'up' : 'down']); return _; });
+    const v = dirs.filter(d => d[0] === '밸브').map(d => d[1]), up = v.includes('up'), down = v.includes('down'), off = dirs.some(d => d[0] !== '밸브');
+    const gas = gasOk && !gasOther ? 'ok' : gasOther && !gasOk ? 'diff' : 'hold', pos = neg || (up && down) || (off && v.length) ? 'hold' : up ? 'diff' : down ? 'ok' : elsewhere && !place ? 'diff' : 'hold';
     const G = { ok: '가스는 내가 적은 것과 같습니다(CHF3).', diff: '가스는 내가 적은 것과 다릅니다(확인된 가스: CHF3).', hold: '가스는 글만으로 판단하지 않습니다(확인된 가스: CHF3).' };
-    const Q = { ok: '위치도 같습니다(밸브 하류 피팅).', diff: '위치는 내가 적은 것과 다릅니다(확인된 위치: 밸브 하류 피팅).', hold: '위치는 상류인지 하류인지 적혀 있지 않아 판단을 보류합니다(확인된 위치: 밸브 하류 피팅).' };
+    const Q = { ok: '위치도 같습니다(밸브 하류, 곧 밸브 뒤쪽 피팅).', diff: '위치는 내가 적은 것과 다릅니다(확인된 위치: 밸브 하류, 곧 밸브 뒤쪽 피팅).', hold: '입력한 표현만으로는 확인된 위치와 같은 곳인지 구분하기 어렵습니다. 실제 확인 위치는 밸브 하류, 곧 밸브 뒤쪽 피팅입니다.' };
     return { level: gas === 'ok' && pos === 'ok' ? 'both' : gas === 'diff' || pos === 'diff' ? 'tool' : 'hold', gas, pos, text: '요청한 장비에서 누설을 확인했습니다. ' + G[gas] + ' ' + Q[pos] };
   }
   // 후보 검토: 메모 한도를 다 쓴 후보에 점검에서 누설이 확인될 장비가 없으면 기준 수준의 힌트만 돌려준다. 장비 이름은 내보내지 않는다.
@@ -4846,6 +4868,7 @@ window.FLE = (function () {
   const soloReveal = k => ({ follow: SOLO[k].follow, review: SOLO[k].review });
   // 감시 규칙을 독립 사건에 적용: 사건 전 4주(변화가 없던 기간)를 앞에 붙여 E-Bay와 같은 방식으로 계산한다. 인계서를 낸 뒤에만 화면에 쓴다.
   function soloRule(k, p) {
+    if (p.med) return { na: true };   // 사건 기록에는 일평균만 있다. 일중앙값을 일평균으로 대신하지 않는다
     const c = SOLO[k], y = c.y, w = c.kinds.peer[1], PRE = 28, by = (y[0] + y[1] + y[2]) / 3, bw = (w[0] + w[1] + w[2]) / 3, wig = (i, f) => Math.round(Math.sin(i * f) * 6) / 1000;
     const E = [], W = []; for (let i = 0; i < PRE; i++) { E.push(by + wig(i, 1.7)); W.push(bw + wig(i, 2.3)); }
     const x = E.concat(y).map((v, i) => v - (p.sub ? W.concat(w)[i] : 0)), med = a => { const b = a.slice().sort((m, n) => m - n), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; };
@@ -4879,7 +4902,7 @@ window.FLE = (function () {
 
   return {
     id: P.id, t0: P.t0, days: DAYS, limit: P.limit, hours: H, e: P.e, tools: P.tools, LIM, KINDS, POS, COMMON: Object.keys(COMMON).reduce((o, g) => { o[g] = Object.keys(COMMON[g]); return o; }, {}),
-    ALIASN: 5, toolOf, give, memoSearch, judgeDaily, measOptions, measure, inspect, inspMatch, candReview, e7: () => E7, train: () => P.train, judgeEffect, judgeNow, rawDay, judgeRaw, soloPub, soloGive, soloReveal, soloRule, opsNote: () => OPS_NOTE, judgeTrain, validate, okP, reveal, gasRecs,
+    ALIASN: 5, toolOf, give, memoSearch, judgeDaily, measOptions, measure, inspect, inspMatch, candReview, e7: () => E7, train: () => P.train, judgeEffect, judgeNow, rawDay, judgeRaw, soloPub, soloGive, soloReveal, soloRule, ACT_DAY: 43, opsNote: () => OPS_NOTE, judgeTrain, validate, okP, reveal, gasRecs,
   };
 })();
 </script>
@@ -4969,20 +4992,95 @@ function runInSandbox(code, input, ms) {
     if (/보고서|E-?Bay|지난달|이전 사례/.test(t)) return '지난달 E-Bay 건은 가스 라인 작업 뒤 누설 점검을 미룬 장비에서 실제로 가스가 샌 사례였습니다. 당시에는 옆 구역과의 차이, 가동과의 대조, 현장 측정이 모두 같은 장비를 가리켰습니다. 이번 건에서도 같은 종류의 근거가 모두 갖춰지는지 하나씩 대조해 보세요. 사례가 비슷해 보이는 것과 원인이 같은 것은 다릅니다.';
     return '';
   }
+  // 비교할 기록의 별칭. 긴 이름부터 찾고, 찾은 글자는 지워서 「고정 모니터 이력」이 「고정 모니터」로 읽히지 않게 한다
+  const DAY_ALIAS = [['quality', /(고정\s*)?모니터(의)?\s*(이력|유효\s*시간|교정\s*기록)|교정\s*(이력|결과|기록)|유효\s*시간|이력/g], ['meter', /(같은 위치의\s*)?독립\s*(계측|측정)(기|값)?|독립\s*모니터/g], ['peer', /(인접|옆|다른|이웃)\s*구역/g], ['shared', /(공용\s*)?배기\s*풍량(\s*지수)?|풍량(\s*지수)?|공용\s*배기/g], ['job', /([SN]-?\d{2}\s*(의\s*)?)?가동률|[SN]-?\d{2}/g], ['main', /(대상\s*구역\s*)?고정\s*모니터|대상\s*구역|모니터/g]];
+  function dayParse(t) {
+    const keys = []; let u = String(t); DAY_ALIAS.forEach(a => { u = u.replace(a[1], () => { if (!keys.includes(a[0])) keys.push(a[0]); return ' '; }); });
+    const all = /(전부|모두|모든|전체|받은)\s*(수치\s*)?(기록|자료|항목)|(기록|자료|항목)(을|를)?\s*(전부|모두)/.test(t);
+    const ps = [], D1 = '(\\d{1,2})\\s*(?:\\/|월\\s*)\\s*(\\d{1,2})(?:\\s*일)?', re = new RegExp(D1 + '(?:\\s*(?:~|∼|〜|-|–|부터|에서)\\s*(?:' + D1 + '|(\\d{1,2})(?!\\s*(?:[\\/\\d]|월|시|개|대))(?:\\s*일)?))?', 'g');
+    String(t).replace(re, (_, m, d, m2, d2, d3) => { const a = +m + '/' + +d; ps.push([a, m2 ? +m2 + '/' + +d2 : d3 ? +m + '/' + +d3 : a]); return _; });
+    const half = /앞\s*3\s*일[^.]{0,8}뒤\s*3\s*일/.test(t);
+    return { keys, all, periods: ps, half };
+  }
+  // 두 기간과 대상을 실제로 계산할 입력으로 확정한다. 확정할 수 없으면 결과를 만들지 않고 되묻는다
+  function dayPlan(p, so) {
+    const n = so.days.length, norm = d => { const m = /(\d{1,2})\s*\/\s*(\d{1,2})/.exec(String(d)); return m ? +m[1] + '/' + +m[2] : ''; }, ix = d => so.days.findIndex(x => norm(x) === norm(d)), sp = q => so.days[q[0]] + (q[1] > q[0] ? '~' + so.days[q[1]] : '');
+    const nums = so.recs.filter(r => r.num), texts = so.recs.filter(r => !r.num), pick = p.all ? nums : so.recs.filter(r => p.keys.includes(r.key));
+    const okT = pick.filter(r => r.num), noT = pick.filter(r => !r.num), names = okT.map(r => r.name), ask = (say, o) => Object.assign({ say }, o);
+    if (!pick.length) return ask('어느 기록을 비교할까요? 받은 기록은 ' + so.recs.map(r => r.name).join(', ') + '입니다.');
+    if (noT.length) return ask(noT.map(r => r.name).join(', ') + '은 평균을 낼 수 없습니다. 날짜별 기록으로 확인해 주세요.' + (okT.length ? '\n' + names.join(', ') + '만 계산할 수도 있습니다.' : ''), { opts: [{ label: '이력 보기', send: noT[0].name + '을 날짜별로 보여 주세요' }].concat(okT.length && p.text ? [{ label: '가능한 항목만 계산', send: names.join(', ') + (p.periods.length ? ' ' + p.periods.map(x => x[0] === x[1] ? x[0] : x[0] + '~' + x[1]).join('과 ') : '') + ' 평균 비교' }] : []) });
+    let P = p.periods; if (!P.length && p.half) P = [[so.days[0], so.days[2]], [so.days[n - 3], so.days[n - 1]]];
+    const pk = (say, a, b) => ask(say, { pick: { names, days: so.days, a: a || null, b: b || null } });
+    if (!P.length) return pk('어느 두 기간을 비교할까요? 날짜를 두 개 고르면 두 날의 값을 비교합니다.');
+    const q = P.map(x => [ix(x[0]), ix(x[1])]); if (q.some(x => x[0] < 0 || x[1] < 0)) return pk('받은 기록에 없는 날짜가 있습니다. 기록의 날짜는 ' + so.days[0] + '~' + so.days[n - 1] + '입니다. 다시 골라 주세요.');
+    if (q.some(x => x[1] < x[0])) return pk('시작 날짜가 끝 날짜보다 늦은 기간이 있습니다. 다시 골라 주세요.');
+    if (q.length === 1) return pk(sp(q[0]) + '과 비교할 기간을 하나 더 정해 주세요.', q[0]);
+    if (q.length > 2) return pk('기간이 ' + q.length + '개 적혀 있습니다. 비교할 두 기간을 골라 주세요.');
+    const [a, b] = q, both = []; for (let i = Math.max(a[0], b[0]); i <= Math.min(a[1], b[1]); i++) both.push(so.days[i]);
+    if (both.length) return pk(both.join(', ') + '이 두 기간에 모두 들어 있습니다. 겹치지 않게 다시 선택해 주세요.');
+    if (a[0] > b[0]) return pk('앞 기간이 뒤 기간보다 늦습니다. 이른 기간을 앞 기간으로 골라 주세요.', b, a);
+    const skip = []; okT.forEach(r => [a, b].forEach((z, w) => { const len = z[1] - z[0] + 1, miss = []; for (let i = z[0]; i <= z[1]; i++) if (r.vals[i] == null) miss.push(i); if (miss.length) skip.push(miss.map(i => so.days[i] + '은 ' + r.raw[i] + '(으)로 ').join('').replace(/정비\(으\)로/g, '정비로') + r.name.replace(/^.*\s(?=가동률)/, '') + ' 기록이 없어 ' + (w ? '뒤' : '앞') + ' 기간은 ' + (miss.length === len ? '값이 없습니다.' : len + '일 중 ' + (len - miss.length) + '일로 계산했습니다.')); }));
+    const zero = []; okT.forEach(r => { for (let i = 0; i < n; i++) if (r.vals[i] === 0 && ((i >= a[0] && i <= a[1]) || (i >= b[0] && i <= b[1]))) zero.push(so.days[i]); }); if (skip.length && zero.length) skip.push(zero.join(', ') + '의 0%는 포함했습니다.');
+    return { ok: true, recs: okT, a, b, pa: sp(a), pb: sp(b), skip };
+  }
+  // ② 튐 기준의 초과와 이상을 구분해 읽는다
+  const thrOpOf = t => /\d\s*(?:ppb)?\s*(?:을|를|이|가)?\s*이상|≥|>=|＞=|넘거나 같|같거나/.test(t) ? 'ge' : /초과|넘|보다|>|＞/.test(t) ? 'gt' : null;
+  const thrAsk = (v, text) => ({ kind: 'ask', say: v + ' ppb와 같은 값도 튐에 포함할까요?', opts: [{ label: '포함하지 않음 · 초과', send: text + '\n튐은 잔차 ' + v + ' ppb 초과' }, { label: '포함 · 이상', send: text + '\n튐은 잔차 ' + v + ' ppb 이상' }] });
+  const RAWMAX = /(원자료의?\s*|하루\s*|일\s*)?(최댓값|최대값|최고값|최대치)/g, RESMAX = /잔차(의)?\s*(최댓값|최대값|최대|max)/gi;
+  // 5-2에서 계산하기 전에 확인할 것: 개념 질문, 원자료 최댓값, 고칠 표
+  function dailyGuard(t, ctx) {
+    const mk = /만들|계산|구해|정리해|바꿔|추가|넣어|수정|고쳐|뽑아/.test(t);
+    if (!mk && /(뭐|무엇|무슨|뜻|이란|란\s|왜|설명|개념)/.test(t)) {
+      const say = /기준선|이동\s*중앙값/.test(t) ? '기준선은 각 시각의 측정값과 비교할 기준입니다. 측정값에서 기준선을 뺀 값이 잔차입니다.' : /잔차/.test(t) ? '잔차는 그 시각의 측정값에서 기준선을 뺀 값입니다. 천천히 변하는 양을 걷어 내고 남은 오르내림입니다.' : /튐/.test(t) ? '튐은 잔차가 정해 둔 문턱을 넘은 시각입니다. 문턱은 팀이 정한 약속입니다.' : /중앙값/.test(t) ? '중앙값은 값을 크기순으로 놓았을 때 가운데에 오는 값입니다. 튄 값 몇 개에 거의 끌려가지 않습니다.' : '';
+      if (say) return { type: 'say', text: say, opts: [{ label: '팀 분석 기준 보기', go: 's-5-1' }] };
+    }
+    const rest = t.replace(RESMAX, ' '); if (mk && /(최댓값|최대값|최고값|최대치)/.test(rest)) {
+      const other = /평균|중앙값|튐|(값|쓴)[^,.]{0,8}수|개수/.test(rest.replace(/기준선[^.\n]*/g, '')) || RESMAX.test(t); RESMAX.lastIndex = 0;
+      const drop = t.replace(RESMAX, '§R§').replace(/,?\s*(원자료의?\s*|하루\s*|일\s*)?(최댓값|최대값|최고값|최대치)(을|를|과|와)?/g, '').replace(/§R§/g, '잔차 최댓값');
+      const use = t.replace(RESMAX, '§R§').replace(RAWMAX, '잔차 최댓값').replace(/§R§/g, '잔차 최댓값');
+      return { type: 'say', text: '원자료의 최댓값과 잔차 최댓값은 다릅니다. 이 요약표에서 계산할 수 있는 항목은 잔차 최댓값입니다.', opts: (/잔차/.test(t) && t !== use && /잔차(의)?\s*최/.test(t) ? [] : [{ label: '잔차 최댓값 사용', send: use }]).concat(other ? [{ label: '나머지 항목만 계산', send: drop }] : []) };
+    }
+    return null;
+  }
+  // 이전 결과를 고쳐 달라는 말인가. 화면에서 [이 결과 수정]으로 고른 파일이 있으면 그것이 먼저다
+  function modBase(t, ctx) {
+    if (ctx.mod) return { run: ctx.mod };
+    const file = /날짜별요약_(\d+)/.exec(t), ref = /(방금|이|그|위|아까|직전|앞의?|적용한|반려된|제출한)\s*(만든\s*)?(결과|표|요약표|파일)/.test(t), only = /(조건|기준|항목|튐|기준선|끝)[^.\n]{0,8}만\s[^.\n]{0,30}(바꿔|바꾸|고쳐|수정)/.test(t), add = /(튐 수|잔차 최댓값|중앙값|일평균|값의? 수)(도|을|를)?\s*(추가|더 넣)/.test(t);
+    if (!file && !ref && !only && !add) return null;
+    const r = file ? ctx.runs.find(x => x.name.indexOf(file[0]) === 0) : /적용한/.test(t) ? ctx.applied : /반려된|제출한/.test(t) ? ctx.rejected || ctx.applied : ctx.last;
+    return r ? { run: r } : { none: true };
+  }
+  const DCOL = { mean: /일평균|평균/, median: /중앙값/, n: /(값|데이터|유효|쓴)[^,.]{0,8}(수|개수)|개수|건수/, resMax: /잔차[^,.]{0,10}(최댓값|최대|max)/i, spikes: /튐/ };
+  // 이전 결과의 실제 설정 위에 이번에 지정한 것만 얹는다
+  function modMerge(t, p, base) {
+    const B = base.meta && base.meta.spec; if (!B) return { say: base.name + '은(는) 예전 형식의 결과라 조건을 이어 쓸 수 없습니다. 새 계산으로 조건을 모두 적어 요청해 주세요.' };
+    const u = t.replace(/이동\s*중앙값|중앙값으로/g, ''), named = Object.keys(DCOL).filter(k => DCOL[k].test(u)), src = Object.assign({}, B.src), q = { cols: B.cols.slice() };
+    if (/만\s*(보여|볼|보고)/.test(t) && named.length) return { say: '새 표를 만들까요, 지금 표에서 그 열만 보려는 것인가요? 보기만 한다면 결과 카드의 「결과 미리 보기」에서 확인할 수 있습니다.', opts: [{ label: '그 항목만 남긴 새 표', send: t.replace(/만\s*(보여[^.\n]*|볼[^.\n]*|보고[^.\n]*)/, '만 남긴 새 표를 만들어 주세요'), mod: base.id }] };
+    if (/만\s*(남기|남겨|남긴)/.test(t) && named.length) { q.cols = named; src.cols = 'me'; }
+    else if (/추가|더 넣|넣어/.test(t) && named.length) { q.cols = Object.keys(DCOL).filter(k => B.cols.includes(k) || named.includes(k)); src.cols = 'me'; }
+    else if (/(수|평균|중앙값|최댓값)(은|는|을|를)?\s*(빼|제외|삭제|없애)/.test(u) && named.length) { const c = B.cols.filter(k => !named.includes(k)); if (!c.length) return { say: '항목을 모두 빼면 표를 만들 수 없습니다. 남길 항목을 적어 주세요.' }; q.cols = c; src.cols = 'me'; }
+    ['win', 'half', 'len', 'edge', 'thr', 'thrOp', 'skip'].forEach(k => { if (B[k] !== undefined) q[k] = B[k]; });
+    const now = {};
+    if (p.win) { q.win = p.win; q.half = p.half; q.len = p.len; src.win = 'me'; now.win = 1; } if (p.edge) { q.edge = p.edge; src.edge = 'me'; now.edge = 1; } if (p.skip) { q.skip = true; src.skip = 'me'; now.skip = 1; }
+    if (p.thr != null) { q.thr = p.thr; q.thrOp = p.thrOp || 'gt'; src.thr = 'me'; now.thr = 1; if (!q.cols.includes('spikes')) { q.cols.push('spikes'); now.cols = 1; } } else if (/표준편차/.test(t)) { q.thr = null; q.thrOp = 'gt'; src.thr = 'me'; now.thr = 1; }
+    if (q.cols.join() !== B.cols.join()) now.cols = 1;
+    if (!Object.keys(now).length) return { say: base.name + '에서 무엇을 바꿀지 적어 주세요. 예: 항목 추가, 기준선, 양 끝의 처리, 튐 기준.' };
+    return { p: q, src, now };
+  }
   function mockParse(t, step) {
-    if (step === 's-8-2' || step === 's-8-3') { const c8 = p8Chat(t); if (c8) return { kind: 'chat', say: c8 }; }
+    if (step === 's-8-2' || step === 's-8-3') { if (!/비교|평균/.test(t) && /이력|유효\s*시간/.test(t) && /보여|날짜별|확인|알려/.test(t)) return { kind: 'chat', say: '', hist: true }; const c8 = p8Chat(t); if (c8) return { kind: 'chat', say: c8 }; }
     const rk = refuseKind(t); if (rk) return { kind: 'refuse', why: rk };
     const allow = STEP_TOOLS[step] || [], has = k => allow.includes(k);
     let tool = null;
     if (has('daily') && /요약|일평균|중앙값|날짜별|일별|하루|튐|잔차|기준선|다시 계산|바꿔/.test(t)) tool = 'daily';
-    if (has('daycmp')) tool = /평균|비교|차이|변화|앞|뒤|전후|기간/.test(t) ? 'daycmp' : null;
+    if (has('daycmp')) tool = /평균|비교|차이|변화|앞|뒤|전후|기간|계산|구해/.test(t) ? 'daycmp' : null;
     if (has('solo') && /단독|혼자|(한\s*(대|쪽)|하나)만|\d만\s*(도는|돌|가동|Run|런)|둘 다|동시|겹치|같이 (돌|가동)|함께 (돌|가동)/.test(t)) tool = 'solo';
     else if (has('stopcmp') && /멈춘|멈췄|서 있|정지[^.]{0,8}(시간|동안|구간|때)|(PM|BM)[^.]{0,6}(동안|중|구간|때)/.test(t)) tool = 'stopcmp';
     else if (has('timediff') && /(시각|시계)[^.]{0,14}(차이|비교|맞춰|맞추|어긋|다른)|시차|(로그|가동)[^.]{0,20}메모|메모[^.]{0,20}(로그|가동)/.test(t)) tool = 'timediff';
-    else if (has('corr') && /상관|대조|관계|같이 움직|correlation/i.test(t)) tool = 'corr';
+    else if (has('corr') && (/상관|대조|관계|correlation/i.test(t) || (/같이 움직/.test(t) && !/몫/.test(t)))) tool = 'corr';
     else if (has('segmean') && /전후|조치\s*(전|뒤|후)|구간|기간[^.]{0,12}평균|평균[^.]{0,12}비교|줄어든|효과|감소/.test(t)) tool = 'segmean';
     else if (has('ew') && /옆\s*(Bay|구역)|W-?\s?Bay|서쪽|두\s*(구역|Bay)|E\s*[-−]\s*W|차이/i.test(t)) tool = 'ew';
-    if (has('segmean') && datesIn(t).length >= 4 && tool !== 'corr' && tool !== 'stopcmp') tool = 'segmean';
+    if (has('segmean') && (datesIn(t).length >= 3 || (datesIn(t).length === 2 && /몫/.test(t))) && tool !== 'corr' && tool !== 'stopcmp') tool = 'segmean';
     if (has('rule_now') && /지금 방식|현재 방식|기존 방식|관리 기준|기준값|넘으면/.test(t)) tool = 'rule_now';
     else if (has('rule_search') && /찾아|탐색|조합|전부|모든|전체|최적|낮은 순|범위|바꿔 가며|~|부터.*까지|상위/.test(t)) tool = 'rule_search';
     else if (has('rule_score') && /점수|설정|규칙|N\s*\d|문턱|M\s*\d/.test(t)) tool = 'rule_score';
@@ -4999,11 +5097,10 @@ function runInSandbox(code, input, ms) {
       else if ((m = /(?:지난|이전|직전|최근|뒤로)\s*(\d{1,2})\s*시간/.exec(t))) { p.win = 't'; p.len = +m[1]; }
       if (/있는 값만|남은 값만|가능한 값만|모자라도|다 차지 않(아도|으면|는)[^.]{0,20}(있는|계산)|양\s*끝[^.]{0,20}(있는|계산)/.test(t)) p.edge = 'avail';
       else if (/(다 차지 않|모자라|양\s*끝)[^.]{0,20}(비워|비움|제외|빼)/.test(t)) p.edge = 'full';
-      m = /(?:튐|잔차)[^.]{0,24}?(\d?\.\d+)\s*(?:ppb)?\s*(?:을|를|이|가)?\s*(?:초과|넘|이상|보다)/.exec(t) || /(?:튐|잔차)[^.\d]{0,24}?[>＞≥]\s*=?\s*(\d?\.\d+)/.exec(t) || /(\d?\.\d+)\s*(?:ppb)?\s*(?:을|를)?\s*(?:초과|넘|이상)[^.]{0,14}?(?:튐|잔차)/.exec(t); if (m) { p.thr = +m[1]; p.thrOp = /\d\s*(?:ppb)?\s*(?:을|를|이|가)?\s*이상|≥|>=|＞=/.test(t) ? 'ge' : 'gt'; }
-      else if (/튐/.test(t) && (m = /(\d?\.\d+)\s*ppb/.exec(t))) return { kind: 'ask', say: '튐 기준을 잔차 ' + m[1] + ' ppb 초과로 적용할까요? 맞다면 「튐은 잔차 ' + m[1] + ' ppb 초과」처럼 적어 다시 보내 주세요. 기준을 적지 않으면 제가 정하고 「AI가 정함」으로 표시합니다.' };
+      m = /(?:튐|잔차)[^.]{0,24}?(\d?\.\d+)\s*(?:ppb)?\s*(?:을|를|이|가)?\s*(?:초과|넘|이상|보다)/.exec(t) || /(?:튐|잔차)[^.\d]{0,24}?[>＞≥]\s*=?\s*(\d?\.\d+)/.exec(t) || /(\d?\.\d+)\s*(?:ppb)?\s*(?:을|를)?\s*(?:초과|넘|이상)[^.]{0,14}?(?:튐|잔차)/.exec(t); if (m) { p.thr = +m[1]; p.thrOp = thrOpOf(t) || 'gt'; }
+      else if (/튐/.test(t) && (m = /(\d?\.\d+)\s*ppb/.exec(t))) return thrAsk(m[1], t);
       if (/빈 값|결측|누락/.test(t) && /건너|빼고|제외|무시|채우지/.test(t)) p.skip = true;
     }
-    if (tool === 'daycmp') { const ds = t.match(/\d{1,2}\/\d{1,2}/g) || []; if (ds.length >= 4) p.dates = ds.slice(0, 4); else if (ds.length === 2) p.split = ds; }
     if (tool === 'corr' || tool === 'stopcmp' || tool === 'timediff' || tool === 'solo') {
       if (ids.length) p.ids = ids; else if (/전부|전체|모든|모두|받은\s*(가동\s*)?로그/.test(t)) p.all = true;
     }
@@ -5026,7 +5123,7 @@ function runInSandbox(code, input, ms) {
       else if (dates.length === 2) p.segs = /전후|비교|조치/.test(t) && !/부터|~|-|까지/.test(t) ? [[dates[0], dates[0]], [dates[1], dates[1]]] : [[Math.min(dates[0], dates[1]), Math.max(dates[0], dates[1])]];
       else if (dates.length === 3) p.segs = [[Math.min(dates[0], dates[1]), Math.max(dates[0], dates[1])], [dates[2], dates[2]]];
       if (/옆\s*(Bay|구역)|W-?\s?Bay|두\s*(구역|Bay)|둘 다|모두/i.test(t)) p.w = true;
-      if (/(옆\s*(Bay|구역)|W-?\s?Bay)[^.]{0,24}(빼|뺀|제외|차감)|E\s*[-−]\s*W/i.test(t)) { p.w = true; p.sub = true; }
+      if (/(옆\s*(Bay|구역)|W-?\s?Bay)[^.]{0,24}(빼|뺀|제외|차감)|E\s*[-−]\s*W/i.test(t)) { p.w = true; p.sub = !/빼지|안\s*빼|제외하지|차감하지/.test(t); if (!p.sub) p.subNo = true; }
     }
     if (tool === 'rule_now') {
       const st = /(\d?\.\d{1,2})\s*(?:ppb)?\s*(?:간격|씩|단위)|간격\s*(?:은|을|:|=)?\s*(\d?\.\d{1,2})/.exec(t), rest = st ? t.replace(st[0], ' ') : t;
@@ -5053,13 +5150,13 @@ function runInSandbox(code, input, ms) {
 
   // ---------- 요청 읽기: Claude ----------
   const P_KEYS = {
-    daily: 'cols(배열: "mean" 일평균, "median" 일중앙값, "n" 그날 쓴 값의 수, "resMax" 잔차 최댓값, "spikes" 튐 수), win("c" 앞뒤로 보는 창 | "t" 지난 시간만 보는 창), half(앞뒤 각 몇 시간), len(지난 몇 시간), edge("avail" 창이 다 차지 않으면 있는 값만 | "full" 다 차지 않으면 비움), thr(튐으로 세는 잔차 문턱 ppb), skip(true: 빈 값을 건너뛰라고 적음)',
+    daily: 'cols(배열: "mean" 일평균, "median" 일중앙값, "n" 그날 쓴 값의 수, "resMax" 잔차 최댓값, "spikes" 튐 수), win("c" 앞뒤로 보는 창 | "t" 지난 시간만 보는 창), half(앞뒤 각 몇 시간), len(지난 몇 시간), edge("avail" 창이 다 차지 않으면 있는 값만 | "full" 다 차지 않으면 비움), thr(튐으로 세는 잔차 문턱 ppb), thrOp("gt" 초과·넘는 | "ge" 이상. 어느 쪽인지 적지 않았으면 넣지 않는다), skip(true: 빈 값을 건너뛰라고 적음)',
     ew: 'from, to ("M/D")',
     timediff: 'ids(장비 배열, "ET-05" 꼴), all(true: 받은 로그 전부), names(수강생이 적은 메모 설비 표기를 글자 그대로, 배열)',
     corr: 'ids, all, off(가동 로그 시각에 더할 시간, 빼면 음수), from, to("M/D"), whole(true: 전체 기간이라고 적음), y("raw" 1시간 원값 | "res" 잔차), recs(레시피 이름 배열), gas(가스 이름 배열), allRun(true: 모든 Run이라고 적음)',
     stopcmp: 'ids, all, off, from, to, whole, y',
     solo: 'ids(장비 두 대), off, from, to, whole, y, recs, gas, allRun (corr와 같은 뜻)',
-    daycmp: 'dates(수강생이 적은 날짜 네 개를 "M/D" 꼴로: 앞 기간 시작, 끝, 뒤 기간 시작, 끝). 적지 않았으면 넣지 않는다',
+    daycmp: 'targets(비교할 기록 이름 배열, 받은 자료의 이름 그대로), periods([["M/D","M/D"],["M/D","M/D"]] 비교할 두 기간. 하루면 시작과 끝이 같다). 적지 않은 것은 넣지 않는다',
     segmean: 'segs([["M/D","M/D"],["M/D","M/D"]] 비교할 기간 한 개나 두 개), w(true: 옆 Bay도 같이), sub(true: 옆 Bay가 내려간 몫을 빼 달라고 적음)',
     rule_now: 'limit(기준값 ppb 하나만 볼 때) | 기준값을 바꿔 가며 볼 때: lo, hi(수강생이 적은 범위의 최소와 최대 ppb), step(수강생이 적은 간격 ppb), sweep(true: 범위나 간격을 다 적지 않고 여러 기준값을 보라고 함). 적지 않은 값은 넣지 않는다',
     rule_score: 'med(0 일평균 | 1 일중앙값), sub(0 옆 Bay 안 뺌 | 1 뺌), N, th(문턱), M',
@@ -5090,6 +5187,7 @@ function runInSandbox(code, input, ms) {
     const arr = v => Array.isArray(v) ? v : v == null ? [] : [v];
     if (Array.isArray(q.cols)) { const c = q.cols.filter(k => ['mean', 'median', 'n', 'resMax', 'spikes'].includes(k)); if (c.length) p.cols = c; }
     if (q.win === 'c' || q.win === 't') p.win = q.win; ['half', 'len', 'thr', 'off', 'limit', 'top'].forEach(k => { const v = num(q[k]); if (v != null) p[k] = v; });
+    if (q.thrOp === 'gt' || q.thrOp === 'ge') p.thrOp = q.thrOp; if (Array.isArray(q.targets)) p.targets = q.targets.map(String); if (Array.isArray(q.periods)) p.periods = q.periods.filter(x => Array.isArray(x) && x[0]).map(x => [String(x[0]), String(x[1] == null ? x[0] : x[1])]);
     if (q.edge === 'avail' || q.edge === 'full') p.edge = q.edge; if (q.y === 'raw' || q.y === 'res') p.y = q.y;
     ['skip', 'all', 'whole', 'allRun', 'w', 'sub', 'full'].forEach(k => { if (q[k] === true) p[k] = true; });
     if (o.tool === 'rule_score') { ['med', 'sub', 'N', 'th', 'M'].forEach(k => { const v = num(q[k]); if (v != null) p[k] = v; }); delete p.full; }
@@ -5151,18 +5249,22 @@ function runInSandbox(code, input, ms) {
       return { off, y, recs };
     };
     if (tool === 'daily') {
-      const cols = p.cols || ['mean', 'median', 'n'], KO = { mean: '일평균', median: '일중앙값', n: '쓴 값 수', resMax: '잔차 최댓값', spikes: '튐 수' };
-      C('표에 넣은 항목', cols.map(k => KO[k]).join(', '), p.cols ? 'me' : 'ai');
-      C('빈 값', '건너뜀', p.skip ? 'me' : 'ai');
+      const cols = p.cols || ['mean', 'median', 'n'], KO = { mean: '일평균', median: '일중앙값', n: '쓴 값 수', resMax: '잔차 최댓값', spikes: '튐 수' }, SR = p._src || null, by = (k, me) => SR ? SR[k] || 'ai' : me ? 'me' : 'ai';
+      C('표에 넣은 항목', cols.map(k => KO[k]).join(', '), by('cols', p.cols));
+      C('빈 값', '건너뜀', by('skip', p.skip));
       const opt = { cols, win: 'c', half: 12, edge: 'avail', thr: 0.25 };
       if (cols.includes('resMax') || cols.includes('spikes')) {
-        if (p.win === 'c' && p.half) { opt.win = 'c'; opt.half = Math.max(1, Math.min(84, p.half)); C('기준선', '앞뒤 ' + opt.half + '시간 이동 중앙값', 'me', { win: 'c', half: opt.half }); }
-        else if (p.win === 't' && p.len) { opt.win = 't'; opt.len = Math.max(2, Math.min(168, p.len)); C('기준선', '지난 ' + opt.len + '시간 이동 중앙값', 'me', { win: 't', len: opt.len }); }
+        if (p.win === 'c' && p.half) { opt.win = 'c'; opt.half = Math.max(1, Math.min(84, p.half)); C('기준선', '앞뒤 ' + opt.half + '시간 이동 중앙값', by('win', 1), { win: 'c', half: opt.half }); }
+        else if (p.win === 't' && p.len) { opt.win = 't'; opt.len = Math.max(2, Math.min(168, p.len)); C('기준선', '지난 ' + opt.len + '시간 이동 중앙값', by('win', 1), { win: 't', len: opt.len }); }
         else { opt.win = 't'; opt.len = 24; C('기준선', '지난 24시간 이동 중앙값', 'ai', { win: 't', len: 24 }); }
-        opt.edge = p.edge || 'full'; C('창이 다 차지 않는 곳', opt.edge === 'avail' ? '있는 값만으로 계산' : '비워 둠', p.edge ? 'me' : 'ai', opt.edge);
-        if (cols.includes('spikes')) { opt.thr = p.thr != null ? p.thr : null; opt.thrOp = p.thrOp === 'ge' ? 'ge' : 'gt'; C('튐 기준', p.thr != null ? '잔차 ' + p.thr + (p.thrOp === 'ge' ? ' ppb 이상 (' + p.thr + ' 포함)' : ' ppb 초과') : '잔차 표준편차의 3배 초과', p.thr != null ? 'me' : 'ai', opt.thr); }
+        opt.edge = p.edge || 'full'; C('창이 다 차지 않는 곳', opt.edge === 'avail' ? '있는 값만으로 계산' : '비워 둠', by('edge', p.edge), opt.edge);
+        if (cols.includes('spikes')) { opt.thr = p.thr != null ? p.thr : null; opt.thrOp = p.thrOp === 'ge' ? 'ge' : 'gt'; C('튐 기준', p.thr != null ? '잔차 ' + p.thr + (p.thrOp === 'ge' ? ' ppb 이상 (' + p.thr + ' 포함)' : ' ppb 초과') : '잔차 표준편차의 3배 초과', by('thr', p.thr != null), opt.thr); }
       }
-      return { input: { tool, f: mat.e, t0: FLE.t0, opt }, cond, file: '날짜별요약' };
+      // 실제로 실행한 설정. 표준편차 방식은 계산된 숫자가 아니라 규칙(thr null)으로 남긴다
+      const KEY = { '표에 넣은 항목': 'cols', '빈 값': 'skip', '기준선': 'win', '창이 다 차지 않는 곳': 'edge', '튐 기준': 'thr' }, spec = { cols: cols.slice(), skip: true, src: {} };
+      if (cols.includes('resMax') || cols.includes('spikes')) { spec.win = opt.win; if (opt.win === 'c') spec.half = opt.half; else spec.len = opt.len; spec.edge = opt.edge; } if (cols.includes('spikes')) { spec.thr = opt.thr; spec.thrOp = opt.thrOp; }
+      cond.forEach(c => { spec.src[KEY[c.k]] = c.by; if (p._now) c.tag = p._now[KEY[c.k]] ? '이번에 지정' : p._had[KEY[c.k]] ? '이전 결과에서 유지 · ' + (c.by === 'me' ? '내가 지정' : 'AI 기본값') : ''; });
+      return { input: { tool, f: mat.e, t0: FLE.t0, opt }, cond, file: '날짜별요약', meta: { spec } };
     }
     if (tool === 'ew') {
       if (!mat.west) return NOTE.say('옆 구역의 F 자료를 받지 않았습니다.');
@@ -5181,11 +5283,10 @@ function runInSandbox(code, input, ms) {
     }
     if (tool === 'daycmp') {
       const so = mat.solo; if (!so) return NOTE.say('이 사건에서 받은 기록이 없습니다.');
-      const n = so.days.length, ix = d => so.days.findIndex(x => x.replace(/^0/, '').replace('/0', '/') === d.replace(/^0/, '').replace('/0', '/'));
-      let a = [0, Math.floor(n / 2) - 1], b = [Math.floor(n / 2), n - 1], by = 'ai';
-      if (p.dates && p.dates.length === 4) { const q = p.dates.map(ix); if (q.some(v => v < 0)) return NOTE.say('받은 기록에 없는 날짜가 있습니다. 기록의 날짜는 ' + so.days[0] + '~' + so.days[n - 1] + '입니다.'); a = [Math.min(q[0], q[1]), Math.max(q[0], q[1])]; b = [Math.min(q[2], q[3]), Math.max(q[2], q[3])]; by = 'me'; }
-      C('앞 기간', so.days[a[0]] + '~' + so.days[a[1]], by); C('뒤 기간', so.days[b[0]] + '~' + so.days[b[1]], by); C('대상 기록', Object.keys(so.series).join(', '), 'ai'); C('차이', '뒤 기간 평균 − 앞 기간 평균', 'ai');
-      return { input: { tool, series: so.series, a, b }, cond, file: '기간비교' };
+      const q = dayPlan(p, so); if (!q.ok) return q;
+      C('앞 기간', q.pa, 'me'); C('뒤 기간', q.pb, 'me'); C('대상 기록', q.recs.map(r => r.name).join(', '), 'me'); if (q.skip.length) C('제외한 날', q.skip.join(' '), 'fix'); C('계산 방법', '일별 값의 단순 평균. 차이는 반올림 전 평균으로 뒤 기간 − 앞 기간', 'fix');
+      const series = {}, unit = {}; q.recs.forEach(r => { series[r.name] = r.vals; unit[r.name] = r.unit; });
+      return { input: { tool, series, a: q.a, b: q.b }, cond, file: '기간비교', meta: { v: 2, pa: q.pa, pb: q.pb, keys: q.recs.map(r => r.key).join(), names: q.recs.map(r => r.name), unit, skip: q.skip } };
     }
     if (tool === 'solo') {
       const logs = pickLogs(); if (logs.say) return logs;
@@ -5206,8 +5307,8 @@ function runInSandbox(code, input, ms) {
       C('구간', segs.map(s => dstr(s.d0) + (s.d1 > s.d0 ? '~' + dstr(s.d1) : '')).join(' / '), 'me');
       if (p.w && !mat.west) return NOTE.say('옆 구역의 F 자료를 받지 않았습니다.');
       C('대상', p.w ? 'E-Bay, 옆 Bay(W-Bay)' : 'E-Bay', p.w ? 'me' : 'ai');
-      if (p.w && segs.length === 2) C('옆 Bay가 같이 움직인 몫', p.sub ? 'E-Bay 차이에서 뺌' : '빼지 않음', p.sub ? 'me' : 'ai');
-      return { input: { tool, t0: FLE.t0, e: mat.e, w: p.w ? mat.west : null, sub: !!p.sub, segs }, cond, file: '구간평균' };
+      if (p.w && segs.length === 2) C('옆 Bay가 같이 움직인 몫', p.sub ? 'E-Bay 차이에서 뺌' : '빼지 않음', p.sub || p.subNo ? 'me' : 'ai');
+      return { input: { tool, t0: FLE.t0, e: mat.e, w: p.w ? mat.west : null, sub: !!p.sub, segs }, cond, file: '구간평균', meta: { segs: segs.map(x => [x.d0, x.d1]) } };
     }
     const DOC = () => { C('점수 계산', '「감시 규칙 기준」 문서 3번: 못 잡으면 28일, 누설 전 경보도 거짓 경보, 거짓 경보 1건 = 4일', 'doc'); C('사례', '학습 자료 ' + mat.train.length + '건', 'doc'); };
     if (tool === 'rule_now') {
@@ -5246,6 +5347,10 @@ function runInSandbox(code, input, ms) {
   // ---------- 결과를 표로 ----------
   const f3 = v => v == null ? '-' : (+v).toFixed(3), sgn = v => v == null ? '-' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(3);
   const KO_P = p => (p.med ? '일중앙값' : '일평균') + ', 옆 Bay ' + (p.sub ? '뺌' : '안 뺌') + ', N ' + p.N + ', 문턱 ' + p.th + ', M ' + p.M;
+  const jo = (w, a, b) => { const c = String(w).slice(-1), n = '0136780'.includes(c), k = c.charCodeAt(0); return w + (/\d/.test(c) ? (n ? a : b) : k >= 44032 && k <= 55203 ? ((k - 44032) % 28 ? a : b) : b); };
+  const dayCells = (x, u) => { const d = u === '%' ? 2 : u === 'ppb' ? 3 : 2, sp = u === '%' ? '' : ' ', f = v => v == null ? '자료 없음' : v.toFixed(d) + (u ? sp + u : ''); return [x.name, f(x.a), f(x.b), x.diff == null ? '비교 불가' : (x.diff > 0 ? '+' : x.diff < 0 ? '−' : '') + Math.abs(x.diff).toFixed(d) + (u === '%' ? '%p' : u ? sp + u : '')]; };
+  // 두 기간 비교의 핵심 한 줄: 무엇을 어느 기간끼리 비교했고 얼마인지
+  const dayHead = run => { const M = run.meta; if (run.tool !== 'daycmp') return null; if (!M || !M.unit) return { old: true }; return { title: M.names.join(', ') + ' · ' + M.pa + '과 ' + M.pb + ' 비교', lines: run.res.rows.map(x => { const c = dayCells(x, M.unit[x.name]); return (run.res.rows.length > 1 ? c[0] + ': ' : '') + c[1] + ' → ' + c[2] + ' · ' + c[3]; }), skip: M.skip }; };
   function tableOf(run) {
     const r = run.res, t = run.tool;
     if (t === 'daily') { const c = Object.keys(r.rows[0]).filter(k => k !== 'd' && k !== 'date'), KO = { mean: '일평균', median: '일중앙값', n: '쓴 값 수', resMax: '잔차 최댓값', spikes: '튐 수' }; return { head: ['날짜'].concat(c.map(k => KO[k])), rows: r.rows.map(x => [x.date].concat(c.map(k => k === 'n' || k === 'spikes' ? x[k] : f3(x[k])))) }; }
@@ -5253,7 +5358,10 @@ function runInSandbox(code, input, ms) {
     if (t === 'timediff') return { head: ['장비', '정비', '구분', '작업 메모 시각', '가동 로그 시각', '차이 (분)'], rows: r.rows.map(x => [x.id, x.state, x.kind, x.memo, x.log, (x.diff > 0 ? '+' : '') + x.diff]), foot: '읽은 메모의 PM·BM 기록 ' + r.nMemo + '건 가운데 로그의 정비 구간과 짝이 맞은 ' + r.rows.length + '건.' };
     if (t === 'corr') return { head: ['순위', '장비', '상관', '쓴 시간 수', 'Run 시간 (h)'], rows: r.rows.map((x, i) => [i + 1, x.id, sgn(x.r), x.n, x.runH]) };
     if (t === 'solo') return { head: ['조건', '시간 수', '그때 F'], rows: r.rows.map(x => [x.name, x.n, f3(x.y)]), foot: '시간 수가 적은 조건의 평균은 몇 시간의 값에 크게 흔들립니다.' };
-    if (t === 'daycmp') return { head: ['기록', '앞 기간 평균', '뒤 기간 평균', '차이'], rows: r.rows.map(x => [x.name, f3(x.a), f3(x.b), sgn(x.diff)]) };
+    if (t === 'daycmp') {
+      const M = run.meta; if (!M || !M.unit) return { head: ['기록', '앞 기간 평균', '뒤 기간 평균', '차이'], rows: r.rows.map(x => [x.name, f3(x.a), f3(x.b), sgn(x.diff)]) };
+      return { head: ['기록', '앞 기간 평균 (' + M.pa + ')', '뒤 기간 평균 (' + M.pb + ')', '차이'], rows: r.rows.map(x => dayCells(x, M.unit[x.name])), foot: '차이는 반올림 전 평균으로 계산했습니다.' + (M.skip.length ? ' ' + M.skip.join(' ') : '') };
+    }
     if (t === 'stopcmp') return { head: ['장비', '서 있던 시간 수', '그때 F', '그 밖의 시간 수', '그때 F', '차이'], rows: r.rows.map(x => [x.id, x.nStop, f3(x.yStop), x.nRest, f3(x.yRest), sgn(x.diff)]) };
     if (t === 'segmean') { const w = r.rows[0].w !== undefined, o = { head: ['구간', '기간', 'E-Bay 평균'].concat(w ? ['옆 Bay 평균'] : []), rows: r.rows.map(x => [x.name, x.from + (x.to !== x.from ? '~' + x.to : ''), f3(x.e)].concat(w ? [f3(x.w)] : [])) }; if (r.dE != null) { o.rows.push(['앞 − 뒤', '', sgn(r.dE)].concat(w ? [sgn(r.dW)] : [])); if (r.net != null) o.foot = 'E-Bay 차이 ' + f3(r.dE) + ' − 옆 Bay 차이 ' + f3(r.dW) + ' = ' + f3(r.net) + ' ppb'; } return o; }
     if (t === 'rule_now' && r.rows) return { head: ['기준값', '늦은 날의 평균', '못 잡은 사례', '거짓 경보', '점수'], rows: r.rows.map(x => [x.limit.toFixed(2), x.late.toFixed(2), x.miss + '건', x.fals + '건', x.score.toFixed(2)]) };
@@ -5271,18 +5379,42 @@ function runInSandbox(code, input, ms) {
 
   // ---------- 한 번의 요청 ----------
   let seq = 0;
-  async function request(text, step, mat, haveText, signal) {
-    const rd = await readRequest(text, step, haveText, signal);
+  async function request(text, step, mat, haveText, ctx, signal) {
+    ctx = ctx || { runs: [] }; let base = null;
+    if (step === 's-5-2') {
+      const g = dailyGuard(text, ctx); if (g) return g;
+      const b = refuseKind(text) ? null : modBase(text, ctx); if (b && b.none) return { type: 'say', text: '수정할 요약표가 아직 없습니다. 먼저 날짜별 요약표를 만들어 주세요.' };
+      if (b) base = b.run;
+    }
+    const rd = await readRequest(text, step, haveText, signal), out0 = (t, o) => Object.assign({ type: 'say', text: t }, o && o.opts ? { opts: o.opts.map(x => base && x.send ? Object.assign({ mod: base.id }, x) : x) } : {}, o && o.pick ? { pick: o.pick } : {});
     if (rd.kind === 'refuse') return { type: 'say', text: REFUSE[rd.why], back: BACK[rd.why] };
+    if (rd.hist && mat.solo) { const h = mat.solo.recs.find(r => r.key === 'quality'); return { type: 'say', text: h.name + '의 날짜별 기록입니다.\n' + mat.solo.days.map((d, i) => d + ' · ' + h.raw[i]).join('\n') }; }
     if (rd.kind === 'chat') return { type: 'say', text: rd.say || '이 창은 받은 자료로 계산을 해 드리는 곳입니다. 계산할 것을 적어 보내 주세요. 개념이 궁금하면 개념 학습의 해당 STEP을 다시 보실 수 있습니다.' };
-    if (rd.kind === 'ask') return { type: 'say', text: rd.say || '무엇을 계산할지 적어 주세요. 받은 자료로 할 수 있는 계산이면 조건을 읽어 실행합니다.' };
-    const pl = plan(rd.tool, rd.p, mat);
-    if (pl.say) return { type: 'say', text: pl.say };
+    if (rd.kind === 'ask' && !(base && !rd.opts)) return out0(rd.say || '무엇을 계산할지 적어 주세요. 받은 자료로 할 수 있는 계산이면 조건을 읽어 실행합니다.', rd);
+    let tool = rd.tool, p = rd.p || {}, chg = null;
+    if (tool === 'daycmp') {   // 요청문에서 읽은 대상과 기간이 먼저다. AI가 돌려준 값은 요청문에서 읽지 못했을 때만 같은 검사를 거쳐 쓴다
+      const q = dayParse(text), live = dayParse((p.targets || []).join(', '));
+      p = { text, all: q.all && !q.keys.length, keys: q.keys.length ? q.keys : live.keys, periods: q.periods.length ? q.periods : q.half ? [] : p.periods || [], half: q.half };
+    }
+    if (step === 's-5-2' && (tool === 'daily' || base)) {
+      tool = 'daily';
+      if (p.thr != null && !p.thrOp) { const op = thrOpOf(text); if (!op) { const a = thrAsk(p.thr, text); return out0(a.say, a); } p.thrOp = op; }
+      if (base) { const m = modMerge(text, p, base); if (m.say) return out0(m.say, m); p = Object.assign({}, m.p, { _src: m.src, _now: m.now, _had: base.meta.spec.src }); chg = m.now; }
+    }
+    const pl = plan(tool, p, mat);
+    if (pl.say) return out0(pl.say, pl);
     const out = await runInSandbox(TOOLS_SRC, pl.input, 15000);
     if (!out.ok) return { type: 'say', text: '계산을 끝내지 못했습니다. ' + out.error, err: true };
-    return { type: 'run', run: { tool: rd.tool, cond: pl.cond, file: pl.file, meta: pl.meta || null, res: out.result, read: rd.by, sandbox: SANDBOX_MODE } };
+    let note = '';
+    if (chg) {
+      const old = k => (base.cond.find(c => c.k === k) || {}).v, ch = [], keep = [];
+      pl.cond.forEach(c => { if (old(c.k) !== undefined && old(c.k) === c.v) keep.push(c.k === '표에 넣은 항목' ? '표 항목 ' + p.cols.length + '개' : c.k + ' ' + c.v); else ch.push(c.k + ': ' + (old(c.k) || '없음') + ' → ' + c.v); });
+      note = base.name + (ch.length ? '에서 ' + ch.map(x => x.split(':')[0]).join(', ') + '만 바꿨습니다.' : '과 조건이 같습니다.') + (ch.length ? '\n변경: ' + ch.join('\n변경: ') : '') + (keep.length ? '\n유지: ' + keep.join(' · ') : '');
+      pl.meta = Object.assign({}, pl.meta, { from: base.id, fromName: base.name, chg: ch });
+    }
+    return { type: 'run', note, run: { tool, cond: pl.cond, file: pl.file, meta: pl.meta || null, res: out.result, read: rd.by, sandbox: SANDBOX_MODE } };
   }
-  return { request, tableOf, TOOL_KO, KO_P, mockParse, plan, live: () => getSample().then(s => !!s && !aiOff), dayIdx, dstr, idsIn };
+  return { request, jo, dayHead, dayParse, normLive, tableOf, TOOL_KO, KO_P, mockParse, plan, live: () => getSample().then(s => !!s && !aiOff), dayIdx, dstr, idsIn };
 })();
 </script>
 <script>
@@ -5345,7 +5477,10 @@ window.FLP = (function () {
     return { e: p7 ? FLE.e7() : FLE.e, west: p7 || st.req.west ? FLE.give('west', null, p7) : null, guide: st.req.guide ? FLE.give('guide') : null,
       solo: soloK(step) ? soloMat(soloK(step)) : null, logs: logIds().length ? FLE.give('log', logIds(), p7) : {}, memo: memoIds().length ? FLE.give('memo', memoIds(), p7) : [], memoIds: memoIds(), train: FLE.train() };
   }
-  function soloMat(k) { const c = FLE.soloPub(k), S = st.x.solo[k], series = { '대상 구역 고정 모니터': c.y }; c.kinds.forEach(q => { const g = FLE.soloGive(k, q[0]); if (g[1].every(v => typeof v === 'number')) series[g[0].replace(/ \(.*/, '')] = g[1]; }); return { days: c.days, series }; }
+  function soloMat(k) {
+    const c = FLE.soloPub(k), rec = (key, name, unit, raw) => { const st0 = raw.map(v => typeof v === 'number' ? v : /^\d+(\.\d+)?%$/.test(v) ? parseFloat(v) : null); return { key, name, unit, raw: raw.map(String), vals: st0, num: st0.some(v => v != null) }; };
+    return { days: c.days, recs: [rec('main', '대상 구역 고정 모니터', 'ppb', c.y)].concat(c.kinds.map(q => { const g = FLE.soloGive(k, q[0]), n = g[0].replace(/ \(.*/, ''); return rec(q[0], n, /ppb/.test(g[0]) ? 'ppb' : /가동률/.test(n) ? '%' : /24시간/.test(g[0]) ? '시간' : '', g[1]); })) };
+  }
   function haveText(step) {
     if (soloK(step)) { const k = soloK(step), c = FLE.soloPub(k); return ['대상 구역 고정 모니터 일평균 (' + c.days[0] + '~' + c.days[c.days.length - 1] + ')'].concat(c.kinds.map(q => q[1])).map(x => '- ' + x).join('\n'); }
     const p7 = /^s-7-/.test(step) && w7(), a = ['E-Bay F 1시간 값 (8/31~' + (p7 ? '10/18' : '10/11') + ')'];
@@ -5360,16 +5495,16 @@ window.FLP = (function () {
   const EXAMPLES = {
     's-5-2': ['E-Bay F 1시간 값으로 날짜별 요약표를 만들어 주세요. 표에 넣을 항목은 □, 기준선은 □, 튐은 □', '방금 결과에서 □ 조건만 □로 바꿔 다시 계산해 주세요'],
     's-6-2': ['받은 가동 로그와 F의 상관을 구해 주세요. 조건: □', '□와 □ 가운데 한 대만 Run인 시간과 둘 다 Run인 시간의 F를 비교해 주세요. 조건: □', '□의 가동 로그와 작업 메모에 적힌 정비 시각을 비교해 주세요', 'E-Bay와 옆 Bay의 일평균과 차이를 □부터 □까지 구해 주세요', '□가 서 있던 시간과 그 밖의 시간의 F를 비교해 주세요. 조건: □'],
-    's-7-2': ['□~□와 □~□의 평균을 비교해 주세요. 대상: □', 'E-Bay와 옆 Bay의 일평균과 차이를 □부터 □까지 구해 주세요'],
-    's-8-1': ['□부터 □까지와 □부터 □까지의 평균을 비교해 주세요'], 's-8-2': ['□부터 □까지와 □부터 □까지의 평균을 비교해 주세요'],
+    's-7-2': ['□~□와 □~□의 평균을 비교해 주세요. 대상: □, 옆 Bay가 같이 움직인 몫: □', 'E-Bay와 옆 Bay의 일평균과 차이를 □부터 □까지 구해 주세요'],
+    's-8-1': ['□와 □의 □~□ 평균과 □~□ 평균을 비교해 주세요'], 's-8-2': ['□와 □의 □~□ 평균과 □~□ 평균을 비교해 주세요'], 's-8-3': ['□와 □의 □~□ 평균과 □~□ 평균을 비교해 주세요'],
     's-7-4': ['지금 방식의 점수를 학습 자료로 계산해 주세요. 기준값은 □', '기준값을 □부터 □까지 □ 간격으로 바꿔 가며 점수를 계산해 주세요'],
     's-7-5': ['값 □, 옆 Bay □, N □, 문턱 □, M □ 설정의 학습 점수를 계산해 주세요', '□ 범위에서 설정을 바꿔 가며 학습 점수가 낮은 순으로 □개 보여 주세요'],
   };
-  const BY = { me: '내가 정함', ai: 'AI가 정함', doc: '기준 문서' };
+  const BY = { me: '내가 정함', ai: 'AI가 정함', doc: '기준 문서', fix: '정해진 방식' };
   let logEl = null, ctxEl = null, busy = false, liveOn = null, ctxShut = false;   // ctxShut: 할 일 안내를 접었는가(이 화면을 연 동안만, 기록에 넣지 않는다)
   const curStep = () => (window.V3 && V3.cur && V3.cur()) || '';
   const aiOn = () => AI_STEPS.includes(curStep()) && (!soloK(curStep()) || !!st.x.solo[soloK(curStep())].start) && ok(($('#' + curStep()) || { dataset: {} }).dataset.need);
-  const condHTML = c => '<div class="ctable">' + c.map(x => `<div class="crow"><span>${esc(x.k)}</span><div>${esc(x.v)}<em class="src ${x.by}">${BY[x.by]}</em></div></div>`).join('') + '</div>';
+  const condHTML = c => '<div class="ctable">' + c.map(x => `<div class="crow"><span>${esc(x.k)}</span><div>${esc(x.v)}<em class="src ${x.by}">${x.tag || BY[x.by]}</em></div></div>`).join('') + '</div>';
   // 접는 줄(details.more), 자료·결과 통(.viz, 결과는 .viz.sim), 회색 목록 통(.tnum)
   const more = (sum, body, open, cls) => `<details class="more${cls ? ' ' + cls : ''}"${open ? ' open' : ''}><summary>${sum}</summary><div class="more-b">${body}</div></details>`;
   const viz = (title, sub, body, o) => `<div class="viz${o && o.sim ? ' sim' : ''}${o && o.cls ? ' ' + o.cls : ''}">${title ? `<div class="viz-head"><div class="viz-title">${title}</div>${sub ? `<div class="viz-sub">${sub}</div>` : ''}${o && o.act ? `<span class="grow"></span>${o.act}` : ''}</div>` : ''}<div class="viz-body">${body}</div></div>`;
@@ -5380,13 +5515,20 @@ window.FLP = (function () {
   const NOTE_IC = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M6 8h4.5M6 10.6h3"/></svg>';
   const FILE_IC = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5.2h3.4"/></svg>';
   const CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>';
-  const passedRun = r => (r.step === 's-5-2' && st.p5.std === r.id) || (r.step === 's-7-2' && st.p7.effPassed && st.p7.eff && st.p7.ap[0] === r.id);
+  const passedRun = r => (r.step === 's-5-2' && st.p5.std === r.id) || (r.step === 's-7-2' && st.p7.effPassed && st.p7.eff && st.p7.eff.run === r.id);
+  // 담기 전에 확인할 것: 같은 기록을 다른 기간으로 비교한 근거가 이미 PT에 있는가
+  let pendAp = null, modId = null;
+  const sameEv = r => { const S = st.x.solo[soloK(r.step)]; return r.tool === 'daycmp' && r.meta && r.meta.keys ? S.ap.map(run).find(q => q && q.id !== r.id && q.meta && q.meta.keys === r.meta.keys && (q.meta.pa !== r.meta.pa || q.meta.pb !== r.meta.pb)) : null; };
   function cardHTML(r, full) {
     const t = FLA.tableOf(r), on = applied(r.step, r.id), mine = r.cond.filter(c => c.by === 'me').length, ai = r.cond.filter(c => c.by === 'ai').length;
+    const dh = FLA.dayHead(r), old = soloK(r.step) && pendAp === r.id ? sameEv(r) : null;
+    const headH = !dh ? '' : dh.old ? '<p class="fc-note">이전 방식으로 만든 결과입니다. 기간과 단위를 확인하려면 다시 계산해 주세요.</p>' : `<div class="fc-day"><b>${esc(dh.title)}</b>${dh.lines.map(x => `<span>${esc(x)}</span>`).join('')}<small>차이는 반올림 전 평균으로 계산했습니다.${dh.skip.length ? ' ' + esc(dh.skip.join(' ')) : ''}</small></div>`;
+    const askH = old ? `<div class="fc-ask" role="group"><p>같은 기록을 다른 기간으로 비교한 근거가 PT에 있습니다: ${esc(old.name)} (${esc(old.meta.pa)}과 ${esc(old.meta.pb)}). 어떻게 담을까요?</p><div><button type="button" class="xb bt-out sm2" data-apply="${r.id}" data-ap="add">별도 근거로 담기</button><button type="button" class="xb bt-out sm2" data-apply="${r.id}" data-ap="swap">기존 근거 교체</button></div></div>` : '';
+    const modB = r.step === 's-5-2' && !st.p5.passed && r.meta && r.meta.spec ? `<button type="button" class="xb bt-ghost fc-tx" data-act="mod52" data-id="${r.id}">이 결과 수정</button>` : '';
     return `<div class="fcard${on ? ' on' : ''}" data-run="${r.id}"><div class="fc-top"><span class="fc-ico">${FILE_IC}</span><div class="fc-t"><b>${esc(r.name)}</b><span>${esc(FLA.TOOL_KO[r.tool])}</span></div>${passedRun(r) ? `<span class="schip s-green">${CHECK}사수 확인 완료</span>` : ''}</div>`
-      + `<dl class="fc-meta"><dt>결과</dt><dd>${t.rows.length}행 · ${esc(t.head.slice(0, 4).join(', '))}${t.head.length > 4 ? ' 외' : ''}</dd><dt>계산 조건</dt><dd>내가 정함 ${mine}개${ai ? ' · <b class="ai">AI가 정함 ' + ai + '개</b>' : ''}</dd></dl>`
-      + `<details class="fc-d"${ai ? ' open' : ''}><summary class="fc-tg"><span>계산 조건 보기</span>${CHEV}</summary>${condHTML(r.cond)}</details><details class="fc-d"${full ? ' open' : ''}><summary class="fc-tg"><span>결과 미리 보기</span>${CHEV}</summary>${tableHTML(t, full ? 0 : 5)}</details>`
-      + `<div class="fc-act"><button type="button" class="xb bt-pri sm2 fc-apply" data-apply="${r.id}"${on ? ' disabled' : ''}>${soloK(r.step) ? (on ? 'PT에 담음' : 'PT에 담기') : on ? '화면에 적용됨' : '화면에 적용'}</button>${t.rows.length > 5 ? `<button type="button" class="xb bt-ghost fc-tx" data-full="${r.id}">${full ? '접기' : '전체 보기'}</button>` : ''}</div></div>`;
+      + headH + `<dl class="fc-meta"><dt>결과</dt><dd>${t.rows.length}행 · ${esc(t.head.slice(0, 4).join(', '))}${t.head.length > 4 ? ' 외' : ''}</dd><dt>계산 조건</dt><dd>내가 정함 ${mine}개${ai ? ' · <b class="ai">AI가 정함 ' + ai + '개</b>' : ''}</dd></dl>`
+      + `<details class="fc-d"${ai || r.cond.some(c => c.tag) ? ' open' : ''}><summary class="fc-tg"><span>계산 조건 보기</span>${CHEV}</summary>${condHTML(r.cond)}</details><details class="fc-d"${full ? ' open' : ''}><summary class="fc-tg"><span>결과 미리 보기</span>${CHEV}</summary>${tableHTML(t, full ? 0 : 5)}</details>`
+      + askH + `<div class="fc-act"><button type="button" class="xb bt-pri sm2 fc-apply" data-apply="${r.id}"${on ? ' disabled' : ''}>${soloK(r.step) ? (on ? 'PT에 담음' : 'PT에 담기') : on ? '화면에 적용됨' : '화면에 적용'}</button>${t.rows.length > 5 ? `<button type="button" class="xb bt-ghost fc-tx" data-full="${r.id}">${full ? '접기' : '전체 보기'}</button>` : ''}${modB}</div></div>`;
   }
   // 패널 위: 지금 할 일과 입력·결과 파일
   const CTX = {
@@ -5395,7 +5537,7 @@ window.FLP = (function () {
     's-7-2': ['조치 전과 뒤의 평균을 비교해 줄어든 양을 구하세요.', '기간과 대상, 같이 움직인 몫을 어떻게 다룰지 적습니다.'],
     's-7-4': ['지금 방식의 점수와, 기준값을 낮췄을 때의 점수를 구하세요.', '기준값의 범위와 간격은 직접 정합니다.'],
     's-7-5': ['설정의 학습 점수를 구하거나 범위를 정해 탐색을 요청하세요.', '탐색 범위를 적지 않으면 AI가 좁은 범위로 정합니다.'],
-    's-8-1': ['받은 기록의 기간 평균을 비교하세요.', '어느 기간과 어느 기간을 비교할지 적습니다.'], 's-8-2': ['받은 기록의 기간 평균을 비교하세요.', '어느 기간과 어느 기간을 비교할지 적습니다.'],
+    's-8-1': ['받은 기록의 기간 평균을 비교하세요.', '어느 기록을 어느 기간끼리 비교할지 적습니다. 적지 않으면 다시 묻습니다.'], 's-8-2': ['받은 기록의 기간 평균을 비교하세요.', '어느 기록을 어느 기간끼리 비교할지 적습니다. 적지 않으면 다시 묻습니다.'],
   };
   const appliedNames = step => st.runs.filter(r => r.step === step && applied(step, r.id)).map(r => r.name);
   function ctxHTML(step) {
@@ -5406,34 +5548,53 @@ window.FLP = (function () {
   }
   function paintCtx() { if (!ctxEl) return; const h = logEl && !logEl.hidden ? ctxHTML(curStep()) : ''; ctxEl.className = 'ai-ctx' + (ctxShut ? ' shut' : ''); ctxEl.innerHTML = h; ctxEl.hidden = !h; }
   const fbOf = step => step === 's-5-2' ? st.p5.fb : step === 's-7-2' ? st.p7.effFb : step === 's-7-4' ? st.p7.nowFb : null;
+  const askUI = m => (m.opts ? `<div class="fla-opts">${m.opts.map((o, i) => `<button type="button" class="xb bt-out sm2" data-opt="${i}">${esc(o.label)}</button>`).join('')}</div>` : '') + (m.pick ? pickUI(m.pick) : '');
+  function pickUI(p) {
+    const n = p.days.length, sel = (k, v, end) => `<select data-pk="${k}" aria-label="${k[0] === 'a' ? '앞' : '뒤'} 기간 ${end ? '끝' : '시작'}"><option value="">${end ? '하루만' : '날짜'}</option>${p.days.map((d, i) => `<option value="${i}"${v === i ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select>`;
+    const row = (t, k, v) => `<div class="pk-row"><span>${t}</span>${sel(k + '0', v ? v[0] : -1)}<i>~</i>${sel(k + '1', v && v[1] > v[0] ? v[1] : -1, 1)}</div>`;
+    return `<div class="fla-pick">${row('앞 기간', 'a', p.a)}${row('뒤 기간', 'b', p.b)}<p class="status bad" id="pk-msg" role="status"></p><div class="fla-opts"><button type="button" class="xb bt-pri sm2" data-pkgo="1">이 기간으로 계산</button>${n >= 6 && !p.a ? '<button type="button" class="xb bt-out sm2" data-pkgo="half">앞 3일과 뒤 3일</button>' : ''}</div></div>`;
+  }
+  function pickSend(half) {
+    const L = st.chat[curStep()] || [], m = L[L.length - 1]; if (!m || !m.pick) return; const p = m.pick, n = p.days.length, g = k => { const v = $(`[data-pk="${k}"]`, logEl).value; return v === '' ? null : +v; };
+    let a = [g('a0'), g('a1')], b = [g('b0'), g('b1')]; if (half) { a = [0, 2]; b = [n - 3, n - 1]; }
+    if (a[0] == null || b[0] == null) { $('#pk-msg', logEl).textContent = '앞 기간과 뒤 기간의 날짜를 하나씩 골라 주세요.'; return; }
+    const t = q => p.days[q[0]] + (q[1] != null && q[1] !== q[0] ? '~' + p.days[q[1]] : ''); aiSend(p.names.join(', ') + ' ' + t(a) + '과 ' + t(b) + ' 평균 비교');
+  }
+  // 수정할 표를 고르면 입력창 위에 파일 이름을 보여 준다. 보내거나 해제하면 사라진다
+  function paintMod() {
+    const inp = $('#v3-ag-input'), form = inp && inp.closest('form'); if (!form) return; let n = $('#fla-mod'); if (!n) { n = document.createElement('div'); n.id = 'fla-mod'; form.before(n); }
+    const r = curStep() === 's-5-2' && aiOn() && modId ? run(modId) : null; n.hidden = !r; n.innerHTML = r ? `<span>수정할 표 <b>${esc(r.name)}</b> · 적은 조건만 바뀝니다</span><button type="button" class="xb bt-ghost" data-act="mod-off">해제</button>` : '';
+  }
   function paintLog() {
-    if (!logEl) return;
+    if (!logEl) return; paintMod();
     const step = curStep(), L = st.chat[step] || [];
     paintCtx();
     if (!L.length) {
       logEl.innerHTML = `<div class="fla-empty"><svg class="ico" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="6" width="32" height="24" rx="8" fill="#d0e3ff"/><path d="M13 30l-3 6 9-6z" fill="#d0e3ff"/><circle cx="14" cy="18" r="2" fill="#0d5df1"/><circle cx="20" cy="18" r="2" fill="#0d5df1"/><circle cx="26" cy="18" r="2" fill="#0d5df1"/></svg><div class="ttl">학습부터 실무 분석까지 함께 진행해 보세요</div><div class="dsc">개념 질문부터 자료 분석, 결과<br>해석, 결론 도출까지 함께해 보세요.</div></div>`;
       return;
     }
-    logEl.innerHTML = L.map(m => m.who === 'me' ? `<div class="v3-msg me"><div class="body">${br(m.text)}</div></div>` : m.who === 'run' ? (run(m.id) ? cardHTML(run(m.id), m.full) : '') : `<div class="v3-msg sys${m.err ? ' v3-err' : ''}">${br(m.text)}${m.back && m.back.length ? `<div class="fla-back">다시 볼 곳: ${m.back.map(esc).join(' · ')}</div>` : ''}</div>`).join('') + (busy ? '<div class="v3-msg sys" aria-busy="true"><span class="v3-typing" role="status" aria-label="계산하는 중"><span class="t">요청을 읽고 계산하는 중</span><i></i><i></i><i></i></span></div>' : '');
+    logEl.innerHTML = L.map((m, i) => m.who === 'me' ? `<div class="v3-msg me"><div class="body">${br(m.text)}</div></div>` : m.who === 'run' ? (run(m.id) ? cardHTML(run(m.id), m.full) : '') : `<div class="v3-msg sys${m.err ? ' v3-err' : ''}">${br(m.text)}${m.back && m.back.length ? `<div class="fla-back">다시 볼 곳: ${m.back.map(esc).join(' · ')}</div>` : ''}${i === L.length - 1 && !busy ? askUI(m) : ''}</div>`).join('') + (busy ? '<div class="v3-msg sys" aria-busy="true"><span class="v3-typing" role="status" aria-label="계산하는 중"><span class="t">요청을 읽고 계산하는 중</span><i></i><i></i><i></i></span></div>' : '');
     logEl.scrollTop = logEl.scrollHeight;
   }
-  async function aiSend(text) {
+  async function aiSend(text, mod) {
     if (busy || !text) return;
-    const step = curStep(), L = st.chat[step] = st.chat[step] || [];
+    const step = curStep(), dl = step === 's-5-2' ? st.runs.filter(r => r.step === step && r.tool === 'daily') : [], ctx = { runs: dl, last: dl[dl.length - 1] || null, applied: run(st.p5.applied) || null, rejected: run(st.p5.rej) || null, mod: step === 's-5-2' && (mod || modId) ? run(mod || modId) : null };
+    modId = null; pendAp = null; const L = st.chat[step] = st.chat[step] || [];
     L.push({ who: 'me', text }); busy = true; sugOpen(false); paintLog();
     let out;
-    try { out = await FLA.request(text, step, mat(step), haveText(step)); } catch (e) { out = { type: 'say', text: '요청을 처리하지 못했습니다. 다시 보내 주세요.', err: true }; }
+    try { out = await FLA.request(text, step, mat(step), haveText(step), ctx); } catch (e) { out = { type: 'say', text: '요청을 처리하지 못했습니다. 다시 보내 주세요.', err: true }; }
     busy = false;
     if (out.type === 'run') {
       const r = out.run; st.seq++; r.id = 'r' + st.seq; r.step = step; r.text = text; r.at = now(); r.name = r.file + '_' + String(st.seq).padStart(2, '0') + '.csv';
       st.runs.push(r); L.push({ who: 'run', id: r.id });
-      const aiC = r.cond.filter(c => c.by === 'ai'); L.push({ who: 'ai', text: '계산 코드를 실행해 결과 파일을 만들었습니다.' + (aiC.length ? '\n\n요청에 없어 제가 정한 조건\n' + aiC.map(c => '- ' + c.k + ': ' + c.v).join('\n') : '') + (soloK(curStep()) ? '\n\n결과를 확인하고, 근거로 쓸 것은 「PT에 담기」를 눌러 주세요' : '\n\n결과를 화면에 적용해 직접 확인해 주세요')+'.' });
-    } else L.push({ who: 'ai', text: out.text, back: out.back, err: out.err });
+      const aiC = r.cond.filter(c => c.by === 'ai'); L.push({ who: 'ai', text: (out.note ? out.note + '\n\n' : '') + '계산 코드를 실행해 결과 파일을 만들었습니다.' + (aiC.length && !out.note ? '\n\n요청에 없어 제가 정한 조건\n' + aiC.map(c => '- ' + c.k + ': ' + c.v).join('\n') : '') + (soloK(curStep()) ? '\n\n결과를 확인하고, 근거로 쓸 것은 「PT에 담기」를 눌러 주세요' : '\n\n결과를 화면에 적용해 직접 확인해 주세요')+'.' });
+    } else L.push({ who: 'ai', text: out.text, back: out.back, err: out.err, opts: out.opts, pick: out.pick });
     if (L.length > 60) L.splice(0, L.length - 60);
     save(); if (curStep() === step) paintLog();
   }
-  function apply(id) {
+  function apply(id, how) {
     const r = run(id); if (!r) return;
+    if (soloK(r.step)) { const o = sameEv(r); if (o && !how) { pendAp = id; const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; const n = $('.fc-ask', logEl); if (n) n.scrollIntoView({ block: 'nearest' }); return; } if (o && how === 'swap') { const S = st.x.solo[soloK(r.step)]; S.ap = S.ap.filter(x => x !== o.id); } pendAp = null; }
     if (r.lite) { toast('오래된 결과라 그림에 쓸 값이 남아 있지 않습니다. 같은 요청을 다시 보내 주세요.'); return; }
     if (r.step === 's-5-2') { if (r.tool !== 'daily') return; st.p5.applied = id; st.p5.fb = null; }
     else if (r.step === 's-6-2') { st.ap6 = [id].concat(st.ap6.filter(x => x !== id)); st.view.tab = 'res'; }
@@ -5534,7 +5695,10 @@ window.FLP = (function () {
   }
   function onLogClick(e) {
     const a = e.target.closest('[data-apply]'), f = e.target.closest('[data-full]'), x = e.target.closest('[data-ex]');
-    if (a) apply(a.dataset.apply);
+    const op = e.target.closest('[data-opt]'), pg = e.target.closest('[data-pkgo]');
+    if (op) { const L = st.chat[curStep()] || [], m = L[L.length - 1], o = m && m.opts && m.opts[+op.dataset.opt]; if (o && o.go) location.hash = o.go; else if (o && o.send) aiSend(o.send, o.mod); return; }
+    if (pg) { pickSend(pg.dataset.pkgo === 'half'); return; }
+    if (a) apply(a.dataset.apply, a.dataset.ap);
     else if (f) { const m = (st.chat[curStep()] || []).find(q => q.who === 'run' && q.id === f.dataset.full); if (m) { m.full = !m.full; const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; } }
     else if (x) { const inp = $('#v3-ag-input'); inp.value = x.dataset.ex; inp.focus(); inp.dispatchEvent(new Event('input')); }
   }
@@ -5598,7 +5762,7 @@ window.FLP = (function () {
     h += sec('02', '분석 결과 확인', S52('') + (r ? runBox(r, { open: true, noAct: true, html: '<div id="p5-ch" class="flp-chart"></div>' }) : ''));
     h += sec('03', '사수에게 제출', p.passed ? passHTML('제출한 요약표가 팀 기준으로 계산한 값과 일치합니다. 이 결과가 앞으로 쓰는 추세 자료가 됩니다.', p.tries, run(p.std) ? run(p.std).name : '')
       : !r ? emptyHTML('결과 파일을 화면에 적용하면 사수에게 제출할 수 있습니다.')
-      : S52('b', { sub: '선택한 파일이 다음 단계의 추세 자료로 쓰입니다. 사수는 팀 기준으로 계산한 값과 날짜별로 맞춰 봅니다.' }) + (p.fb ? fbHTML(p.fb, p.tries, r.name, { mid: condBlock(r), btn: `<button type="button" data-act="p5-submit">사수에게 제출 (${p.tries + 1}번째)</button>` })
+      : S52('b', { sub: '선택한 파일이 다음 단계의 추세 자료로 쓰입니다. 사수는 팀 기준으로 계산한 값과 날짜별로 맞춰 봅니다.' }) + (p.fb ? fbHTML(p.fb, p.tries, r.name, { mid: condBlock(r), btn: `${r.meta && r.meta.spec ? `<button type="button" class="xb bt-out" data-act="mod52" data-id="${r.id}">이 결과 수정</button>` : ''}<button type="button" data-act="p5-submit">사수에게 제출 (${p.tries + 1}번째)</button>` })
         : subHTML(condBlock(r), esc(r.name) + (p.tries ? ' · 지금까지 ' + p.tries + '회 제출' : ''), `<button type="button" class="primary" data-act="p5-submit">사수에게 제출${p.tries ? ' (' + (p.tries + 1) + '번째)' : ''}</button>`)));
     root.innerHTML = h;
     FChart.line($('#p5-raw'), { t0: FLE.t0, step: 1, unit: 'ppb', height: 200, series: [{ name: 'E-Bay F 1시간 값', color: COL.e, values: FLE.e, width: 1.1 }], limit: { value: FLE.limit, label: '관리 기준 1.50 (일평균)' } });
@@ -5612,7 +5776,7 @@ window.FLP = (function () {
   function p5Submit() {
     const r = run(st.p5.applied); if (!r) return;
     st.p5.tries++; const j = FLE.judgeDaily(r.res.rows, r.cond, st.p5.tries);
-    if (j.ok) { st.p5.passed = true; st.p5.std = r.id; st.p5.fb = null; } else st.p5.fb = j.fb;
+    if (j.ok) { st.p5.passed = true; st.p5.std = r.id; st.p5.fb = null; } else { st.p5.fb = j.fb; st.p5.rej = r.id; }
     save(); renderP5(); refreshNav();
   }
   function renderP5R() {
@@ -5624,9 +5788,9 @@ window.FLP = (function () {
     h += sec('02', '시점 보고', `<p>사수에게 보낼 보고입니다. 맞고 틀림은 여기서 알려 주지 않습니다. 이 판단을 들고 PART 6에서 직접 확인합니다.</p>
       <div class="flp-form"><label class="f"><b>상승이 시작된 날</b><select data-d="p5r-date"${dis ? ' disabled' : ''}><option value="">날짜 선택</option>${dayOpts(D('p5r-date') === '' ? -1 : +D('p5r-date'))}</select></label>
       <label class="f"><b>그렇게 본 근거</b>${ta('p5r-basis', '어느 값이 어떻게 달라졌는지 숫자와 날짜로 적습니다', 3, dis)}</label>
-      <label class="f"><b>그 전후로 따로 봐야 할 변화</b>${ta('p5r-other', '모양이 다른 변화가 있었다면 언제, 어떤 모양이었는지 적습니다. 없다고 보면 없다고 적습니다', 3, dis)}</label>
+      <label class="f"><b>상승 전후에 따로 살펴볼 변화</b>${ta('p5r-other', '', 3, dis)}<small class="f-help">다른 변화가 보이면 시점과 양상을 5자 이상 적어 주세요. 따로 볼 변화가 없다고 판단했다면 ‘없음’이라고 적어 주세요.</small></label>
       <div class="row">${rep && dis ? `<button type="button" data-act="p5r-edit">고쳐서 다시 보고</button>` : `<button type="button" class="primary" data-act="p5r-submit">보고 제출</button>`}<span class="status bad" id="p5r-msg"></span></div></div>
-      ${rep ? `<div class="mentor"><small>기반기술팀 사수 · ${esc(rep.at)}</small>보고 받았습니다. 이 판단이 맞는지는 지금 말하지 않겠습니다. 다음 조사에서 자료로 직접 확인하게 됩니다.</div>` : ''}`);
+      ${rep ? `<div class="mentor"><small>기반기술팀 사수 · ${esc(rep.at)}</small>보고 받았습니다. 다음 조사에서 이번 판단을 자료와 대조해 보세요.</div>` : ''}`);
     if (rep) {
       const mine = st.runs.filter(x => x.step === 's-5-2' && x.id === st.p5.std)[0];
       h += sec('03', '현업 방식 확인', `<p>추세 정리가 통과됐으므로 현업 엔지니어의 요청문을 공개합니다. 내 요청문과 나란히 놓고, 무엇을 적었고 무엇을 AI에게 맡겼는지 비교해 보세요.</p>
@@ -5640,7 +5804,8 @@ window.FLP = (function () {
     const msg = $('#p5r-msg');
     if (D('p5r-date') === '') { msg.textContent = '상승이 시작된 날을 고르세요.'; return; }
     if (!need('p5r-basis', 20)) { msg.textContent = '근거를 20자 이상 적으세요.'; return; }
-    if (!need('p5r-other', 5)) { msg.textContent = '따로 봐야 할 변화를 적으세요. 없다고 보면 없다고 적습니다.'; return; }
+    const oth = D('p5r-other').trim(); if (!oth) { msg.textContent = '따로 볼 변화가 있는지 적어 주세요. 없으면 ‘없음’으로 보고할 수 있습니다.'; return; }
+    if (!/^(없음|없다|없습니다|없어요)\.?$/.test(oth) && oth.length < 5) { msg.textContent = '변화가 나타난 시점과 양상을 조금 더 적어 주세요. (' + oth.length + '/5자)'; return; }
     st.p5.report = { date: +D('p5r-date'), basis: D('p5r-basis').trim(), other: D('p5r-other').trim(), at: now(), rev: (st.p5.report ? st.p5.report.rev : 0) + 1 };
     D('p5r-edit', ''); save(); renderP5R(); refreshNav();
   }
@@ -5663,7 +5828,7 @@ window.FLP = (function () {
     const v = st.view, std = run(st.p5.std);
     const ck = (k, on, t) => `<label class="cchip"><input type="checkbox" data-v="${k}"${on ? ' checked' : ''}>${t}</label>`;
     const ret = retGet();
-    root.innerHTML = (ret ? `<div class="banner retbar"><span>${esc(ret.label)}를 쓰던 중입니다. 쓰던 문장과 자리는 그대로 있습니다.</span><button type="button" class="xb primary" data-act="ret-go">${esc(ret.label)}로 돌아가기</button></div>` : '') + `<div class="row inv-jump" role="group" aria-label="조사 도구"><span class="pick-l">조사 도구</span><button type="button" class="xb bt-out" data-act="inv-jump" data-to="req">자료 요청</button><button type="button" class="xb bt-out" data-act="inv-jump" data-to="cand">후보 순위</button><button type="button" class="xb bt-out" data-act="inv-jump" data-to="meas">현장 측정</button></div><div class="viz sim inv-top"><div class="obs-head"><div class="obs-top"><span class="obs-i">${FILE_IC}</span><b>관찰 기록</b></div><p>추세가 달라진 날이 있다면, 그 날짜와 그 무렵의 기록을 찾아 적어 두세요.</p><p>지금은 본 것만 적습니다. 판단은 STEP 6-3 반증 검토에서 정리합니다.</p></div><div class="pickbar inv-filters">
+    root.innerHTML = (ret ? `<div class="banner retbar"><span>${esc(ret.label)}를 쓰던 중입니다. 쓰던 문장과 자리는 그대로 있습니다.</span><button type="button" class="xb primary" data-act="ret-go">${esc(ret.label)}로 돌아가기</button></div>` : '') + `<div id="inv-next"></div><div class="row inv-jump" role="group" aria-label="조사 도구"><span class="pick-l">조사 도구</span><button type="button" class="xb bt-out" data-act="inv-jump" data-to="req">자료 요청</button><button type="button" class="xb bt-out" data-act="inv-jump" data-to="cand">후보 순위</button><button type="button" class="xb bt-out" data-act="inv-jump" data-to="meas">현장 측정</button></div><div class="viz sim inv-top"><div class="obs-head"><div class="obs-top"><span class="obs-i">${FILE_IC}</span><b>관찰 기록</b></div><p>추세가 달라진 날이 있다면, 그 날짜와 그 무렵의 기록을 찾아 적어 두세요.</p><p>지금은 본 것만 적습니다. 판단은 STEP 6-3 반증 검토에서 정리합니다.</p></div><div class="pickbar inv-filters">
         <div class="pick-g"><span class="pick-l">기간</span><select data-v="from" aria-label="기간 시작">${dayOpts(v.from)}</select><span class="pick-l">~</span><select data-v="to" aria-label="기간 끝">${dayOpts(v.to)}</select></div>
         <div class="pick-g"><span class="pick-l">장비</span><select data-v="tool" aria-label="장비">${toolOpts(v.tool, null, '전체')}</select></div>
         <div class="pick-g">${ck('res', v.res, '잔차로 보기')}${st.req.west ? ck('w', v.w, '옆 Bay') : ''}${st.req.events ? ck('ev', v.ev, '설비 이벤트') : ''}</div>
@@ -5690,8 +5855,15 @@ window.FLP = (function () {
   const perTable = r => { const v = st.view; if ((r.tool !== 'ew' && r.tool !== 'daily') || !(v.from > 0 || v.to < LAST)) return undefined;
     const t = FLA.tableOf(r), all = D('res-all') === '1', rows = all ? t.rows : t.rows.filter(x => { const m = /^(\d+)\/(\d+)/.exec(String(x[0])); const d = m ? FLA.dayIdx(+m[1], +m[2]) : -1; return d >= v.from && d <= v.to; });
     return `<p class="inv-note res-per">조회 기간 ${dstr(v.from)}~${dstr(v.to)} · ${all ? '전체 ' + t.rows.length + '행 표시' : rows.length + '행 표시 · 원본 ' + t.rows.length + '행'}. 조회는 계산을 다시 하지 않습니다. <button type="button" class="xb bt-out sm2" data-act="res-all">${all ? '선택한 기간만 보기' : '전체 ' + t.rows.length + '행 보기'}</button></p>` + tableHTML({ head: t.head, rows }); };
+  // 지금 할 수 있는 다음 행동 한 줄. 상태만 말하고 어느 장비를 볼지는 말하지 않는다
+  function paintNext() {
+    const n = $('#inv-next'); if (!n) return; const c = candNow().length, m = memoIds().length, left = FLE.LIM.meas - st.meas.length, line = (t, b) => `<div class="inv-next"><span>${t}</span>${b}</div>`, btn = (t, a) => `<button type="button" class="xb bt-out sm2" ${a}>${t}</button>`;
+    n.innerHTML = !c ? line('작업 메모는 후보 순위표에 올린 장비만 요청할 수 있습니다.', btn('후보 순위표로', 'data-act="inv-jump" data-to="cand"'))
+      : !m ? line('후보 ' + c + '대를 확정했습니다. 이 장비들의 작업 메모를 요청할 수 있습니다.', btn('자료 요청으로', 'data-act="inv-jump" data-to="req"'))
+      : line('후보 ' + c + '대 · 받은 작업 메모 ' + m + '건 · 남은 현장 측정 ' + left + '회', btn('받은 자료 보기', 'data-act="inv-memo"')) + (logIds().length && (st.ap6.length || st.meas.length) ? line('현재 판단과 맞지 않는 자료가 있는지 확인해 보세요.', btn('내 판단 검토', 'data-go="s-6-3"')) : '');
+  }
   function renderPane() {
-    const pane = $('#inv-pane'); if (!pane) return; const v = st.view, tab = v.tab;
+    const pane = $('#inv-pane'); if (!pane) return; paintNext(); const v = st.view, tab = v.tab;
     let h = '';
     if (tab === 'req') {
       const open = D('req-open');
@@ -5778,7 +5950,7 @@ window.FLP = (function () {
     let h = `<div class="req-item cand${cur.length ? ' got' : ''}"><div class="req-h"><div><small>조사 계획</small><b>후보 순위표</b><p>작업 메모를 요청할 후보 장비를 의심하는 순서대로 올리고, 장비마다 올린 이유를 한 줄씩 적습니다. 작업 메모는 이 표에 올린 장비만 요청할 수 있습니다. 조사하며 생각이 바뀌면 고쳐서 다시 확정합니다. 앞의 순위는 기록으로 남습니다.</p></div><div class="req-r">${cur.length ? `<span class="schip s-green">${CHECK}확정 ${st.cand.hist.length}회</span>` : ''}<span class="req-lim">장비 ${n}대까지</span>${cur.length && !edit ? '<button type="button" class="xb bt-out" data-act="cd-edit">순위 고치기</button>' : ''}</div></div>`;
     if (edit) {
       let shown = 0; for (let i = 0; i < n; i++) if (D('cd-id-' + i)) shown = i + 1; shown = Math.max(2, Math.min(n, shown + 1));
-      h += '<div class="req-form flp-form">' + Array.from({ length: shown }, (_, i) => `<div class="inv-bar"><label>${i + 1}순위 <select data-d="cd-id-${i}" data-re="1">${toolOpts(D('cd-id-' + i), null, '선택 안 함')}</select></label><label class="grow">이 장비를 올린 이유<input type="text" data-d="cd-why-${i}" value="${esc(D('cd-why-' + i))}" placeholder="어느 기록의 무엇 때문에 의심하는지 적습니다"></label></div>`).join('')
+      h += '<div class="req-form flp-form">' + Array.from({ length: shown }, (_, i) => `<div class="inv-bar"><label>${i + 1}순위 <select data-d="cd-id-${i}" data-cd="${i}">${toolOpts(D('cd-id-' + i), null, '선택 안 함')}</select></label><label class="grow">이 장비를 올린 이유<input type="text" data-d="cd-why-${i}" value="${esc(D('cd-why-' + i))}" placeholder="${D('cd-id-' + i) ? '어느 기록의 무엇 때문에 의심하는지 적습니다' : '장비를 먼저 고릅니다'}"${D('cd-id-' + i) ? '' : ' disabled'}></label></div>`).join('') + '<p class="inv-note">표에 있는 장비를 고르면 두 장비의 순위가 바뀝니다. 작성한 이유도 장비와 함께 이동합니다.</p>'
         + (shown < n ? '<p class="inv-note">장비를 고르면 다음 순위 칸이 열립니다. 장비 ' + n + '대까지 올릴 수 있습니다.</p>' : '')
         + (cur.length ? `<label class="f"><b>순위를 고친 이유</b>${ta('cd-note', '무엇을 보고 순위를 바꿨는지 적습니다', 2)}</label>` : '')
         + `<div class="row"><button type="button" class="primary" data-act="cd-save">후보 순위 확정</button>${cur.length ? '<button type="button" data-act="cd-cancel">취소</button>' : ''}<span class="status bad" id="cd-msg"></span></div></div>`;
@@ -5790,14 +5962,28 @@ window.FLP = (function () {
     if (pend) h += `<div class="req-form flp-form">${mentor('작업 메모 한도를 다 썼습니다. 지금 후보만으로는 점검 요청을 올리기 어렵습니다. 후보를 어떤 기준으로 골랐는지, 그 기준에서 무엇이 빠졌을 수 있는지 먼저 설명해 주세요.')}<label class="f"><b>후보를 고른 기준과 빠졌을 수 있는 것</b>${ta('cd-rv', '어느 자료의 어느 기간, 어떤 작업을 기준으로 골랐는지와 그 기준의 빈틈을 적습니다', 3)}</label><div class="row"><button type="button" class="primary" data-act="cd-review">사수에게 보내기</button><span class="status bad" id="cd-rmsg"></span></div></div>`;
     return h + '</div>';
   }
-  function candEdit() { candNow().forEach((c, i) => { D('cd-id-' + i, c.id); D('cd-why-' + i, c.why); }); for (let i = candNow().length; i < memoLim(); i++) { D('cd-id-' + i, ''); D('cd-why-' + i, ''); } D('cd-note', ''); D('cd-edit', '1'); renderPane(); }
+  // 순위 칸의 장비를 바꾼다. 이유는 칸이 아니라 장비에 붙어 다닌다. 표에 있던 장비를 고르면 두 줄을 맞바꾼다
+  let candDraft = {};
+  function candPick(i, id) {
+    const n = memoLim(), rows = []; for (let k = 0; k < n; k++) rows.push({ id: D('cd-id-' + k), why: D('cd-why-' + k) }); rows.forEach(r => { if (r.id) candDraft[r.id] = r.why; });
+    const prev = rows[i].id, j = rows.findIndex(r => r.id === id && id), first = rows[0].id; let say = '', err = ''; if (id === prev) return;
+    if (j >= 0 && prev) { const t = rows[i]; rows[i] = rows[j]; rows[j] = t; say = FLA.jo(id, '을', '를') + ' ' + (i + 1) + '순위로, ' + FLA.jo(prev, '을', '를') + ' ' + (j + 1) + '순위로 옮겼습니다.'; }
+    else if (prev && memoIds().includes(prev)) err = FLA.jo(prev, '은', '는') + ' 작업 메모를 이미 받은 장비라 표에서 뺄 수 없습니다. 순위는 바꿀 수 있습니다.';
+    else if (j >= 0) { rows[i] = rows[j]; rows[j] = { id: '', why: '' }; }
+    else rows[i] = { id, why: id ? candDraft[id] || '' : '' };
+    const out = rows.filter(r => r.id); if (j >= 0 && !prev) say = FLA.jo(id, '을', '를') + ' ' + (out.findIndex(r => r.id === id) + 1) + '순위로 옮겼습니다.';
+    if (!err && out[0] && out[0].id !== first && st.insp.some(x => x.id === out[0].id)) { err = FLA.jo(out[0].id, '은', '는') + ' 이미 점검한 장비라 1순위에 올릴 수 없습니다. 1순위에는 다음에 점검할 장비를 올려 주세요.'; }
+    if (!err) for (let k = 0; k < n; k++) { D('cd-id-' + k, out[k] ? out[k].id : ''); D('cd-why-' + k, out[k] ? out[k].why : ''); }
+    save(); renderPane(); if (err) setMsg('cd-msg', err); else if (say) toast(say); const f = $(`[data-cd="${i}"]`); if (f) f.focus();
+  }
+  function candEdit() { candDraft = {};  candNow().forEach((c, i) => { D('cd-id-' + i, c.id); D('cd-why-' + i, c.why); }); for (let i = candNow().length; i < memoLim(); i++) { D('cd-id-' + i, ''); D('cd-why-' + i, ''); } D('cd-note', ''); D('cd-edit', '1'); renderPane(); }
   function candSave() {
     const rows = []; for (let i = 0; i < memoLim(); i++) { const id = D('cd-id-' + i); if (id) rows.push({ id, why: D('cd-why-' + i).trim() }); }
     if (!rows.length) return setMsg('cd-msg', '후보 장비를 한 대 이상 올리세요.');
     if (new Set(rows.map(r => r.id)).size < rows.length) return setMsg('cd-msg', '같은 장비가 두 번 들어 있습니다.');
-    const short1 = rows.find(r => r.why.length < 10); if (short1) return setMsg('cd-msg', short1.id + '을(를) 올린 이유를 10자 이상 적으세요.');
-    if (st.insp.some(x => x.id === rows[0].id)) return setMsg('cd-msg', rows[0].id + '은(는) 이미 점검한 장비입니다. 1순위에는 다음에 점검할 장비를 올리세요.');
-    const lost = memoIds().filter(id => !rows.some(r => r.id === id)); if (lost.length) return setMsg('cd-msg', '작업 메모를 이미 받은 ' + lost.join(', ') + '은(는) 표에서 뺄 수 없습니다. 순위만 바꿀 수 있습니다.');
+    const short1 = rows.find(r => r.why.length < 10); if (short1) return setMsg('cd-msg', FLA.jo(short1.id, '을', '를') + ' 후보로 올린 이유를 10자 이상 적어 주세요.');
+    if (st.insp.some(x => x.id === rows[0].id)) return setMsg('cd-msg', FLA.jo(rows[0].id, '은', '는') + ' 이미 점검한 장비라 1순위에 올릴 수 없습니다. 1순위에는 다음에 점검할 장비를 올려 주세요.');
+    const lost = memoIds().filter(id => !rows.some(r => r.id === id)); if (lost.length) return setMsg('cd-msg', '' + FLA.jo(lost.join(', '), '은', '는') + ' 작업 메모를 이미 받은 장비라 표에서 뺄 수 없습니다. 순위는 바꿀 수 있습니다.');
     const note = D('cd-note').trim(); if (st.cand.hist.length && note.length < 10) return setMsg('cd-msg', '순위를 고친 이유를 10자 이상 적으세요.');
     st.cand.hist.push({ rows, note, at: now(), afterInsp: st.insp.length }); D('cd-edit', ''); D('cd-note', ''); refreshNav(); save(); renderPane(); toast('후보 순위를 확정했습니다. 이 장비들의 작업 메모를 요청할 수 있습니다.');
   }
@@ -5860,7 +6046,7 @@ window.FLP = (function () {
       if (k < 3) {
         const q = IN_Q[k].split('|');
         h += `<section class="jq"><div class="mentor"><small>기반기술팀 사수</small>${q[0]}<br>${q[1]}${k === 0 ? '<br>점검은 ' + FLE.LIM.insp + '번 가운데 <b>' + (n + 1) + '번째</b>입니다.' : ''}</div><div class="jq-a"><h3 class="jgrp-t">${k + 1}. ${IN_STEPS[k]}</h3><div class="flp-form">`
-          + (k === 0 ? (candGuard() ? `<div class="banner warn"><span>${esc(candGuard())}</span></div>` : `<p class="inv-note">내 후보 순위: ${candNow().map((c, i) => (i + 1) + '. ' + esc(c.id)).join(' · ')}. 점검은 1순위 장비부터 요청합니다.</p>`) + `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"></label><p class="inv-note">부위를 적기 어렵다면 개념을 다시 볼 수 있습니다. 쓰던 내용은 그대로 남습니다. <button type="button" class="xb bt-out sm2" data-go="s-2-1">가스가 지나가는 길</button> <button type="button" class="xb bt-out sm2" data-go="s-2-2">누설 방향과 점검법</button></p>`
+          + (k === 0 ? (candGuard() ? `<div class="banner warn"><span>${esc(candGuard())}</span></div>` : `<p class="inv-note">내 후보 순위: ${candNow().map((c, i) => (i + 1) + '. ' + esc(c.id)).join(' · ')}. 점검은 1순위 장비부터 요청합니다.</p>`) + `<label class="f"><b>점검할 장비</b><select data-d="in-tool"><option value="">장비 선택</option>${toolOpts(D('in-tool'), FLE.tools.map(t => t[0]).filter(id => !st.insp.some(x => x.id === id)))}</select></label><label class="f"><b>의심하는 가스와 부위</b><input type="text" data-d="in-part" value="${esc(D('in-part'))}" placeholder="어느 가스가 어느 부위에서 샌다고 보는지"><small class="f-help">의심하는 가스와 부위를 적어 주세요. 위치는 어느 부품을 기준으로 설명하는지 함께 적습니다.</small></label><p class="inv-note">부위를 적기 어렵다면 개념을 다시 볼 수 있습니다. 쓰던 내용은 그대로 남습니다. <button type="button" class="xb bt-out sm2" data-go="s-2-1">가스가 지나가는 길</button> <button type="button" class="xb bt-out sm2" data-go="s-2-2">누설 방향과 점검법</button></p>`
             : k === 1 ? `<label class="f"><b>판단 과정과 근거</b><span class="jr-btns"><button type="button" class="xb bt-out sm2" data-act="in-peek" aria-expanded="${D('in-peek') ? 'true' : 'false'}">${D('in-peek') ? '자료 닫기' : '자료 다시 보기'}</button><button type="button" class="xb bt-out sm2" data-act="in-cite">6-3 기록 인용하기</button><button type="button" class="xb bt-out sm2" data-act="note-open">관찰 노트 보기</button></span>${D('in-peek') ? peekHTML() : ''}${ta('in-basis', '어느 자료의 어느 값이 이 장비를 가리키는지, 숫자와 날짜를 넣어 적습니다', 5)}</label>${D('in-cited') ? '<p class="inv-note" role="status">6-3에서 적은 반대 근거를 사본으로 덧붙였습니다. 이 근거를 보고도 먼저 점검할 이유는 무엇인지 이어서 적어 주세요. 여기서 고쳐도 6-3 기록은 그대로입니다.</p>' : ''}${second ? `<label class="f"><b>1차 결과를 보고 바꾼 것</b>${ta('in-changed', '1차 점검 결과를 보고 무엇을 다시 확인했고 판단을 어떻게 바꿨는지 적습니다', 3)}</label>` : ''}`
             : `<label class="f"><b>이 근거의 한계</b>${ta('in-limit', '확인하지 못한 것, 다르게 설명될 수 있는 것을 적습니다', 3)}</label><label class="f"><b>빗나갈 경우의 2순위</b><input type="text" data-d="in-second" value="${esc(D('in-second'))}" placeholder="다음으로 볼 장비와 이유. 후보 순위표의 이유를 가져왔으니 고쳐 쓸 수 있습니다"></label><label class="f"><b>확신</b><select data-d="in-conf">${['', '낮음', '보통', '높음'].map(x => `<option value="${x}"${D('in-conf') === x ? ' selected' : ''}>${x || '선택'}</option>`).join('')}</select></label>`)
           + `<div class="jnav">${k ? `<button type="button" data-act="in-go" data-i="${k - 1}">이전</button>` : '<button type="button" data-go="s-6-2">조사 화면으로</button>'}<span class="status bad" id="in-msg"></span><button type="button" class="primary" data-act="in-next">다음 · ${k + 2}. ${IN_STEPS[k + 1]}</button></div></div></div></section>`;
@@ -5925,7 +6111,7 @@ window.FLP = (function () {
         + more(`7주차 작업 메모 ${memo.length}건`, `<div class="inv-bar"><label class="grow">내용이나 설비 표기로 찾기<input type="text" data-d="p7-mq" data-re="eff" value="${esc(D('p7-mq'))}"></label></div>${tbl(['일시', '설비 표기', '구분', '내용'], memo.filter(m => !q || (m[1] + ' ' + m[3]).toLowerCase().includes(q)).slice(0, 80).map(m => [short(m[0]), m[1], m[2], m[3]]), '찾은 기록이 없습니다.')}`, false, 'flp-cd'), { cls: 'flp-src' }));
       const list = p.ap.map(run).filter(Boolean);
       h += sec('03', '분석 결과 확인', list.length ? list.map((r, i) => runBox(r, { open: i === 0, max: 14 })).join('') : emptyHTML('적용한 분석 결과가 없습니다. PART 6에서 쓴 계산을 새 기간에 다시 요청해 보세요.'));
-      h += sec('04', '보고', p.effPassed ? passHTML('보고한 값 <b>' + p.eff.v.toFixed(2) + ' ppb</b>가 팀이 확인한 범위 안에 있습니다.') + said('근거', p.eff.basis) + `<h4 class="v3-sub">현업 방식</h4>` + ulBox(FLE.reveal('p7').map(esc))
+      h += sec('04', '보고', p.effPassed ? passHTML('보고한 값 <b>' + p.eff.v.toFixed(2) + ' ppb</b>가 팀이 확인한 범위 안에 있습니다.') + said('근거', p.eff.basis) + '<p class="inv-note">현업 엔지니어의 방식은 아래 05에서 사용할 기간을 정한 뒤 공개합니다.</p>'
         : fbHTML(p.effFb, p.effTries, list[0] ? list[0].name : '') + `<div class="flp-form"><label class="f"><b>ET-05 조치로 줄어든 양 (ppb)</b><input type="number" step="0.01" min="0" max="2" data-d="p7-effv" value="${esc(D('p7-effv'))}"></label><label class="f"><b>그 값을 어떻게 구했는지</b>${ta('p7-effb', '어느 기간끼리 비교했고 무엇을 뺐는지 적습니다', 3)}</label><div class="row"><button type="button" class="primary" data-act="p7-eff">보고 제출</button><span class="status bad" id="p7-emsg"></span></div></div>`);
     }
     root.innerHTML = h;
@@ -5936,7 +6122,7 @@ window.FLP = (function () {
     if (!isFinite(v) || v <= 0) { msg.textContent = '줄어든 양을 숫자로 적으세요.'; return; }
     if (!need('p7-effb', 20)) { msg.textContent = '어떻게 구했는지 20자 이상 적으세요.'; return; }
     const p = st.p7; p.effTries++; const j = FLE.judgeEffect(v, p.effTries);
-    p.eff = { v, basis: D('p7-effb').trim(), at: now() };
+    p.eff = { v, basis: D('p7-effb').trim(), run: p.ap[0] || null, at: now() };
     if (j.ok) { p.effPassed = true; p.effFb = null; } else p.effFb = j.fb;
     save(); renderEff(); refreshNav();
   }
@@ -6096,16 +6282,38 @@ window.FLP = (function () {
 
   // STEP 7-2 기간을 바꿔 다시 계산
   const segOf = r => (r.cond.find(c => c.k === '구간') || { v: '' }).v, netOf = r => r.res.net != null ? r.res.net : r.res.dE;
+  // 기간 비교에 쓸 수 있는 결과인가. 앞 기간은 10/12까지, 뒤 기간은 10/14부터, 옆 Bay 몫을 뺀 계산끼리만 비교한다
+  const segsOf = r => { if (r.meta && r.meta.segs) return r.meta.segs; const o = []; segOf(r).split(' / ').forEach(s => { const m = s.match(/\d{1,2}\/\d{1,2}/g); if (m) { const d = m.map(x => { const q = x.split('/'); return FLA.dayIdx(+q[0], +q[1]); }); o.push([d[0], d[d.length - 1]]); } }); return o; };
+  const EFF_SAY = { act: '10/13은 조치한 날이라 앞뒤 어느 기간에도 넣지 않습니다.', pre: '두 기간이 모두 조치 전입니다. 조치 뒤 기간을 포함해 주세요.', post: '두 기간이 모두 조치 뒤입니다. 조치 전 기간을 포함해 주세요.', rev: '앞 기간과 뒤 기간이 바뀌었습니다.', tot: '옆 Bay가 같이 움직인 몫을 빼지 않은 전체 감소량이라 참고로만 봅니다.', one: '한 기간의 평균이라 줄어든 양이 없습니다.' };
+  function effKind(r) {
+    const s = segsOf(r), A = FLE.ACT_DAY; if (s.length !== 2 || netOf(r) == null) return 'one';
+    if (s.some(x => x[0] <= A && x[1] >= A)) return 'act'; if (s.every(x => x[1] < A)) return 'pre'; if (s.every(x => x[0] > A)) return 'post'; if (s[0][0] > A) return 'rev';
+    return r.res.net != null ? 'ok' : 'tot';
+  }
+  const effList = () => { const seen = {}; return st.p7.ap.map(run).filter(r => { if (!r || r.tool !== 'segmean' || effKind(r) !== 'ok') return false; const k = segOf(r); if (seen[k]) return false; return seen[k] = true; }); };
   function renderEff2() {
     const root = $('#x-eff2'); if (!root) return; const p = st.p7, E = st.x.eff2; if (!p.effPassed) { root.innerHTML = ''; return; }
-    const list = p.ap.map(run).filter(r => r && r.tool === 'segmean' && netOf(r) != null), segs = [...new Set(list.map(segOf))];
-    let b = `<p>보고한 값은 조치 전과 뒤의 기간을 어떻게 잡았는지에 따라 달라집니다. 「AI 분석」에서 <b>다른 기간</b>으로 한 번 더 계산해 적용하고, 어느 기간을 채택할지 정합니다.</p>` + (list.length ? tbl(['결과', '기간', '옆 Bay 몫', '줄어든 양 (ppb)'], list.map(r => [r.name, segOf(r), r.res.net != null ? '뺌' : '안 뺌', f3(netOf(r))]), '') : '');
-    if (E && !D('eff2-edit')) b += said('최종 채택', E.seg + ' → ' + f3(E.net) + ' ppb', 'val') + said('이유', E.why) + ((st.x.eff2hist || []).length ? said('이전 채택', st.x.eff2hist.map(h => h.seg + ' → ' + f3(h.net) + ' ppb (' + h.at + ')').join('\n')) : '') + (segs.length > 1 ? '<div class="row"><button type="button" data-act="eff2-edit">채택 바꾸기</button></div>' : '');
-    else if (segs.length < 2) b += '<div class="flp-none">기간이 다른 결과를 하나 더 적용하면 여기서 고를 수 있습니다.</div>';
-    else b += `<div class="flp-form"><label class="f"><b>채택할 결과</b><select data-d="eff2-pick"><option value="">결과 선택</option>${list.map(r => `<option value="${r.id}"${D('eff2-pick') === r.id ? ' selected' : ''}>${esc(r.name)} · ${esc(segOf(r))} · ${f3(netOf(r))}</option>`).join('')}</select></label>${fld('eff2-why', '이 기간을 채택하는 이유', '조치 전 추세, 조치일, 공통 설비가 바뀐 날을 놓고 적습니다')}<div class="row"><button type="button" class="primary" data-act="eff2-save">남기기</button>${msgEl('eff2-msg')}</div></div>`;
+    const all = p.ap.map(run).filter(r => r && r.tool === 'segmean'), list = effList(), nets = list.map(netOf), bad = [...new Set(all.map(effKind).filter(k => k !== 'ok'))];
+    if (D('eff2-pick') && !list.some(r => r.id === D('eff2-pick'))) D('eff2-pick', '');
+    let b = '<p>조치 효과가 기간에 따라 얼마나 달라지는지 확인합니다. 옆 Bay를 처리하는 방식은 그대로 두고 비교 기간만 바꿔 보세요.</p>';
+    if (all.length) b += tbl(['결과', '앞 기간', '뒤 기간', '계산 방식', '줄어든 양', '기간 비교'], all.map(r => { const s = segOf(r).split(' / '), k = effKind(r); return [r.name, s[0] || '-', s[1] || '-', r.res.net != null ? '옆 Bay 몫 뺌' : 'E-Bay 전체 감소량', netOf(r) != null ? f3(netOf(r)).replace('-', '−') + ' ppb' : '-', k === 'ok' ? '비교 가능' : k === 'tot' ? '참고' : '제외']; }), '');
+    if (bad.length) b += bad.map(k => `<p class="inv-note">${EFF_SAY[k]}</p>`).join('');
+    const same = list.length ? `<button type="button" data-act="eff-same">이 조건으로 기간만 바꾸기</button>` : '';
+    if (E && !D('eff2-edit')) b += said('최종 채택', E.seg + ' → ' + f3(E.net) + ' ppb' + (E.sub ? ' (옆 Bay 몫 뺌)' : ''), 'val') + said('이유', E.why) + ((st.x.eff2hist || []).length ? said('이전 채택', st.x.eff2hist.map(h => h.seg + ' → ' + f3(h.net) + ' ppb (' + h.at + ')').join('\n')) : '') + (list.length > 1 ? '<div class="row"><button type="button" data-act="eff2-edit">채택 바꾸기</button></div>' : '') + `<h4 class="v3-sub">현업 방식</h4>` + ulBox(FLE.reveal('p7').map(esc));
+    else if (list.length < 2) b += `<div class="flp-none">${list.length ? '같은 방식으로 계산한 결과가 하나 있습니다. 비교 기간만 바꾼 결과를 하나 더 적용해 주세요.' : '옆 Bay가 같이 움직인 몫을 뺀 결과를, 기간을 달리해 두 개 적용하면 비교할 수 있습니다.'}${same ? `<div class="row">${same}</div>` : ''}</div>`;
+    else b += `<p>${list.length === 2 ? '같은 방식으로 계산한 두 결과의 차이는 ' : '같은 방식으로 계산한 결과 ' + list.length + '개 가운데 가장 큰 값과 작은 값의 차이는 '}<b>${f3(Math.max.apply(null, nets) - Math.min.apply(null, nets))} ppb</b>입니다. 어떤 기간을 보고에 사용할지 근거와 함께 정해 주세요.</p><div class="flp-form"><label class="f"><b>보고에 사용할 결과</b><select data-d="eff2-pick"><option value="">결과 선택</option>${list.map(r => `<option value="${r.id}"${D('eff2-pick') === r.id ? ' selected' : ''}>${esc(r.name)} · ${esc(segOf(r).replace(' / ', '과 '))} · 옆 Bay 몫 뺌 · ${f3(netOf(r))} ppb</option>`).join('')}</select></label>${fld('eff2-why', '이 기간을 채택하는 이유', '조치 전 추세, 조치일, 공통 설비가 바뀐 날을 놓고 적습니다')}<div class="row"><button type="button" class="primary" data-act="eff2-save">남기기</button>${same}${msgEl('eff2-msg')}</div></div>`;
     root.innerHTML = sec('05', '기간을 바꿔도 같은가', b);
   }
-  function eff2Save() { const r = run(D('eff2-pick')); if (!r) { setMsg('eff2-msg', '채택할 결과를 고르세요.'); return; } if (val('eff2-why').length < 20) { setMsg('eff2-msg', '이유를 20자 이상 적으세요.'); return; } if (st.x.eff2 && st.x.eff2.id !== r.id) (st.x.eff2hist = st.x.eff2hist || []).push(st.x.eff2); st.x.eff2 = { id: r.id, name: r.name, seg: segOf(r), net: netOf(r), sub: r.res.net != null, why: val('eff2-why'), at: now() }; D('eff2-edit', ''); save(); renderEff2(); refreshNav(); }
+  // 요청문을 입력창에 넣어 둔다. 날짜는 직접 고친다
+  function effSame() {
+    const r = effList()[0], i = $('#v3-ag-input'); if (!r || !i) return; toAsk(); sugOpen(false); const s = segOf(r).split(' / ').map(x => x.includes('~') ? x : x + '~' + x);
+    i.value = '조치 전 ' + s[0] + '와 조치 뒤 ' + s[1] + '의 E-Bay와 옆 Bay 평균을 비교하고, 옆 Bay가 같이 움직인 몫을 빼 주세요'; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); i.setSelectionRange(5, 5 + s[0].length); toast('요청문을 입력창에 넣었습니다. 날짜를 바꿔 보내 주세요.');
+  }
+  function eff2Save() {
+    const r = run(D('eff2-pick')), L = effList(); if (!r || !L.some(x => x.id === r.id)) { setMsg('eff2-msg', '보고에 사용할 결과를 고르세요.'); return; } if (L.length < 2) { setMsg('eff2-msg', '기간을 달리한 결과를 두 개 적용한 뒤에 정할 수 있습니다.'); return; }
+    if (val('eff2-why').length < 20) { setMsg('eff2-msg', '이유를 20자 이상 적으세요.'); return; } if (st.x.eff2 && st.x.eff2.id !== r.id) (st.x.eff2hist = st.x.eff2hist || []).push(st.x.eff2);
+    st.x.eff2 = { id: r.id, name: r.name, seg: segOf(r), net: netOf(r), sub: true, why: val('eff2-why'), at: now() }; D('eff2-edit', ''); save(); renderEff2(); refreshNav();
+  }
 
   // STEP 7-6 운영안 인계
   function renderOps() {
@@ -6114,14 +6322,21 @@ window.FLP = (function () {
     let h = `<div class="v3-sec"><h3>01. 사수의 메시지</h3><div class="v3-sec-b"><div class="mentor"><small>기반기술팀 사수</small>해석 잘 받았습니다. 적용하기 전에 하나만 더 봅시다. 생산팀은 거짓 경보 한 건의 부담을 나흘이 아니라 여드레로 봅니다. 경보가 울리면 라인을 세우고 확인해야 하기 때문입니다. ${vs.length > 1 ? '그 무게로 보면 순위가 달라지는지 확인하고, 그래도 같은 설정을 권할지 정해 주세요. 점수 차이와 가장 늦게 발견한 사례를 함께 보고 권고를 정합니다.' : vs.length === 1 && vs[0].valid.w8 != null ? '검증한 후보가 하나입니다. 그 무게로 보면 이 후보의 점수가 ' + vs[0].valid.valid.toFixed(2) + '에서 ' + vs[0].valid.w8.toFixed(2) + (/[036]$/.test(vs[0].valid.w8.toFixed(2)) ? '으로' : '로') + ' 달라집니다. 그래도 적용할지 정해 주세요.' : '그 무게로 본 점수를 확인하고 적용할지 정해 주세요.'} 적용한 뒤 어떤 일이 생기면 되돌릴지도 같이 넘겨 주세요.</div></div></div>`;
     h += sec('02', '무게를 바꿨을 때', tbl(['후보', '검증 점수 (무게 4)', '거짓 경보', '가장 늦은 사례', '검증 점수 (무게 8)'], vs.map((k, i) => ['후보 ' + (p.picks.indexOf(k) + 1) + ' · ' + FLA.KO_P(k.p), k.valid.valid.toFixed(2), k.valid.fals + '건', worst(k), k.valid.w8 != null ? k.valid.w8.toFixed(2) : '-']), '') + '<p class="inv-note">무게 8의 점수는 사수가 같은 검증 자료로 다시 계산한 값입니다. 점수 = 늦은 날의 평균 + 8 × 거짓 경보 수 ÷ 12. 늦은 날의 평균은 누설이 있는 사례 수로, 거짓 경보는 전체 사례 12건으로 나눕니다. 거짓 경보가 한 건 늘면 무게 4에서는 4 ÷ 12, 약 0.33점이, 무게 8에서는 약 0.67점이 더해집니다.</p>');
     h += sec('03', '운영안', O ? fin('인계한 운영안', esc(O.at) + '에 인계했습니다.', [['권고', O.pick], ['이유', O.why], ['적용을 중단할 조건', O.stop], ['다음 담당자에게 넘길 말', O.note]]) + `<div class="flp-reveal"><b>현업에서는</b><ul>${FLE.opsNote().map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
-      : `<div class="flp-form"><label class="f"><b>권고</b><select data-d="ops-pick"><option value="">선택</option>${vs.map(k => `<option${D('ops-pick') === FLA.KO_P(k.p) ? ' selected' : ''}>${esc(FLA.KO_P(k.p))}</option>`).join('')}<option${D('ops-pick') === '적용을 보류하고 추가 검증' ? ' selected' : ''}>적용을 보류하고 추가 검증</option></select></label>` + fld('ops-why', '이유', vs.length > 1 ? '늦은 날과 거짓 경보 가운데 무엇을 앞에 뒀는지, 무게가 바뀌어도 순위가 같은지 적습니다' : '늦은 날과 거짓 경보 가운데 무엇을 앞에 뒀는지, 무게를 바꾼 점수로도 적용할 만한지 적습니다') + fld('ops-stop', '적용을 중단할 조건', '어떤 일이 몇 번 생기면 이전 방식으로 돌아가거나 설정을 다시 볼지 적습니다') + fld('ops-note', '다음 담당자에게 넘길 말', '같은 값을 다시 계산할 수 있게 설정과 계산 조건을 적습니다', 2) + `<div class="row"><button type="button" class="primary" data-act="ops-save">인계하기</button>${msgEl('ops-msg')}</div></div>`);
+      : `<div class="flp-form"><label class="f"><b>권고</b><select data-d="ops-pick"><option value="">선택</option>${vs.map(k => { const v = 'c' + p.picks.indexOf(k); return `<option value="${v}"${D('ops-pick') === v ? ' selected' : ''}>후보 ${p.picks.indexOf(k) + 1} · ${esc(FLA.KO_P(k.p))}</option>`; }).join('')}<option value="hold"${D('ops-pick') === 'hold' ? ' selected' : ''}>적용을 보류하고 추가 검증</option></select>${opsDiff(D('ops-pick'))}</label>` + fld('ops-why', '이유', vs.length > 1 ? '늦은 날과 거짓 경보 가운데 무엇을 앞에 뒀는지, 무게가 바뀌어도 순위가 같은지 적습니다' : '늦은 날과 거짓 경보 가운데 무엇을 앞에 뒀는지, 무게를 바꾼 점수로도 적용할 만한지 적습니다') + fld('ops-stop', '적용을 중단할 조건', '어떤 일이 몇 번 생기면 이전 방식으로 돌아가거나 설정을 다시 볼지 적습니다') + fld('ops-note', '다음 담당자에게 넘길 말', '같은 값을 다시 계산할 수 있게 설정과 계산 조건을 적습니다', 2) + `<div class="row"><button type="button" class="primary" data-act="ops-save">인계하기</button>${msgEl('ops-msg')}</div></div>`);
     root.innerHTML = h;
   }
+  const OPS_HOLD = '적용을 보류하고 추가 검증', opsCand = v => { const m = /^c(\d+)$/.exec(v || ''), k = m && st.p7.picks[+m[1]]; return k && k.valid ? k : null; };
+  const opsDiff = v => { const k = opsCand(v), it = st.p7.interp; return k && it && it.p && FLA.KO_P(k.p) !== FLA.KO_P(it.p) ? `<small class="f-help">7-5에서 해석한 설정과 다릅니다. 이번에 인계할 설정은 ${esc(FLA.KO_P(k.p))}입니다.</small>` : ''; };
+  // 7-6에서 인계한 것. 글로만 남은 이전 기록은 같은 설정이 하나뿐일 때만 되살린다
+  function opsRule() {
+    const O = st.x.ops; if (!O) return null; if (O.type === 'hold' || (!O.type && O.pick === OPS_HOLD)) return { kind: 'hold' }; if (O.type === 'cand' && O.p) return { kind: 'rule', p: O.p };
+    const m = {}; st.p7.picks.filter(k => k.valid && FLA.KO_P(k.p) === O.pick).forEach(k => { m[JSON.stringify(k.p)] = k.p; }); const v = Object.values(m); return v.length === 1 ? { kind: 'rule', p: v[0] } : { kind: 'unknown' };
+  }
   function opsSave() {
-    if (!D('ops-pick')) { setMsg('ops-msg', '권고를 고르세요.'); return; }
+    if (!(D('ops-pick') === 'hold' || opsCand(D('ops-pick')))) { setMsg('ops-msg', '권고를 고르세요.'); return; }
     if (val('ops-why').length < 20) { setMsg('ops-msg', '이유를 20자 이상 적으세요.'); return; }
     if (val('ops-stop').length < 15 || val('ops-note').length < 10) { setMsg('ops-msg', '중단 조건과 넘길 말을 적으세요.'); return; }
-    st.x.ops = { pick: D('ops-pick'), why: val('ops-why'), stop: val('ops-stop'), note: val('ops-note'), at: now() }; save(); renderOps(); refreshNav();
+    const ck = opsCand(D('ops-pick')); st.x.ops = { type: ck ? 'cand' : 'hold', pick: ck ? FLA.KO_P(ck.p) : OPS_HOLD, cand: ck ? st.p7.picks.indexOf(ck) + 1 : null, p: ck ? { med: ck.p.med ? 1 : 0, sub: ck.p.sub ? 1 : 0, N: ck.p.N, th: ck.p.th, M: ck.p.M } : null, valid: ck ? { score: ck.valid.valid, w8: ck.valid.w8 != null ? ck.valid.w8 : null, fals: ck.valid.fals } : null, why: val('ops-why'), stop: val('ops-stop'), note: val('ops-note'), at: now() }; save(); renderOps(); refreshNav();
   }
 
   // STEP 7-1: 내가 낸 점검 요청이 조치로 어떻게 이어졌는지 한 문단으로 잇는다
@@ -6134,14 +6349,20 @@ window.FLP = (function () {
     decorate('s-7-1');
   }
   // 내가 PART 7에서 해석까지 마친 감시 규칙을 이 사건에 대어 본 결과 (인계서를 낸 뒤에만)
-  const soloRuleText = k => { const it = st.p7.interp; if (!it || !it.p) return ''; const r = FLE.soloRule(k, it.p); return '내 감시 규칙(' + FLA.KO_P(it.p) + ')을 이 사건에 대어 보면 ' + (r.fired ? r.day + '에 경보가 울립니다. ' : '경보가 울리지 않습니다. ') + r.note; };
-  const soloRuleHTML = k => { const t = soloRuleText(k); return t ? `<div class="flp-reveal"><b>내 감시 규칙을 이 사건에 대어 보면</b><p>${esc(t)}</p><p class="inv-note">E-Bay 건에서 해석까지 보고한 규칙을, 이 구역의 사건 전 4주(변화가 없던 기간)와 사건 기록에 같은 방식으로 적용한 결과입니다.</p></div>` : ''; };
-  const soloBoth = () => { const it = st.p7.interp; if (!it || !it.p || !st.x.solo.A.back || !st.x.solo.B.back) return ''; const a = FLE.soloRule('A', it.p).fired, b = FLE.soloRule('B', it.p).fired; return ' ' + (a !== b ? '내 감시 규칙은 사건 ' + (a ? 'A' : 'B') + '에서만 울렸습니다. 같은 규칙이 한 사건에서만 울린 이유를 PT에서 설명해 보세요.' : '내 감시 규칙은 두 사건에서 ' + (a ? '모두 울렸습니다' : '모두 울리지 않았습니다') + '. 경보는 같았는데 먼저 확인할 자료가 달라진 이유를 PT에서 설명해 보세요.'); };
+  // 7-6에서 최종으로 인계한 규칙을 이번 사건에 적용한다. 보류, 계산 불가, 경보 없음은 서로 다른 말로 알린다
+  function soloRuleText(k) {
+    const q = opsRule(); if (!q) return ['']; const last = FLE.soloPub(k).days.slice(-1)[0];
+    if (q.kind === 'hold') return ['7-6에서 적용을 보류했습니다. 이번 사건에 적용하기 전에 어떤 자료가 더 필요할까요?']; if (q.kind === 'unknown') return ['인계한 설정을 확인할 수 없어 경보일을 표시하지 않았습니다.'];
+    const r = FLE.soloRule(k, q.p), nm = FLA.KO_P(q.p); if (r.na) return ['인계한 규칙(' + nm + ')에는 일중앙값이 필요합니다. 이번 사건에는 일평균만 있어 같은 설정으로 경보일을 계산할 수 없습니다.'];
+    return ['인계한 규칙(' + nm + ')으로 계산하면 ' + (r.fired ? '기록 기간 중 첫 경보는 ' + r.day + '입니다. ' : last + '까지 경보가 울리지 않습니다. ') + r.note, '기준선 계산에 필요한 이전 28일은 실습용 모의 자료입니다. 실제 경보 이력이 아닙니다.'];
+  }
+  const soloRuleHTML = k => { const t = soloRuleText(k); return t[0] ? `<div class="flp-reveal"><b>인계한 감시 규칙을 이번 사건에 적용해 보면</b><p>${esc(t[0])}</p>${t[1] ? `<p class="inv-note">${esc(t[1])}</p>` : ''}</div>` : ''; };
+  const soloBoth = () => { const it = opsRule(); if (!it || !it.p || !st.x.solo.A.back || !st.x.solo.B.back) return ''; const a = FLE.soloRule('A', it.p).fired, b = FLE.soloRule('B', it.p).fired; return ' ' + (a !== b ? '내 감시 규칙은 사건 ' + (a ? 'A' : 'B') + '에서만 울렸습니다. 같은 규칙이 한 사건에서만 울린 이유를 PT에서 설명해 보세요.' : '내 감시 규칙은 두 사건에서 ' + (a ? '모두 울렸습니다' : '모두 울리지 않았습니다') + '. 경보는 같았는데 먼저 확인할 자료가 달라진 이유를 PT에서 설명해 보세요.'); };
   // ---------- PART 8 개인 실무 프로젝트 ----------
   const p8S = () => st.x.solo[P8K];
   const P8_ASK = { A: 'N-12를 긴급 점검할지', B: 'S-08을 세울지' };
   const p8Line = () => FLE.soloPub(P8K).zone + '의 F 상승 건에서 ' + P8_ASK[P8K] + '와 누구에게 무엇을 먼저 요청할지를, 지난달 E-Bay 사례를 참고해 교대 회의에 제안합니다.';
-  const evText = r => { const t = FLA.tableOf(r); return t.head.join(' | ') + '\n' + t.rows.map(x => x.join(' | ')).join('\n'); };
+  const evText = r => { const t = FLA.tableOf(r); return t.head.join(' | ') + '\n' + t.rows.map(x => x.join(' | ')).join('\n') + (r.tool === 'daycmp' && t.foot ? '\n' + t.foot : ''); };
   const p8Files = () => { const c = FLE.soloPub(P8K); return [['대상 구역 고정 모니터 일평균', c.days[0] + '~' + c.days[c.days.length - 1] + ' · 6일']].concat(c.kinds.map(q => [q[1], '같은 기간'])).concat([['지난달 E-Bay 건 점검 요청서와 결과', '지난달의 비슷한 건 · 당시 담당자 작성']]); };
   const p8Mail = () => { const c = FLE.soloPub(P8K); return ['E-Bay 건의 운영안 잘 받았습니다. 이번에 새로 들어온 건은 분석부터 회의 보고까지 맡아 주세요.', c.from + '에서 올라온 내용입니다. ' + c.brief.slice(0, 2).join(' '), '회의에서는 이런 주장이 나왔습니다. 「' + c.claim + '」 맞는지는 아직 확인하지 못했습니다.', '지난달 E-Bay 건을 정리한 점검 요청서와 결과를 같이 첨부합니다. 이번 건이 같은 원인인지는 직접 판단해 주세요.', '내일 교대 회의에서는 ' + P8_ASK[P8K] + '와, 누구에게 무엇을 먼저 요청할지 의견부터 들려주세요.', '판단에 쓴 수치와 표는 PT에 정리해 주세요. 지금 자료로 말할 수 없는 것이 있다면 무엇을 더 확인해야 하는지도 부탁합니다.']; };
   const mailHTML = (who, sub, ps) => `<div class="mentor"><small>${esc(who)}</small>${ps.map(esc).join('<br>')}</div>`;
@@ -6160,11 +6381,19 @@ window.FLP = (function () {
   }
   function renderAfter8() {
     const a = $('#x-p8-after'), b = $('#x-p8-after2'); if (!a || !b) return; let P = null; try { P = FLP8.state(); } catch (e) { }
+    if (!window.FLP8 && !renderAfter8.w) { renderAfter8.w = 1; window.addEventListener('load', () => render('s-8-4'), { once: true }); }   // 8-4에서 새로 고치면 PT 모듈이 아직 없다
     const R = FLE.soloReveal(P8K);
     if (!a.dataset.w) { a.dataset.w = '1'; document.addEventListener('click', () => { if (curStep() === 's-8-4') setTimeout(renderAfter8, 80); }); }
-    a.innerHTML = P && P.submitted ? sec('01', '제출 뒤 공개된 관측', `<div class="mentor"><small>다음 교대조 · 회의 다음 날 확인된 관측</small>${esc(R.follow)}</div><p class="inv-note">PT를 낼 때는 볼 수 없었던 자료입니다. 제출한 PT는 그대로 남아 있습니다. 이 관측을 보고 유지할 판단과 고칠 판단을 정해 두세요. 리포트를 받은 뒤 PT를 고칠 수 있습니다.</p>`) : '';
-    b.innerHTML = P && P.review && P.seen ? sec('03', '현업 해설', `<div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` + soloRuleHTML(P8K)) : '';
+    // 내용이 바뀔 때만 다시 그린다(누를 때마다 다시 그리면 쓰던 칸에서 커서가 빠진다)
+    const M = st.x.memo8, ed = D('memo8-edit') === '1', sig = [P && P.submitted && P.submitted.at, P && P.review && P.review.at, P && P.seen, M && M.at + M.text, ed, D('memo8-later')].join('|'); if (a.dataset.sig === sig && a.innerHTML + b.innerHTML) return; a.dataset.sig = sig;
+    const memo = M && !ed ? said('내 메모 · ' + esc(M.at), M.text) + '<div class="row"><button type="button" data-act="memo8-open">메모 고치기</button></div>'
+      : D('memo8-later') === '1' && !ed ? '<div class="row"><button type="button" data-act="memo8-open">메모 남기기</button></div>'
+      : `<div class="flp-form"><label class="f"><b>메모 (선택)</b><small class="f-help">새 관측을 보고 처음 판단에서 유지하거나 바꿀 한 가지가 있나요? 근거가 된 수치와 함께 남겨 보세요.</small>${ta('memo8', '', 3)}</label><div class="row"><button type="button" class="primary" data-act="memo8-save">메모 남기기</button><button type="button" data-act="memo8-later">나중에 보기</button>${msgEl('memo8-msg')}</div></div>`;
+    a.innerHTML = P && P.submitted ? sec('01', '제출 뒤 공개된 관측', `<div class="mentor"><small>다음 교대조 · 회의 다음 날 확인된 관측</small>${esc(R.follow)}</div><p class="inv-note">PT를 낼 때는 볼 수 없었던 자료입니다. 제출한 PT는 그대로 남아 있고, 아래 메모는 제출본에 들어가지 않는 개인 기록입니다. 리포트를 받은 뒤 PT를 고칠 수 있습니다.</p>` + memo) : '';
+    const first = P && P.submitted && P.submitted.secs ? P.submitted.secs.s0 : '';
+    b.innerHTML = P && P.review && P.seen ? (M && first ? sec('03', '처음 판단과 새 관측 메모', `<div class="cmp"><div class="cmp-qs"><div class="cmp-q"><div class="cmp-qh"><b>제출할 때의 회의 의견</b></div><p class="req">${br(first)}</p></div><div class="cmp-q ref"><div class="cmp-qh"><b>새 관측을 본 뒤의 메모</b></div><p class="req">${br(M.text)}</p></div></div></div>`) : '') + sec(M && first ? '04' : '03', '현업 해설', `<div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` + soloRuleHTML(P8K)) : '';
   }
+  function memo8Save() { const t = D('memo8').trim(); if (!t) { setMsg('memo8-msg', '남길 내용을 적어 주세요. 지금 적지 않아도 다음으로 갈 수 있습니다.'); return; } st.x.memo8 = { text: t, at: now() }; D('memo8-edit', ''); D('memo8-later', ''); save(); renderAfter8(); refreshNav(); toast('메모를 남겼습니다.'); }
   function p8Start() { const S = p8S(); if (!S.start) S.start = { text: '', at: now() }; save(); refreshNav(); location.hash = 's-8-2'; }
   function p8Ev(id) { const S = p8S(); S.ev = S.ev || []; S.ev = S.ev.includes(id) ? S.ev.filter(x => x !== id) : S.ev.concat([id]); save(); renderWork8(); refreshNav(); toast(S.ev.includes(id) ? 'PT에 담았습니다. 8-3의 「내 실행 기록」에서 볼 수 있습니다.' : 'PT에서 뺐습니다.'); }
   // (이전 구성) 독립 사건 A, B
@@ -6218,7 +6447,7 @@ window.FLP = (function () {
     'req-open': b => { if (b.dataset.k === 'memo' && !candNow().length) { toast('위의 「후보 순위표」를 먼저 확정하세요. 작업 메모는 순위표에 올린 장비만 요청할 수 있습니다.'); const c = $('#inv-pane .cand'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } D('req-open', b.dataset.k); D('req-ids', ''); renderPane(); }, 'req-cancel': () => { D('req-open', ''); renderPane(); }, 'req-send': b => reqSend(b.dataset.k), 'cd-edit': candEdit, 'cd-cancel': () => { D('cd-edit', ''); renderPane(); }, 'cd-save': candSave, 'cd-review': candReviewSend,
     'memo-find': memoFind, 'ms-send': msSend, 'in-send': inSend, 'res-all': () => { D('res-all', D('res-all') === '1' ? '' : '1'); renderPane(); }, 'inv-jump': b => invJump(b.dataset.to), 'req-go': b => reqGo(b.dataset.k), 'ret-go': retGo, 'in-peek': inPeek, 'in-big': inBig, 'in-cite': inCite,
     'p7-open': () => { if (!need('p7-pred', 20)) { $('#p7-msg').textContent = '예측을 20자 이상 적으세요.'; return; } st.p7.predict = { text: D('p7-pred').trim(), at: now() }; save(); renderEff(); syncPanel(); },
-    're-ask': toAsk, 'to-ask': toAsk, 'note-open': openNotes, 'att-raw': rawView, 'in-go': b => inGo(+b.dataset.i), 'in-next': inNext, 'in-res': () => { const n = $('#in-res'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    'mod52': b => { modId = b.dataset.id; toAsk(); sugOpen(false); paintLog(); }, 'mod-off': () => { modId = null; paintMod(); }, 'eff-same': effSame, 'inv-memo': () => { st.view.tab = 'memo'; save(); renderInv(); const n = $('#inv .inv-tabs'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 'memo8-save': memo8Save, 'memo8-later': () => { D('memo8', ''); D('memo8-later', '1'); renderAfter8(); }, 'memo8-open': () => { D('memo8-later', ''); D('memo8-edit', '1'); D('memo8', st.x.memo8 ? st.x.memo8.text : ''); renderAfter8(); }, 're-ask': toAsk, 'to-ask': toAsk, 'note-open': openNotes, 'att-raw': rawView, 'in-go': b => inGo(+b.dataset.i), 'in-next': inNext, 'in-res': () => { const n = $('#in-res'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     'rv-tab': b => { D('rv-tab', b.dataset.i); renderReveal(); }, 'rv-save': () => { const v = D('rv-text').trim() || (st.x.refl6 ? st.x.refl6.text : ''); if (!v) return; st.x.refl6 = { text: v, at: now() }; save(); renderReveal(); toast('돌아보기를 저장했습니다.'); },
     'eff2-edit': () => { D('eff2-edit', '1'); if (st.x.eff2) D('eff2-pick', st.x.eff2.id); renderEff2(); }, 'eff-ack': () => { D('eff-ack', effSig()); save(); effNote(); }, 'eff-cmp': () => { D('eff-cmp', D('eff-cmp') ? '' : '1'); effNote(); },
     'raw-check': rawCheck, 'raw-save': rawSave, 'hyp-save': hypSave, 'ct-save': ctSave, 'ct-edit': () => { D('ct-edit', '1'); renderCounter(); }, 'eff2-save': eff2Save, 'ops-save': opsSave,
@@ -6239,6 +6468,8 @@ window.FLP = (function () {
     });
     document.addEventListener('change', e => {
       const t = e.target; if (!t.dataset) return;
+      if (t.dataset.cd !== undefined) { candPick(+t.dataset.cd, t.value); return; }
+      if (t.dataset.d === 'ops-pick') { D('ops-pick', t.value); save(); renderOps(); const f = $('[data-d="ops-pick"]'); if (f) f.focus(); return; }
       if (t.dataset.d !== undefined && t.tagName === 'SELECT') { D(t.dataset.d, t.value); save(); if (t.dataset.re) renderPane(); }
       if (t.dataset.v) {
         const k = t.dataset.v, v = st.view;
@@ -6308,7 +6539,7 @@ window.FLP = (function () {
       case 's-8-1': return R(x.solo[P8K].start, x.solo[P8K].start ? '분석 시작' : seen ? '열람' : '');
       case 's-8-2': { const S = x.solo[P8K], n = (S.ev || []).length; return n ? R(1, '근거 ' + n + '건 담음') : R(0, S.ap.length ? '분석 중' : ''); }
       case 's-8-3': return P8 && P8.submitted ? R(1, '제출 완료') : R(0, P8 && Object.values(P8.doc || {}).some(d => d && d.text && d.text.trim()) ? '작성 중' : '');
-      case 's-8-4': return P8 && P8.submitted ? R(1, P8.review ? (P8.final && P8.final.exported ? '경험정리 완료' : '리포트 도착') : '모의 검수 대기') : R(0, '');
+      case 's-8-4': return P8 && P8.submitted ? R(1, P8.review ? (P8.final && P8.final.exported ? '경험정리 완료' : P8.seen ? '리포트 확인' : '리포트 도착') : 'PT 제출 완료 · 검수 대기') : R(0, '');
     }
     return R(seen, '');
   }
