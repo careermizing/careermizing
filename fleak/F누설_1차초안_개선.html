@@ -2690,6 +2690,123 @@ body:has(#p8-chat #fla-log) #fla-ctx{display:none!important}
 #v3-toc .v3-ti[data-st="복습"]::after{color:var(--warn)}
 .st details.onb{margin:12px 0}
 html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
+/* ===== PART 8 화면: 가운데 AI 분석, 오른쪽 업무 자료, 그다음 PT ===== */
+html.p8-solo #v3-agent,html.p8-solo #v3-agent-open,html.p8-solo #v3-fabbar,html.p8-solo .v3-sheet-bd{display:none!important}
+@media (min-width:901px){html.p8-solo #v3-app{grid-template-columns:var(--side-w) minmax(0,1fr)}html.p8-solo #v3-app.side-off{grid-template-columns:minmax(0,1fr)}}
+#s-8-1 .p8-go{justify-content:flex-end;margin-top:20px}
+#s-8-1 .p8-info{margin-top:16px}
+html[data-step="s-8-1"] .v3-nav #v3-next{display:none}
+/* 접는 줄 */
+.p8d{margin:0;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-lg);background:var(--bg-base-light)}
+.p8d>summary{display:flex;align-items:center;gap:10px;padding:9px 12px;list-style:none;cursor:pointer;font-size:14px;line-height:22px;font-weight:500;color:var(--fg-neutral-primary)}
+.p8d>summary::-webkit-details-marker{display:none}
+.p8d>summary::before{content:"+";flex:none;width:20px;height:20px;border-radius:50%;background:var(--bg-base-normal);color:var(--fg-neutral-tertiary);text-align:center;line-height:19px;font-weight:600}
+.p8d[open]>summary::before{content:"−"}
+.p8d-b{padding:2px 12px 12px;font-size:14px;line-height:22px}
+.p8d-b p{margin:0 0 8px;max-width:none}.p8d-b>p:last-child{margin-bottom:0}.p8d-b ul{margin:0;padding-left:18px}.p8d-b li{margin:0 0 4px;font-size:15px;line-height:24px}
+.p8d-b .flp-tw{max-height:none;margin:0;overflow:auto;border:1px solid var(--border-neutral-tertiary);border-radius:var(--rounded-md)}
+/* 결과 카드와 PT의 근거 */
+.p8k{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--rounded-full);background:var(--bg-neutral-primary-default);color:var(--fg-neutral-secondary);font-size:12px;line-height:18px;font-weight:500;white-space:nowrap}
+.p8c{gap:12px;padding:14px;border-color:var(--color-blue-600);cursor:auto}
+.p8c-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.p8c-h b,.p8ev-h b{min-width:0;font-size:15px;line-height:22px;font-weight:600;color:var(--fg-neutral-primary);overflow-wrap:anywhere}
+.p8c .fc-act{gap:8px}.p8c .fc-act .xb{height:34px}
+.p8c.pane .p8c-h b{font-size:14px;line-height:20px}
+.p8at{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-neutral-tertiary)}
+.p8at select{height:34px;min-height:0;padding:0 28px 0 10px;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-md);background-color:var(--bg-base-light);font-size:14px;color:var(--fg-neutral-primary)}
+.p8f,.st .v3-body .p8f,.st .p8ev ul.p8f,#flp-file .p8f{margin:0;padding:0 0 0 18px;border:0;border-radius:0;background:none;font-size:14px;line-height:22px;color:var(--fg-neutral-primary)}.p8f li{margin:0 0 2px;font-size:14px;line-height:22px}
+.p8n,.st .p8n{margin:0;max-width:none;font-size:12.5px;line-height:19px;color:var(--fg-neutral-tertiary)}
+.dch{margin:0}.dch figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0;padding:0;font-size:13px;line-height:20px;color:var(--fg-neutral-primary);text-align:left}
+.dch figcaption b{font-weight:600}.dch .lg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:12px;color:var(--fg-neutral-secondary)}.dch .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-left:6px}
+.dch svg{display:block;width:100%;height:auto;overflow:visible}
+.dch text{font-size:12px;fill:var(--fg-neutral-tertiary);font-family:var(--sans)}
+.dch .g{stroke:var(--border-neutral-tertiary);stroke-width:1}.dch .pt{stroke:var(--bg-base-light);stroke-width:2}.dch .el{fill:var(--fg-neutral-secondary)}.dch .na{fill:var(--fg-neutral-secondary)}
+.dch .bd{fill:var(--color-blue-50)}.dch .bt{fill:var(--fg-neutral-secondary)}
+.dch .tp{opacity:0;pointer-events:none}.dch .hv:hover .tp{opacity:1}.dch .ch{stroke:var(--border-neutral-primary);stroke-width:1}.dch .tb{fill:#1f2937}.dch .tp text{fill:#fff}.dch .tp .th{font-weight:600}
+/* 대화 */
+#p8-chips{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+#p8-chips[hidden],#p8-chips:empty,#p8-note[hidden],#p8-chips:has(~#v3-ag-form[hidden]),#v3-ag-form[hidden]~#p8-note{display:none}
+#p8-chips button{height:auto;min-height:30px;padding:4px 12px;border:1px solid var(--border-neutral-secondary);border-radius:16px;background:var(--bg-base-light);color:var(--fg-neutral-primary);font-size:13px;line-height:20px;font-weight:500;text-align:left}
+#p8-chips button:hover{background:var(--bg-base-normal)}
+#p8-note{margin:0;max-width:none;font-size:12px;line-height:18px;color:var(--fg-neutral-tertiary)}
+#v3-agent #p8-chips{padding:8px 16px}#v3-agent #p8-note{padding:0 18px 10px}
+#p8-chat .v3-msg{font-size:15px;line-height:24px}
+#p8-chat .v3-msg.me{max-width:80%}
+#p8-foot{display:none}
+@media (min-width:1024px){
+  html.p8-ctr #v3-main{height:100vh;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-top:0;padding-bottom:0}
+  html.p8-ctr #s-8-2{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:0!important}
+  html.p8-ctr #s-8-2 .st-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  html.p8-ctr #s-8-2 .v3-body{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;margin-top:0}
+  html.p8-ctr #p8-chat{flex:1;min-height:0;margin:0;gap:8px;padding-bottom:16px}
+  html.p8-ctr #p8-chat #fla-log{flex:1;min-height:0;overflow-y:auto;padding:32px 2px 12px}
+  html.p8-ctr #p8-foot{display:flex;flex:none;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border-neutral-tertiary)}
+  #p8-foot .xb{height:40px;padding:0 16px;font-size:15px;font-weight:600}
+  html.p8-ctr:has(.v3-app:not(.agent-off)) .v3-nav{display:none}
+  html.p8-ctr .v3-nav{flex:none;width:100%;margin-top:0;padding-bottom:12px}
+}
+#p8-chat #v3-ag-form{flex-direction:row;align-items:flex-end;min-height:46px}
+#p8-chat #v3-ag-form textarea{flex:1;min-width:0;min-height:26px!important;height:26px;line-height:24px;align-self:center}
+.dch svg{max-width:680px}
+/* 업무 자료 */
+.p8-mat{gap:16px;padding:0 0 16px}
+.p8-mat-c{padding:14px;border-color:var(--border-neutral-secondary);background:var(--bg-base-light);display:flex;flex-direction:column;gap:10px}
+.p8-mat-c.brand{border-color:var(--color-blue-600)}
+.p8-mat-c h4{margin:0;font-size:13px;line-height:20px;font-weight:600;color:var(--fg-neutral-secondary)}
+.p8-mat-c p{font-size:14px;line-height:22px}.p8-mat-c .ln{margin:0;font-size:15px;line-height:24px;font-weight:600;color:var(--fg-neutral-primary)}
+.p8-mat-c .p8n{margin:0;font-size:13px;line-height:20px}
+.p8-mat details{margin:0}
+.p8-file{border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-lg)}
+.p8-file>summary{display:flex;align-items:center;gap:10px;padding:8px;list-style:none;cursor:pointer}
+.p8-file>summary::-webkit-details-marker{display:none}.p8-file>summary:hover{background:var(--bg-base-normal);border-radius:var(--rounded-lg)}
+.p8-file .ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--rounded-md);background:var(--color-blue-50);color:var(--color-blue-600)}
+.p8-file .tx,.p8-evl .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.p8-file .tx b,.p8-evl .tx b{font-size:14px;line-height:20px;font-weight:500;color:var(--fg-neutral-primary)}
+.p8-file .tx small,.p8-evl .tx small{font-size:12px;line-height:17px;color:var(--fg-neutral-tertiary)}
+.p8-file>summary>svg{flex:none;color:var(--fg-neutral-tertiary);transform:rotate(180deg);transition:transform .15s}.p8-file[open]>summary>svg{transform:none}
+.p8-file-b{padding:0 8px 8px;font-size:13px}
+.p8-file-b .flp-tw{max-height:none;margin:0;border:1px solid var(--border-neutral-tertiary);border-radius:var(--rounded-md)}
+.p8-evl{display:flex;align-items:flex-start;gap:8px}.p8-evl .xb{flex:none;height:28px;padding:0 8px;font-size:13px}
+/* PT 작성 */
+#s-8-3 .p8-docwrap{padding:0;background:none}
+#s-8-3 #p8-doc{gap:16px}
+#p8-doc .p8-sec,.p8-prev .p8-sec,#p8-review .p8-prev .p8-sec{padding:20px;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-xl);background:var(--bg-base-light)}
+.p8-prev{display:flex;flex-direction:column;gap:12px}
+#p8-doc .p8-sec .p8-ro,.p8-prev .p8-sec .p8-ro,#p8-review .p8-prev .p8-ro{padding:0;border:0;border-radius:0;background:none;font-size:15px;line-height:26px}
+.p8-prev .p8-sec-h,#p8-review .p8-prev .p8-sec-h{margin-bottom:8px}.p8-prev .p8-sec-h b{font-size:16px;line-height:24px;font-weight:600}
+.p8-evs{display:flex;flex-direction:column;gap:10px;margin:0 0 10px}
+.p8ev{display:flex;flex-direction:column;gap:10px;margin:0;padding:14px;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-lg);background:var(--bg-base-light)}
+.p8-sec.ro .p8ev{margin-bottom:12px}
+.p8ev-h{display:flex;align-items:flex-start;gap:8px}.p8ev-h b{flex:1}.p8ev-a{flex:none;display:flex;gap:2px;margin:-3px -6px 0 0}.p8ev-a .xb{height:28px;padding:0 8px;font-size:13px}
+.p8add{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.p8pick{width:100%;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:var(--rounded-lg);background:var(--bg-base-normal)}
+.p8pick p{margin:0;max-width:none;font-size:13px;line-height:20px;color:var(--fg-neutral-secondary)}
+.p8pick button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;height:auto;min-height:0;padding:8px 10px;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-md);background:var(--bg-base-light);font-size:14px;line-height:20px;text-align:left;color:var(--fg-neutral-primary)}
+.p8pick button em{font-style:normal;font-size:12px;color:var(--fg-neutral-tertiary)}
+#s-8-3 .p8-ivguide:not(.done){display:flex;flex-direction:row;align-items:center;gap:12px 16px;padding:12px 16px;border:0;border-radius:var(--rounded-lg);background:var(--bg-base-normal)}
+#s-8-3 .p8-ivguide:not(.done) p{flex:1;min-width:0;margin:0;max-width:none;font-size:14px;line-height:22px;color:var(--fg-neutral-primary)}
+#s-8-3 .p8-ivguide:not(.done) p b{display:inline;margin-right:8px;font-size:13px;color:var(--fg-neutral-tertiary);font-weight:600}
+.p8-gd{flex:none;display:flex;flex-wrap:wrap;gap:6px}.st .p8-gd button{height:34px;min-height:0;padding:0 12px;font-size:13px}
+.p8-subrow{align-items:center;gap:8px}.p8-subrow .p8-ready{flex:1;min-width:0;font-size:14px;line-height:20px;color:var(--fg-neutral-secondary)}
+.p8-reqline{margin:0 0 14px;padding:12px 14px;border-radius:var(--rounded-lg);background:var(--bg-base-normal)}
+/* 현직자 리포트의 상태 */
+.p8-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:20px 0 0;padding:14px 16px;border:1px solid var(--border-neutral-secondary);border-radius:var(--rounded-xl);font-size:13px;line-height:20px;color:var(--fg-neutral-tertiary)}
+.p8-st b{font-size:15px;font-weight:600;color:var(--fg-neutral-primary)}
+.p8-stk{height:24px;padding:0 10px;display:inline-flex;align-items:center;border-radius:var(--rounded-full);background:var(--bg-neutral-primary-default);color:var(--fg-neutral-secondary);font-weight:500}
+.p8-st.came .p8-stk,.p8-st.read .p8-stk{background:var(--color-blue-50);color:var(--color-blue-600)}.p8-st.done .p8-stk{background:#dcf5e6;color:#14713c}
+.p8-stn{margin:14px 0 0;padding:12px 14px;border-radius:var(--rounded-lg);background:var(--bg-base-normal)}
+.p8-stn p{margin:0 0 10px;padding-bottom:10px;max-width:none;border-bottom:1px dashed var(--border-neutral-secondary);font-size:14px;line-height:22px;color:var(--fg-neutral-secondary)}
+.p8-stn div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--fg-neutral-tertiary)}.st .p8-stn button{height:34px;min-height:0;padding:0 12px;font-size:13px}
+@media (max-width:700px){
+  #p8-doc .p8-sec,.p8-prev .p8-sec,#p8-review .p8-prev .p8-sec{padding:14px}
+  .p8ev{padding:10px}
+  #s-8-3 .p8-ivguide:not(.done){flex-direction:column;align-items:stretch}
+  .p8-subrow .p8-ready{flex-basis:100%}
+}
+@container (max-width:460px){.p8ev-h{flex-wrap:wrap}.p8ev-h b{order:3;flex:1 1 100%}.p8ev-h .p8ev-a{margin-left:auto}}
+.p8ev{container-type:inline-size}
+.p8-reqline{max-width:none!important}
+.p8c .fc-act .fc-apply:not(:disabled):hover{background:var(--bg-brand-primary-interactive)!important;color:#fff!important}
 .st .res-per button{margin-left:8px}
 #v3-toc .v3-ti[data-st]:not([data-st=""]){flex-wrap:wrap;height:auto;min-height:36px;row-gap:0;padding-top:6px;padding-bottom:6px}
 #v3-toc .v3-ti[data-st]:not([data-st=""])::after{content:attr(data-st);flex-basis:100%;padding-left:calc(2.4em + var(--gap-100,8px));font-size:11.5px;line-height:1.35;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3797,7 +3914,7 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 </section>
 
 <section class="st" id="s-8-2" data-part="8" data-prac="a" data-title="분석" data-goal="받은 자료를 AI와 함께 분석하고, PT에 담을 근거를 고릅니다." data-need="q">
-<div class="v3-body"><div id="x-p8-top"></div><div id="p8-chat" class="p8-chat"></div><div id="x-p8-work"></div></div>
+<div class="v3-body"><div id="p8-chat" class="p8-chat"></div></div>
 </section>
 
 <section class="st" id="s-8-3" data-part="8" data-prac="pt" data-need="q" data-title="PT 작성과 제출" data-goal="회의에서 요청할 결정과 그 근거를 여섯 항목의 PT로 정리해 현직자에게 제출합니다.">
@@ -3813,6 +3930,7 @@ html[data-step="s-6-4"][data-inform="1"] .v3-nav{display:none}
 <section class="st" id="s-8-4" data-part="8" data-prac="pt" data-need="q" data-title="현직자 리포트" data-goal="제출 뒤에 공개되는 관측과 현직자의 서면 피드백을 확인하고, PT를 고쳐 경험정리로 가져갑니다.">
 <div class="v3-body">
 <div id="p8-exbar-3"></div>
+<div id="p8-stat"></div>
 <div id="x-p8-after"></div>
 <div id="p8-review"></div>
 <div id="x-p8-after2"></div>
@@ -4694,6 +4812,10 @@ var FLT = (function () {
     for (h = inp.h0; h < inp.h1; h++) if (y[h] != null) { k = (xa[h] >= inp.min ? 1 : 0) + (xb[h] >= inp.min ? 2 : 0); g[k].push(y[h]); }
     return { rows: g.map(function (a, i) { return { name: nm[i], n: a.length, y: a.length ? r3(mean(a)) : null }; }) };
   }
+  // 받은 기록을 고른 날짜만 나란히. 평균을 내지 않고, 글자로 된 이력은 원문 그대로 둔다
+  function daytab(inp) {
+    return { rows: inp.idx.map(function (i) { return { date: inp.days[i], v: inp.names.map(function (k) { return inp.series[k][i]; }) }; }) };
+  }
   // 날짜별 기록 여러 줄: 두 기간의 평균과 차이
   function daycmp(inp) {
     var rows = [], k, v, a, b, cut = function (x, s) { return x.slice(s[0], s[1] + 1).filter(function (q) { return q != null; }); };
@@ -4802,7 +4924,7 @@ var FLT = (function () {
     return { count: n, top: all.slice(0, inp.top || 10) };
   }
 
-  var TOOLS = { daily: daily, ew: ew, corr: corr, stopcmp: stopcmp, solo: solo, daycmp: daycmp, timediff: timediff, segmean: segmean, rule_now: ruleNow, rule_score: ruleScore, rule_search: ruleSearch };
+  var TOOLS = { daily: daily, ew: ew, corr: corr, stopcmp: stopcmp, solo: solo, daycmp: daycmp, daytab: daytab, timediff: timediff, segmean: segmean, rule_now: ruleNow, rule_score: ruleScore, rule_search: ruleSearch };
   return { TOOLS: TOOLS, mean: mean, median: median, baseline: baseline, resid: resid, runMinutes: runMinutes, alarms: alarms, nowAlarms: nowAlarms, score: score, STD: STD, dayStr: dayStr, minStr: minStr, minOf: minOf, r3: r3 };
 })();
 function analyze(input) {
@@ -4903,6 +5025,10 @@ var FLT = (function () {
     for (h = inp.h0; h < inp.h1; h++) if (y[h] != null) { k = (xa[h] >= inp.min ? 1 : 0) + (xb[h] >= inp.min ? 2 : 0); g[k].push(y[h]); }
     return { rows: g.map(function (a, i) { return { name: nm[i], n: a.length, y: a.length ? r3(mean(a)) : null }; }) };
   }
+  // 받은 기록을 고른 날짜만 나란히. 평균을 내지 않고, 글자로 된 이력은 원문 그대로 둔다
+  function daytab(inp) {
+    return { rows: inp.idx.map(function (i) { return { date: inp.days[i], v: inp.names.map(function (k) { return inp.series[k][i]; }) }; }) };
+  }
   // 날짜별 기록 여러 줄: 두 기간의 평균과 차이
   function daycmp(inp) {
     var rows = [], k, v, a, b, cut = function (x, s) { return x.slice(s[0], s[1] + 1).filter(function (q) { return q != null; }); };
@@ -5011,7 +5137,7 @@ var FLT = (function () {
     return { count: n, top: all.slice(0, inp.top || 10) };
   }
 
-  var TOOLS = { daily: daily, ew: ew, corr: corr, stopcmp: stopcmp, solo: solo, daycmp: daycmp, timediff: timediff, segmean: segmean, rule_now: ruleNow, rule_score: ruleScore, rule_search: ruleSearch };
+  var TOOLS = { daily: daily, ew: ew, corr: corr, stopcmp: stopcmp, solo: solo, daycmp: daycmp, daytab: daytab, timediff: timediff, segmean: segmean, rule_now: ruleNow, rule_score: ruleScore, rule_search: ruleSearch };
   return { TOOLS: TOOLS, mean: mean, median: median, baseline: baseline, resid: resid, runMinutes: runMinutes, alarms: alarms, nowAlarms: nowAlarms, score: score, STD: STD, dayStr: dayStr, minStr: minStr, minOf: minOf, r3: r3 };
 })();
 function analyze(input) {
@@ -5156,7 +5282,7 @@ window.FLE = (function () {
     const v = rawDay(d).filter(x => x != null), m = v.reduce((s, x) => s + x, 0) / v.length;
     return { n: n === v.length, mean: Math.abs(mean - m) <= 0.0015, gap: v.length < 24 };
   }
-  // ---- 독립 사건 (데모: 날짜별 기록 여섯 날. 서비스에서는 사건 생성기가 만든다) ----
+  // ---- 개인 실무 과제의 기록 (데모: 날짜별 기록 여섯 날. 서비스에서는 사건 생성기가 만든다) ----
   const SOLO = {
     A: { code: 'B-17', zone: '북측 2구역', from: '설비기술팀 야간조', title: '북측 2구역 F 농도 상승 건',
       brief: ['지난달 사건과 다른 구역입니다.', 'N-12 정비 직후부터 구역 농도가 뛰었습니다. 장비팀은 N-12를 긴급 점검할지 묻고 있습니다.', '다음 교대 회의까지 확인 업무 한 가지만 먼저 요청할 수 있습니다. 무엇을 누구에게 요청할지 정해 인계해 주세요.'],
@@ -5174,7 +5300,7 @@ window.FLE = (function () {
   const soloPub = k => { const c = SOLO[k]; return { code: c.code, zone: c.zone, from: c.from, title: c.title, brief: c.brief, claim: c.claim, days: c.days, y: c.y, kinds: Object.keys(c.kinds).map(x => [x, c.kinds[x][0]]) }; };
   const soloGive = (k, kind) => SOLO[k].kinds[kind];
   const soloReveal = k => ({ follow: SOLO[k].follow, review: SOLO[k].review });
-  // 감시 규칙을 독립 사건에 적용: 사건 전 4주(변화가 없던 기간)를 앞에 붙여 E-Bay와 같은 방식으로 계산한다. 인계서를 낸 뒤에만 화면에 쓴다.
+  // 감시 규칙을 개인 실무 과제에 적용: 사건 전 4주(변화가 없던 기간)를 앞에 붙여 E-Bay와 같은 방식으로 계산한다. PT를 낸 뒤에만 화면에 쓴다.
   function soloRule(k, p) {
     if (p.med) return { na: true };   // 사건 기록에는 일평균만 있다. 일중앙값을 일평균으로 대신하지 않는다
     const c = SOLO[k], y = c.y, w = c.kinds.peer[1], PRE = 28, by = (y[0] + y[1] + y[2]) / 3, bw = (w[0] + w[1] + w[2]) / 3, wig = (i, f) => Math.round(Math.sin(i * f) * 6) / 1000;
@@ -5284,7 +5410,7 @@ function runInSandbox(code, input, ms) {
   const numsNear = (s, re) => { const m = re.exec(s); return m ? m.slice(1).filter(x => x !== undefined).map(Number) : null; };
 
   // ---------- 요청 읽기: 규칙 기반 (Claude가 없을 때) ----------
-  const STEP_TOOLS = { 's-5-2': ['daily'], 's-6-2': ['corr', 'timediff', 'ew', 'stopcmp', 'solo'], 's-7-2': ['segmean', 'ew', 'corr', 'stopcmp', 'timediff'], 's-8-2': ['daycmp'], 's-8-3': ['daycmp'], 's-7-4': ['rule_now'], 's-7-5': ['rule_search', 'rule_score', 'rule_now'] };
+  const STEP_TOOLS = { 's-5-2': ['daily'], 's-6-2': ['corr', 'timediff', 'ew', 'stopcmp', 'solo'], 's-7-2': ['segmean', 'ew', 'corr', 'stopcmp', 'timediff'], 's-8-2': ['daytab', 'daycmp'], 's-8-3': ['daytab', 'daycmp'], 's-7-4': ['rule_now'], 's-7-5': ['rule_search', 'rule_score', 'rule_now'] };
   function refuseKind(t) {
     if (/(요청서|사유|근거|해석|보고|답안|이유|예측)[^.?!]{0,14}(써|작성|만들어|대신|채워)/.test(t) || /대신\s*(써|작성|정해)/.test(t)) return 'write';
     if (/(맞|틀렸|괜찮|타당)[^.?!]{0,6}(나요|습니까|는지|을까|죠|지\?|인가)/.test(t) || /반론|평가해|검토해|피드백/.test(t)) return 'judge';
@@ -5292,10 +5418,12 @@ function runInSandbox(code, input, ms) {
     return null;
   }
   // 개인 실무 프로젝트의 대화: 접근 방법, 반론, 의견. 사건의 답은 담지 않는다
+  let dEx = ['12/3~12/5', '12/3과 12/6', '12/2~12/4와 12/5~12/7'];   // 예시의 날짜는 받은 기록의 날짜로 바꾼다
   function p8Chat(t) {
+    if (/(어떤|무슨)\s*(계산|분석)|(할|해 주실) 수 있(나|는|어)/.test(t)) return '받은 기록으로 네 가지를 해 드릴 수 있습니다.\n\n1. 날짜별 기록을 나란히 놓기. 예: 「12/3~12/5 고정 모니터와 독립 계측을 날짜별로」\n2. 두 날짜 비교. 예: 「가동률 12/3과 12/6 비교」\n3. 두 기간의 평균 비교. 예: 「가동률 12/2~12/4와 12/5~12/7 평균 비교」\n4. 글로 적힌 이력을 원문 그대로 보기\n\n접근 방법이나 반론을 물어보셔도 됩니다.'.replace(/12\/3~12\/5/g, dEx[0]).replace('12/3과 12/6', dEx[1]).replace('12/2~12/4와 12/5~12/7', dEx[2]);
     if (/계산|평균|비교해|구해|표로|차이를/.test(t) && !/어떻게|어디서|의견|반론|생각|엔지니어라면/.test(t)) return '';
-    if (/어디서|무엇부터|뭐부터|어떻게 (시작|접근|보면)|접근|순서/.test(t)) return '접근 방법을 제안드립니다. 먼저 달라진 값이 무엇이고 언제부터인지 표에서 확인합니다. 다음으로 세 가지를 가릅니다. 다른 구역도 같이 움직였는지, 같은 위치의 다른 측정도 같이 움직였는지, 의심받는 장비가 쉬는 날에도 높았는지입니다. 각각 어느 첨부 자료로 가를 수 있는지 정한 뒤 계산을 요청해 주세요. 어느 것부터 볼지는 직접 정하시면 됩니다.';
-    if (/반론|반박|놓친|빠뜨|약한|허점|맞(을까|나요|는지)|타당/.test(t)) return '세우신 가설에 반론을 드립니다. 두 값이 같은 날 올랐다는 것만으로는 한쪽이 다른 쪽의 원인이라고 말하기 어렵습니다. 그 가설이 맞다면 첨부 자료의 다른 줄에서도 함께 보여야 할 변화가 있습니다. 그 변화가 실제로 있는지, 가설과 맞지 않는 줄은 없는지 확인해 보세요. 가설과 맞지 않는 줄을 PT의 확인 방법에 적어 두면 판단의 한계가 드러납니다.';
+    if (/어디서|무엇부터|뭐부터|어떻게 (시작|접근|보면|확인|가려|알 수)|접근|순서/.test(t)) return '접근 방법을 제안드립니다. 먼저 달라진 값이 무엇이고 언제부터인지 표에서 확인합니다. 다음으로 세 가지를 가릅니다. 다른 구역도 같이 움직였는지, 같은 위치의 다른 측정도 같이 움직였는지, 의심받는 장비가 쉬는 날에도 높았는지입니다. 각각 어느 첨부 자료로 가를 수 있는지 정한 뒤 계산을 요청해 주세요. 어느 것부터 볼지는 직접 정하시면 됩니다.';
+    if (/반론|반박|놓친|빠뜨|약한|허점|맞(을까|나요|는지)|타당|말할 수 없/.test(t)) return '세우신 가설에 반론을 드립니다. 두 값이 같은 날 올랐다는 것만으로는 한쪽이 다른 쪽의 원인이라고 말하기 어렵습니다. 그 가설이 맞다면 첨부 자료의 다른 줄에서도 함께 보여야 할 변화가 있습니다. 그 변화가 실제로 있는지, 가설과 맞지 않는 줄은 없는지 확인해 보세요. 가설과 맞지 않는 줄을 PT의 확인 방법에 적어 두면 판단의 한계가 드러납니다.';
     if (/의견|생각|엔지니어라면|너라면|어떻게 (할|하겠)|추천|권고|조치/.test(t)) return '요청하셔서 제 의견을 말씀드립니다. 저라면 장비를 세우는 결정을 내리기 전에, 비용이 작고 결과가 빨리 나오는 확인부터 요청하겠습니다. 장비를 세우는 것은 되돌리기 어렵고, 확인 요청은 하루 안에 답을 받을 수 있기 때문입니다. 다만 어느 확인이 먼저인지는 첨부 자료에서 무엇이 설명되지 않는지에 달려 있습니다. 이 의견을 받아들일지는 직접 검토해서 정해 주세요.';
     if (/보고서|E-?Bay|지난달|이전 사례/.test(t)) return '지난달 E-Bay 건은 가스 라인 작업 뒤 누설 점검을 미룬 장비에서 실제로 가스가 샌 사례였습니다. 당시에는 옆 구역과의 차이, 가동과의 대조, 현장 측정이 모두 같은 장비를 가리켰습니다. 이번 건에서도 같은 종류의 근거가 모두 갖춰지는지 하나씩 대조해 보세요. 사례가 비슷해 보이는 것과 원인이 같은 것은 다릅니다.';
     return '';
@@ -5310,6 +5438,26 @@ function runInSandbox(code, input, ms) {
     const half = /앞\s*3\s*일[^.]{0,8}뒤\s*3\s*일/.test(t);
     return { keys, all, periods: ps, half };
   }
+  // 날짜별로 나란히 볼 것인가, 두 기간을 비교할 것인가. 규칙으로 읽을 때와 Claude가 읽을 때가 같은 기준을 쓴다
+  function dayKind(t) {
+    const u = String(t).replace(/일\s?평균/g, ' '), k = dayParse(t);
+    if (/날짜별|일자별|일별|날짜\s*순|추이|그래프|나란히/.test(u) && !/평균|구간|반론|의견/.test(u)) return 'daytab';
+    if ((k.keys.length || k.all) && /보여|알려|확인|정리|원문/.test(u) && !/평균|비교|차이|변화|얼마나|기간|계산|어떻게|왜|의견|반론|생각|원인/.test(u)) return 'daytab';
+    return null;
+  }
+  // 날짜별 기록: 대상과 날짜만 확정한다. 두 번째 기간은 묻지 않는다
+  function tabPlan(p, so) {
+    const n = so.days.length, norm = d => { const m = /(\d{1,2})\s*\/\s*(\d{1,2})/.exec(String(d)); return m ? +m[1] + '/' + +m[2] : ''; }, ix = d => so.days.findIndex(x => norm(x) === norm(d)), pick = p.all ? so.recs : so.recs.filter(r => p.keys.includes(r.key));
+    if (!pick.length) return { say: '어느 기록을 날짜별로 볼까요? 받은 기록은 ' + so.recs.map(r => r.name).join(', ') + '입니다.', opts: [{ label: '모두 보기', send: '받은 기록을 모두 날짜별로 보여 주세요' }] };
+    const q = p.periods.map(x => [ix(x[0]), ix(x[1])]), idx = [];
+    if (q.some(x => x[0] < 0 || x[1] < 0)) return { say: '받은 기록에 없는 날짜가 있습니다. 기록의 날짜는 ' + so.days[0] + '~' + so.days[n - 1] + '입니다. 날짜를 고쳐 다시 요청해 주세요.' };
+    if (q.some(x => x[1] < x[0])) return { say: '시작 날짜가 끝 날짜보다 늦은 기간이 있습니다. 날짜를 고쳐 다시 요청해 주세요.' };
+    for (let i = 0; i < n; i++) if (!q.length || q.some(x => i >= x[0] && i <= x[1])) idx.push(i);
+    const miss = []; pick.forEach(r => { if (r.num) { const m = idx.filter(i => r.vals[i] == null); if (m.length) miss.push(m.map(i => so.days[i]).join(', ') + '의 ' + r.name + '은 ' + r.raw[m[0]] + '(으)로 값이 없습니다.'); } });
+    return { ok: true, recs: pick, idx, pt: q.length ? q.map(x => so.days[x[0]] + (x[1] > x[0] ? '~' + so.days[x[1]] : '')).join(', ') : so.days[0] + '~' + so.days[n - 1], whole: !q.length, skip: miss.map(x => x.replace('정비(으)로', '정비로')) };
+  }
+  // 그래프에 쓸 원래 값. 결과와 함께 저장해 나중에 자료가 바뀌어도 그때 본 그림이 남는다
+  const chOf = (so, recs, idx, a, b) => ({ days: so.days, idx, a: a || null, b: b || null, recs: recs.map(r => ({ key: r.key, name: r.name, unit: r.unit, num: r.num, vals: r.vals, raw: r.raw })) });
   // 두 기간과 대상을 실제로 계산할 입력으로 확정한다. 확정할 수 없으면 결과를 만들지 않고 되묻는다
   function dayPlan(p, so) {
     const n = so.days.length, norm = d => { const m = /(\d{1,2})\s*\/\s*(\d{1,2})/.exec(String(d)); return m ? +m[1] + '/' + +m[2] : ''; }, ix = d => so.days.findIndex(x => norm(x) === norm(d)), sp = q => so.days[q[0]] + (q[1] > q[0] ? '~' + so.days[q[1]] : '');
@@ -5322,7 +5470,8 @@ function runInSandbox(code, input, ms) {
     if (!P.length) return pk('어느 두 기간을 비교할까요? 날짜를 두 개 고르면 두 날의 값을 비교합니다.');
     const q = P.map(x => [ix(x[0]), ix(x[1])]); if (q.some(x => x[0] < 0 || x[1] < 0)) return pk('받은 기록에 없는 날짜가 있습니다. 기록의 날짜는 ' + so.days[0] + '~' + so.days[n - 1] + '입니다. 다시 골라 주세요.');
     if (q.some(x => x[1] < x[0])) return pk('시작 날짜가 끝 날짜보다 늦은 기간이 있습니다. 다시 골라 주세요.');
-    if (q.length === 1) return pk(sp(q[0]) + '과 비교할 기간을 하나 더 정해 주세요.', q[0]);
+    const tabOpt = (o, r) => Object.assign(o, { opts: [{ label: '날짜별로 나란히 보기', send: names.join(', ') + (r ? ' ' + r : '') + ' 날짜별로 보여 주세요' }] });
+    if (q.length === 1) return tabOpt(pk(sp(q[0]) + '과 비교할 기간을 하나 더 정해 주세요.', q[0]), sp(q[0]));
     if (q.length > 2) return pk('기간이 ' + q.length + '개 적혀 있습니다. 비교할 두 기간을 골라 주세요.');
     const [a, b] = q, both = []; for (let i = Math.max(a[0], b[0]); i <= Math.min(a[1], b[1]); i++) both.push(so.days[i]);
     if (both.length) return pk(both.join(', ') + '이 두 기간에 모두 들어 있습니다. 겹치지 않게 다시 선택해 주세요.');
@@ -5376,7 +5525,7 @@ function runInSandbox(code, input, ms) {
     return { p: q, src, now };
   }
   function mockParse(t, step) {
-    if (step === 's-8-2' || step === 's-8-3') { if (!/비교|평균/.test(t) && /이력|유효\s*시간/.test(t) && /보여|날짜별|확인|알려/.test(t)) return { kind: 'chat', say: '', hist: true }; const c8 = p8Chat(t); if (c8) return { kind: 'chat', say: c8 }; }
+    if (step === 's-8-2' || step === 's-8-3') { if (dayKind(t)) return { kind: 'run', tool: 'daytab', p: {} }; const c8 = p8Chat(t); if (c8) return { kind: 'chat', say: c8 }; }
     const rk = refuseKind(t); if (rk) return { kind: 'refuse', why: rk };
     const allow = STEP_TOOLS[step] || [], has = k => allow.includes(k);
     let tool = null;
@@ -5465,12 +5614,13 @@ function runInSandbox(code, input, ms) {
     stopcmp: 'ids, all, off, from, to, whole, y',
     solo: 'ids(장비 두 대), off, from, to, whole, y, recs, gas, allRun (corr와 같은 뜻)',
     daycmp: 'targets(비교할 기록 이름 배열, 받은 자료의 이름 그대로), periods([["M/D","M/D"],["M/D","M/D"]] 비교할 두 기간. 하루면 시작과 끝이 같다). 적지 않은 것은 넣지 않는다',
+    daytab: 'targets(볼 기록 이름 배열. 받은 기록 전부면 넣지 않는다), periods([["M/D","M/D"]] 볼 날짜 범위). 날짜별로 나란히 보거나 이력을 원문으로 볼 때 쓴다. 두 번째 기간은 필요 없다',
     segmean: 'segs([["M/D","M/D"],["M/D","M/D"]] 비교할 기간 한 개나 두 개), w(true: 옆 Bay도 같이), sub(true: 옆 Bay가 내려간 몫을 빼 달라고 적음)',
     rule_now: 'limit(기준값 ppb 하나만 볼 때) | 기준값을 바꿔 가며 볼 때: lo, hi(수강생이 적은 범위의 최소와 최대 ppb), step(수강생이 적은 간격 ppb), sweep(true: 범위나 간격을 다 적지 않고 여러 기준값을 보라고 함). 적지 않은 값은 넣지 않는다',
     rule_score: 'med(0 일평균 | 1 일중앙값), sub(0 옆 Bay 안 뺌 | 1 뺌), N, th(문턱), M',
     rule_search: 'full(true: 문서의 범위 전부), med(배열), sub(배열), N([최소,최대] 또는 [값]), th([최소,최대]), M([최소,최대]), top(보여 줄 개수)',
   };
-  const TOOL_KO = { daily: '날짜별 요약표', ew: 'E-Bay와 옆 Bay의 일평균과 차이', timediff: '가동 로그와 작업 메모의 정비 시각 비교', corr: '장비별 가동과 F의 상관', stopcmp: '장비가 서 있던 시간과 그 밖의 시간의 F 비교', solo: '두 장비 가운데 한 대만 Run인 시간과 둘 다 Run인 시간의 F 비교', daycmp: '받은 날짜별 기록의 두 기간 평균과 차이', segmean: '구간 평균 비교', rule_now: '지금 방식(일평균이 기준값을 넘으면 경보)의 점수, 기준값을 바꿔 가며 본 점수', rule_score: '감시 규칙 설정 하나의 학습 점수', rule_search: '감시 규칙 설정을 바꿔 가며 학습 점수가 낮은 순으로 찾기' };
+  const TOOL_KO = { daily: '날짜별 요약표', ew: 'E-Bay와 옆 Bay의 일평균과 차이', timediff: '가동 로그와 작업 메모의 정비 시각 비교', corr: '장비별 가동과 F의 상관', stopcmp: '장비가 서 있던 시간과 그 밖의 시간의 F 비교', solo: '두 장비 가운데 한 대만 Run인 시간과 둘 다 Run인 시간의 F 비교', daycmp: '받은 날짜별 기록의 두 기간 평균과 차이', daytab: '받은 기록을 날짜별로 나란히 보기', segmean: '구간 평균 비교', rule_now: '지금 방식(일평균이 기준값을 넘으면 경보)의 점수, 기준값을 바꿔 가며 본 점수', rule_score: '감시 규칙 설정 하나의 학습 점수', rule_search: '감시 규칙 설정을 바꿔 가며 학습 점수가 낮은 순으로 찾기' };
   function livePrompt(text, step, have) {
     const allow = STEP_TOOLS[step] || [];
     return '너는 반도체 Fab 기반기술팀 신입 엔지니어(수강생)의 분석 요청문을 읽고, 준비된 분석 도구의 조건으로 옮기는 일만 한다. 아래 형식의 JSON 객체 하나만 출력한다. 설명, 머리말, 코드블록 표시는 쓰지 않는다.\n'
@@ -5514,6 +5664,7 @@ function runInSandbox(code, input, ms) {
         const r = await sample(livePrompt(text, step, have), { model: AI_MODEL, modelTier: 'default', cache: false, signal });
         const s = String((r && r.text) || ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
         const o = a >= 0 && b > a ? normLive(JSON.parse(s.slice(a, b + 1)), step) : null;
+        if (o && o.kind === 'refuse' && /^s-8-[23]$/.test(step)) { const c = p8Chat(text); if (c) return { kind: 'chat', say: c, by: 'rule' }; }
         if (o) return Object.assign(o, { by: 'claude' });
       } catch (e) { if (e && LIVE_OFF.includes(e.code)) aiOff = true; if (e && e.name === 'AbortError') throw e; }
     }
@@ -5589,12 +5740,19 @@ function runInSandbox(code, input, ms) {
       C('짝짓는 법', '같은 정비의 시작은 시작끼리, 종료는 종료끼리', 'ai');
       return { input: { tool, t0: FLE.t0, sets: sets.map(s => ({ id: s.id, log: s.log, memo: s.memo })) }, cond, file: '시각비교' };
     }
+    if (tool === 'daytab') {
+      const so = mat.solo; if (!so) return NOTE.say('이 사건에서 받은 기록이 없습니다.');
+      const q = tabPlan(p, so); if (!q.ok) return q;
+      C('날짜', q.pt + (q.whole ? ' (받은 기록 전체)' : ''), q.whole ? 'ai' : 'me'); C('대상 기록', q.recs.map(r => r.name).join(', '), 'me'); if (q.skip.length) C('값이 없는 날', q.skip.join(' '), 'fix'); C('계산 방법', '계산하지 않고 받은 기록의 값을 날짜별로 옮김', 'fix');
+      const series = {}, unit = {}; q.recs.forEach(r => { series[r.name] = r.raw; unit[r.name] = r.unit; });
+      return { input: { tool, names: q.recs.map(r => r.name), days: so.days, idx: q.idx, series }, cond, file: '날짜별기록', meta: { v: 1, pt: q.pt, keys: q.recs.map(r => r.key).join(), names: q.recs.map(r => r.name), unit, skip: q.skip, ch: chOf(so, q.recs, q.idx) } };
+    }
     if (tool === 'daycmp') {
       const so = mat.solo; if (!so) return NOTE.say('이 사건에서 받은 기록이 없습니다.');
       const q = dayPlan(p, so); if (!q.ok) return q;
       C('앞 기간', q.pa, 'me'); C('뒤 기간', q.pb, 'me'); C('대상 기록', q.recs.map(r => r.name).join(', '), 'me'); if (q.skip.length) C('제외한 날', q.skip.join(' '), 'fix'); C('계산 방법', '일별 값의 단순 평균. 차이는 반올림 전 평균으로 뒤 기간 − 앞 기간', 'fix');
       const series = {}, unit = {}; q.recs.forEach(r => { series[r.name] = r.vals; unit[r.name] = r.unit; });
-      return { input: { tool, series, a: q.a, b: q.b }, cond, file: '기간비교', meta: { v: 2, pa: q.pa, pb: q.pb, keys: q.recs.map(r => r.key).join(), names: q.recs.map(r => r.name), unit, skip: q.skip } };
+      return { input: { tool, series, a: q.a, b: q.b }, cond, file: '기간비교', meta: { v: 2, pa: q.pa, pb: q.pb, keys: q.recs.map(r => r.key).join(), names: q.recs.map(r => r.name), unit, skip: q.skip, ch: chOf(so, q.recs, so.days.map((_, i) => i), q.a, q.b) } };
     }
     if (tool === 'solo') {
       const logs = pickLogs(); if (logs.say) return logs;
@@ -5658,7 +5816,7 @@ function runInSandbox(code, input, ms) {
   const jo = (w, a, b) => { const c = String(w).slice(-1), n = '0136780'.includes(c), k = c.charCodeAt(0); return w + (/\d/.test(c) ? (n ? a : b) : k >= 44032 && k <= 55203 ? ((k - 44032) % 28 ? a : b) : b); };
   const dayCells = (x, u) => { const d = u === '%' ? 2 : u === 'ppb' ? 3 : 2, sp = u === '%' ? '' : ' ', f = v => v == null ? '자료 없음' : v.toFixed(d) + (u ? sp + u : ''); return [x.name, f(x.a), f(x.b), x.diff == null ? '비교 불가' : (x.diff > 0 ? '+' : x.diff < 0 ? '−' : '') + Math.abs(x.diff).toFixed(d) + (u === '%' ? '%p' : u ? sp + u : '')]; };
   // 두 기간 비교의 핵심 한 줄: 무엇을 어느 기간끼리 비교했고 얼마인지
-  const dayHead = run => { const M = run.meta; if (run.tool !== 'daycmp') return null; if (!M || !M.unit) return { old: true }; return { title: M.names.join(', ') + ' · ' + M.pa + '과 ' + M.pb + ' 비교', lines: run.res.rows.map(x => { const c = dayCells(x, M.unit[x.name]); return (run.res.rows.length > 1 ? c[0] + ': ' : '') + c[1] + ' → ' + c[2] + ' · ' + c[3]; }), skip: M.skip }; };
+  const dayHead = run => { const M = run.meta; if (run.tool === 'daytab') return { title: M.names.join(', ') + ' · ' + M.pt + ' 날짜별 기록', lines: [], skip: M.skip }; if (run.tool !== 'daycmp') return null; if (!M || !M.unit) return { old: true }; return { title: M.names.join(', ') + ' · ' + M.pa + '과 ' + M.pb + ' 비교', lines: run.res.rows.map(x => { const c = dayCells(x, M.unit[x.name]); return (run.res.rows.length > 1 ? c[0] + ': ' : '') + c[1] + ' → ' + c[2] + ' · ' + c[3]; }), skip: M.skip }; };
   function tableOf(run) {
     const r = run.res, t = run.tool;
     if (t === 'daily') { const c = Object.keys(r.rows[0]).filter(k => k !== 'd' && k !== 'date'), KO = { mean: '일평균', median: '일중앙값', n: '쓴 값 수', resMax: '잔차 최댓값', spikes: '튐 수' }; return { head: ['날짜'].concat(c.map(k => KO[k])), rows: r.rows.map(x => [x.date].concat(c.map(k => k === 'n' || k === 'spikes' ? x[k] : f3(x[k])))) }; }
@@ -5666,9 +5824,10 @@ function runInSandbox(code, input, ms) {
     if (t === 'timediff') return { head: ['장비', '정비', '구분', '작업 메모 시각', '가동 로그 시각', '차이 (분)'], rows: r.rows.map(x => [x.id, x.state, x.kind, x.memo, x.log, (x.diff > 0 ? '+' : '') + x.diff]), foot: '읽은 메모의 PM·BM 기록 ' + r.nMemo + '건 가운데 로그의 정비 구간과 짝이 맞은 ' + r.rows.length + '건.' };
     if (t === 'corr') return { head: ['순위', '장비', '상관', '쓴 시간 수', 'Run 시간 (h)'], rows: r.rows.map((x, i) => [i + 1, x.id, sgn(x.r), x.n, x.runH]) };
     if (t === 'solo') return { head: ['조건', '시간 수', '그때 F'], rows: r.rows.map(x => [x.name, x.n, f3(x.y)]), foot: '시간 수가 적은 조건의 평균은 몇 시간의 값에 크게 흔들립니다.' };
+    if (t === 'daytab') { const U = run.meta.unit, f = (v, k) => { const u = U[k]; return !u || !/^-?\d+(\.\d+)?$/.test(v) ? String(v) : u === 'ppb' ? (+v).toFixed(2) + ' ppb' : v + (u === '%' ? '' : ' ') + u; }; return { head: ['날짜'].concat(run.meta.names), rows: r.rows.map(x => [x.date].concat(x.v.map((v, i) => f(v, run.meta.names[i])))), foot: run.meta.skip.join(' ') }; }
     if (t === 'daycmp') {
       const M = run.meta; if (!M || !M.unit) return { head: ['기록', '앞 기간 평균', '뒤 기간 평균', '차이'], rows: r.rows.map(x => [x.name, f3(x.a), f3(x.b), sgn(x.diff)]) };
-      return { head: ['기록', '앞 기간 평균 (' + M.pa + ')', '뒤 기간 평균 (' + M.pb + ')', '차이'], rows: r.rows.map(x => dayCells(x, M.unit[x.name])), foot: '차이는 반올림 전 평균으로 계산했습니다.' + (M.skip.length ? ' ' + M.skip.join(' ') : '') };
+      const hd = (w, q) => (/~/.test(q) ? w + ' 기간 평균 (' : w + ' 날짜의 값 (') + q + ')'; return { head: ['기록', hd('앞', M.pa), hd('뒤', M.pb), '차이'], rows: r.rows.map(x => dayCells(x, M.unit[x.name])), foot: '차이는 반올림 전 평균으로 계산했습니다.' + (M.skip.length ? ' ' + M.skip.join(' ') : '') };
     }
     if (t === 'stopcmp') return { head: ['장비', '서 있던 시간 수', '그때 F', '그 밖의 시간 수', '그때 F', '차이'], rows: r.rows.map(x => [x.id, x.nStop, f3(x.yStop), x.nRest, f3(x.yRest), sgn(x.diff)]) };
     if (t === 'segmean') { const w = r.rows[0].w !== undefined, o = { head: ['구간', '기간', 'E-Bay 평균'].concat(w ? ['옆 Bay 평균'] : []), rows: r.rows.map(x => [x.name, x.from + (x.to !== x.from ? '~' + x.to : ''), f3(x.e)].concat(w ? [f3(x.w)] : [])) }; if (r.dE != null) { o.rows.push(['앞 − 뒤', '', sgn(r.dE)].concat(w ? [sgn(r.dW)] : [])); if (r.net != null) o.foot = 'E-Bay 차이 ' + f3(r.dE) + ' − 옆 Bay 차이 ' + f3(r.dW) + ' = ' + f3(r.net) + ' ppb'; } return o; }
@@ -5694,13 +5853,14 @@ function runInSandbox(code, input, ms) {
       const b = refuseKind(text) ? null : modBase(text, ctx); if (b && b.none) return { type: 'say', text: '수정할 요약표가 아직 없습니다. 먼저 날짜별 요약표를 만들어 주세요.' };
       if (b) base = b.run;
     }
+    if (mat.solo) { const d = mat.solo.days, z = i => d[i].replace(/^0/, '').replace('/0', '/'); dEx = [z(1) + '~' + z(3), z(1) + '과 ' + z(4), z(0) + '~' + z(2) + '와 ' + z(3) + '~' + z(5)]; }
     const rd = await readRequest(text, step, haveText, signal), out0 = (t, o) => Object.assign({ type: 'say', text: t }, o && o.opts ? { opts: o.opts.map(x => base && x.send ? Object.assign({ mod: base.id }, x) : x) } : {}, o && o.pick ? { pick: o.pick } : {});
     if (rd.kind === 'refuse') return { type: 'say', text: REFUSE[rd.why], back: BACK[rd.why] };
-    if (rd.hist && mat.solo) { const h = mat.solo.recs.find(r => r.key === 'quality'); return { type: 'say', text: h.name + '의 날짜별 기록입니다.\n' + mat.solo.days.map((d, i) => d + ' · ' + h.raw[i]).join('\n') }; }
-    if (rd.kind === 'chat') return { type: 'say', text: rd.say || '이 창은 받은 자료로 계산을 해 드리는 곳입니다. 계산할 것을 적어 보내 주세요. 개념이 궁금하면 개념 학습의 해당 STEP을 다시 보실 수 있습니다.' };
+    if (rd.kind === 'chat') return { type: 'say', text: rd.say || mat.solo && '접근 방법, 가설에 대한 반론, 조치에 대한 의견, 받은 기록의 계산을 물어보실 수 있습니다. 무엇이 궁금한지 조금 더 적어 주세요.' || '이 창은 받은 자료로 계산을 해 드리는 곳입니다. 계산할 것을 적어 보내 주세요. 개념이 궁금하면 개념 학습의 해당 STEP을 다시 보실 수 있습니다.' };
     if (rd.kind === 'ask' && !(base && !rd.opts)) return out0(rd.say || '무엇을 계산할지 적어 주세요. 받은 자료로 할 수 있는 계산이면 조건을 읽어 실행합니다.', rd);
     let tool = rd.tool, p = rd.p || {}, chg = null;
-    if (tool === 'daycmp') {   // 요청문에서 읽은 대상과 기간이 먼저다. AI가 돌려준 값은 요청문에서 읽지 못했을 때만 같은 검사를 거쳐 쓴다
+    if (tool === 'daycmp' || tool === 'daytab') tool = dayKind(text) || (tool === 'daytab' && /평균|구간|기간|차이/.test(text) ? 'daycmp' : tool);
+    if (tool === 'daycmp' || tool === 'daytab') {   // 요청문에서 읽은 대상과 기간이 먼저다. AI가 돌려준 값은 요청문에서 읽지 못했을 때만 같은 검사를 거쳐 쓴다
       const q = dayParse(text), live = dayParse((p.targets || []).join(', '));
       p = { text, all: q.all && !q.keys.length, keys: q.keys.length ? q.keys : live.keys, periods: q.periods.length ? q.periods : q.half ? [] : p.periods || [], half: q.half };
     }
@@ -5722,7 +5882,7 @@ function runInSandbox(code, input, ms) {
     }
     return { type: 'run', note, run: { tool, cond: pl.cond, file: pl.file, meta: pl.meta || null, res: out.result, read: rd.by, sandbox: SANDBOX_MODE } };
   }
-  return { request, jo, dayHead, dayParse, normLive, tableOf, TOOL_KO, KO_P, mockParse, plan, live: () => getSample().then(s => !!s && !aiOff), dayIdx, dstr, idsIn };
+  return { request, jo, dayHead, dayParse, dayKind, normLive, tableOf, TOOL_KO, KO_P, mockParse, plan, live: () => getSample().then(s => !!s && !aiOff), dayIdx, dstr, idsIn };
 })();
 </script>
 <script>
@@ -5750,9 +5910,10 @@ window.FLP = (function () {
   let st = def(), fresh = false;
   try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1 && Array.isArray(o.runs) && o.p5 && o.p7 && o.view) { const d = def(); st = Object.assign(d, o); st.view = Object.assign(d.view, o.view); st.p5 = Object.assign(d.p5, o.p5); st.p7 = Object.assign(d.p7, o.p7); st.x = Object.assign(d.x, o.x || {}); st.x.solo = Object.assign({}, d.x.solo, st.x.solo || {}); st.cand = Object.assign({ hist: [], reviews: [] }, o.cand || {}); } else if (o) fresh = true; } catch (e) { fresh = true; }
   if (!st.cand.hist.length) { const ids = (st.req.memo ? st.req.memo.ids : []).concat(st.insp.map(x => x.id)).filter((id, i, a) => a.indexOf(id) === i); if (ids.length) st.cand.hist.push({ rows: ids.map(id => ({ id, why: '이전 기록에서 옮김' })), note: '', at: '', afterInsp: st.insp.length, migrated: true }); }
+  if (st.chat && st.chat['s-8-3'] && st.chat['s-8-3'].length) { st.chat['s-8-2'] = (st.chat['s-8-2'] || []).concat(st.chat['s-8-3']); st.chat['s-8-3'] = []; }
   const HEAVY = ['base', 'res', 'x', 'y'];
   function save() {
-    const pinned = new Set([st.p5.std, st.p5.applied].concat(st.ap6.slice(0, 4), st.p7.ap.slice(0, 3)));
+    const pinned = new Set([st.p5.std, st.p5.applied].concat(st.ap6.slice(0, 4), st.p7.ap.slice(0, 3), st.x.solo.A.ap, st.x.solo.B.ap));
     let keep = 14;
     for (let pass = 0; pass < 4; pass++) {
       try {
@@ -5767,6 +5928,7 @@ window.FLP = (function () {
   // 개인 실무 프로젝트의 사건은 한 건이다. 수강생마다 다른 사건을 줄 수 있게 두 종류를 둔다(데모 기본값 B)
   const P8K = (() => { try { return localStorage.getItem('flk-part8-case') === 'A' ? 'A' : 'B'; } catch (e) { return 'B'; } })();
   const soloK = step => step === 's-8-2' || step === 's-8-3' ? P8K : null;
+  const chatK = step => (step === 's-8-3' ? 's-8-2' : step);   // 8-2에서 하던 대화를 8-3에서 이어 간다
   const GATE = { a: () => st.p5.passed, r: () => !!(st.x.raw && st.x.raw.at), b: () => !!st.p5.report, h: () => !!st.x.hyp, k: () => !!st.x.counter, c: inspDone, d: () => st.p7.effPassed && !!st.x.eff2, o: () => !!st.x.ops, p: () => !!st.x.solo[P8K].start, q: () => !!st.x.solo[P8K].start, e: () => st.p7.nowPassed && !!st.p7.nowRef, f: () => !!st.p7.interp };
   const ok = k => !GATE[k] || !!GATE[k]();
   const refreshNav = () => { try { window.V3 && V3.refresh(); } catch (e) { } };
@@ -5827,7 +5989,94 @@ window.FLP = (function () {
   // 담기 전에 확인할 것: 같은 기록을 다른 기간으로 비교한 근거가 이미 PT에 있는가
   let pendAp = null, modId = null;
   const sameEv = r => { const S = st.x.solo[soloK(r.step)]; return r.tool === 'daycmp' && r.meta && r.meta.keys ? S.ap.map(run).find(q => q && q.id !== r.id && q.meta && q.meta.keys === r.meta.keys && (q.meta.pa !== r.meta.pa || q.meta.pb !== r.meta.pb)) : null; };
+  // ---------- 개인 실무(PART 8)의 분석 결과: 대화의 카드와 PT의 근거가 같은 그림과 표를 쓴다 ----------
+  const SEC8 = [['s0', '회의 의견'], ['s1', '문제 정의'], ['s2', '원인 분석'], ['s3', '확인 방법'], ['s4', '조치'], ['s5', '재발 방지']], SEC8N = {}; SEC8.forEach(x => { SEC8N[x[0]] = x[1]; });
+  const secOf = id => { const m = st.x.solo[P8K].evAt || {}; return SEC8N[m[id]] ? m[id] : 's3'; };   // 항목을 정하지 않은 근거는 「확인 방법」에 둔다
+  const noOf = r => r.no || st.runs.filter(x => soloK(x.step)).indexOf(r) + 1;
+  const ptDone = () => { try { return !!FLP8.state().submitted; } catch (e) { return false; } };
+  const CH_COL = { main: '#0d5df1', meter: '#e0671b', peer: '#0f9a7a' }, CH_ONE = '#4b5563';   // 색은 기록에 붙는다. 함께 그리는 기록이 줄어도 바뀌지 않는다
+  const CH_NM = { main: '고정 모니터', meter: '독립 계측', peer: '인접 구역' };
+  // 단위가 다른 기록은 한 그래프에 겹치지 않고 따로 그린다. 세로축은 모두 0에서 시작한다
+  function chartOf(ch, W) {
+    if (!ch || !ch.idx || ch.idx.length < 2) return '';
+    const num = ch.recs.filter(r => r.num), ppb = num.filter(r => r.unit === 'ppb'), G = (ppb.length ? [ppb] : []).concat(num.filter(r => r.unit !== 'ppb').map(r => [r]));
+    return G.map(g => chartOne(ch, g, W)).join('');
+  }
+  function chartOne(ch, g, W) {
+    const many = g.length > 1, u = g[0].unit, L = 40, R = many ? 78 : 16, T = 22, B = 24, H = W > 500 ? 176 : 158, idx = ch.idx, n = idx.length, sp = (W - L - R) / Math.max(1, n - 1 + .5), X = k => L + sp * .25 + k * sp;
+    const top = u === '%' ? 100 : Math.max.apply(null, g.map(r => Math.max.apply(null, idx.map(i => r.vals[i] || 0)))), st1 = [.1, .2, .25, .5, 1, 2, 5, 10, 20, 25, 30, 50].find(s => top / s <= 4.0001) || 50, max = Math.ceil(top / st1 - 1e-9) * st1, Y = v => T + (H - T - B) * (1 - v / max);
+    const fmt = v => v + (u ? (u === '%' ? '' : ' ') + u : ''), nm = r => CH_NM[r.key] && many ? CH_NM[r.key] : r.name, col = r => (CH_COL[r.key] || CH_ONE);
+    let s = ''; for (let v = 0; v <= max + 1e-9; v += st1) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="g"/><text x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${+v.toFixed(2)}</text>`;
+    const band = (q, t) => { if (!q) return ''; const a = idx.indexOf(q[0]), b = idx.indexOf(q[1]), w = Math.min(sp * .42, 26), x0 = X(a) - w, x1 = X(b) + w; return `<rect x="${x0.toFixed(1)}" y="${T - 4}" width="${(x1 - x0).toFixed(1)}" height="${H - T - B + 4}" rx="6" class="bd"/><text x="${((x0 + x1) / 2).toFixed(1)}" y="${T - 9}" text-anchor="middle" class="bt">${t}</text>`; };
+    s = band(ch.a, '앞') + band(ch.b, '뒤') + s;
+    idx.forEach((i, k) => { s += `<text x="${X(k).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(ch.days[i])}</text>`; });
+    g.forEach(r => {
+      let d = '', pen = false; idx.forEach((i, k) => { const v = r.vals[i]; if (v == null) { pen = false; s += `<text x="${X(k).toFixed(1)}" y="${(Y(0) - 8).toFixed(1)}" text-anchor="middle" class="na">${esc(r.raw[i])}</text>`; return; } d += (pen ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; });
+      s += `<path d="${d}" fill="none" stroke="${col(r)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; idx.forEach((i, k) => { if (r.vals[i] != null) s += `<circle cx="${X(k).toFixed(1)}" cy="${Y(r.vals[i]).toFixed(1)}" r="4" fill="${col(r)}" class="pt"/>`; });
+    });
+    if (many) { const e = g.map(r => { const k = idx.map((i, q) => q).filter(q => r.vals[idx[q]] != null).pop(); return { r, y: k == null ? 0 : Y(r.vals[idx[k]]) }; }).sort((a, b) => a.y - b.y); e.forEach((x, i) => { if (i && x.y - e[i - 1].y < 15) x.y = e[i - 1].y + 15; }); const over = e[e.length - 1].y - (H - B); if (over > 0) e.forEach(x => { x.y -= over; }); e.forEach(x => { s += `<text x="${W - R + 10}" y="${(x.y + 4).toFixed(1)}" class="el">${esc(nm(x.r))}</text>`; }); }
+    const tw = many ? 148 : 96;   // 날짜 위에 올리면(손가락으로 누르면) 그날의 값을 보여 준다
+    idx.forEach((i, k) => { const h = 22 + g.length * 17, x = Math.max(0, X(k) + 12 + tw > W ? X(k) - 12 - tw : X(k) + 12); s += `<g class="hv"><rect x="${(X(k) - sp / 2).toFixed(1)}" y="${T - 4}" width="${sp.toFixed(1)}" height="${H - T}" fill="transparent"/><g class="tp"><line x1="${X(k).toFixed(1)}" x2="${X(k).toFixed(1)}" y1="${T - 4}" y2="${Y(0).toFixed(1)}" class="ch"/><rect x="${x.toFixed(1)}" y="${T}" width="${tw}" height="${h}" rx="6" class="tb"/><text x="${(x + 10).toFixed(1)}" y="${T + 16}" class="th">${esc(ch.days[i])}</text>${g.map((r, q) => `<circle cx="${(x + 13).toFixed(1)}" cy="${T + 29 + q * 17}" r="3.5" fill="${col(r)}"/><text x="${(x + 22).toFixed(1)}" y="${T + 33 + q * 17}">${many ? esc(nm(r)) + ' ' : ''}${esc(r.vals[i] == null ? r.raw[i] : fmt(r.vals[i]))}</text>`).join('')}</g></g>`; });
+    return `<figure class="dch"><figcaption><b>${many ? '일평균 (ppb)' : esc(g[0].name) + (u ? ' (' + u + ')' : '')}</b>${many ? '<span class="lg">' + g.map(r => `<i style="background:${col(r)}"></i>${esc(nm(r))}`).join(' ') + '</span>' : ''}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.map(r => r.name).join(', '))} 날짜별 그래프. 값은 아래 표에 있습니다.">${s}</svg></figure>`;
+  }
+  // PT에 붙는 근거 한 건. 제출할 때 이 모양 그대로 저장하므로 화면의 다른 값에 기대지 않는다
+  const evPack = r => { const t = FLA.tableOf(r), h = FLA.dayHead(r) || {}; return { id: r.id, no: noOf(r), sec: secOf(r.id), name: r.name, at: r.at, ask: r.text, title: h.title || FLA.TOOL_KO[r.tool], lines: h.lines || [], skip: h.skip || [], head: t.head, rows: t.rows, cond: r.cond.map(c => ({ k: c.k, v: c.v })), ch: (r.meta && r.meta.ch) || null }; };
+  const ev8 = () => st.x.solo[P8K].ap.map(run).filter(Boolean).map(evPack);
+  const fitW = (sel, pad, max) => { const b = $(sel), w = b && b.clientWidth ? b.clientWidth : innerWidth < 1024 ? Math.min(innerWidth - 34, max) : max; return Math.round(Math.max(236, Math.min(max, w - pad))); };   // 그래프는 놓일 자리의 너비에 맞춰 그린다. 좁은 화면에서도 글자 크기가 같다
+  const factsHTML = e => (e.lines.length ? `<ul class="p8f">${e.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + (e.skip.length ? `<p class="p8n">${esc(e.skip.join(' '))}</p>` : '');
+  const fold = (t, body, open) => `<details class="p8d"${open ? ' open' : ''}><summary>${t}</summary><div class="p8d-b">${body}</div></details>`;
+  function evHTML(e, o) {
+    o = o || {}; const g = chartOf(e.ch, o.w || fitW('#p8-doc', innerWidth <= 700 ? 54 : 72, 620));
+    return `<div class="p8ev" data-evid="${esc(e.id)}"><div class="p8ev-h"><span class="p8k">분석 ${e.no}</span><b>${esc(e.title)}</b>${o.edit ? `<span class="p8ev-a"><button type="button" class="xb bt-ghost" data-fview="${esc(e.id)}">원본</button><button type="button" class="xb bt-ghost" data-unapply="${esc(e.id)}">빼기</button></span>` : ''}</div>${factsHTML(e)}${g}${fold('상세 데이터 표', tableHTML(e), !g)}<p class="p8n">${esc(e.name)} · 조건: ${esc(e.cond.filter(c => !/값이 없는 날|제외한 날/.test(c.k)).map(c => c.k + ' ' + c.v).join(' · '))}</p></div>`;
+  }
+  // PT 항목마다 붙는 근거와 「근거 연결」
+  let evOpen = '';
+  function evBox(s) {
+    const L = ev8(), mine = L.filter(e => e.sec === s), all = st.runs.filter(r => soloK(r.step) && !mine.some(e => e.id === r.id)).slice(-12).reverse(), open = evOpen === s;
+    return mine.map(e => evHTML(e, { edit: 1 })).join('') + `<div class="p8add"><button type="button" class="xb bt-out sm2" data-act="ev-open" data-s="${s}" aria-expanded="${open}">+ 근거 연결</button>${open ? `<div class="p8pick">${all.length ? '<p>이 항목의 근거로 붙일 분석 결과를 고르세요.</p>' + all.map(r => { const at = L.find(e => e.id === r.id), h = FLA.dayHead(r) || {}; return `<button type="button" data-act="ev-link" data-id="${r.id}" data-s="${s}"><span class="p8k">분석 ${noOf(r)}</span><span>${esc(h.title || r.name)}</span>${at ? `<em>지금 「${SEC8N[at.sec]}」에 있음 · 옮기기</em>` : ''}</button>`; }).join('') : `<p>${L.length ? '이 항목에 더 연결할 분석 결과가 없습니다.' : '아직 분석 결과가 없습니다.'} 오른쪽 「AI 분석」에서 요청하거나 8-2에서 분석해 주세요.</p>`}</div>` : ''}</div>`;
+  }
+  const evSync = () => { try { if (window.FLP8 && FLP8.evSync) FLP8.evSync(); } catch (e) { console.error(e); } };
+  function ev8Changed() { const S = st.x.solo[P8K]; S.ev = S.ap.slice(); save(); if (logEl && soloK(curStep())) { const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; } renderMat8(); evSync(); refreshNav(); }
+  function evLink(id, s) {
+    const S = st.x.solo[P8K]; if (ptDone() || !run(id)) return;
+    S.evAt = Object.assign({}, S.evAt, { [id]: s }); if (!S.ap.includes(id)) S.ap = [id].concat(S.ap); evOpen = ''; ev8Changed(); toast('「' + SEC8N[s] + '」에 근거를 붙였습니다.');
+  }
+  document.addEventListener('change', e => { const b = e.target.closest && e.target.closest('[data-evsec]'); if (b) evLink(b.dataset.evsec, b.value); });
+  function card8(r) {
+    const e = evPack(r), on = applied(r.step, r.id), done = ptDone(), pane = curStep() === 's-8-3', old = pendAp === r.id ? sameEv(r) : null, stale = !!(FLA.dayHead(r) || {}).old, g = chartOf(e.ch, fitW('#fla-log', pane ? 62 : 34, 640)), i = SEC8.findIndex(x => x[0] === e.sec);
+    const askH = old ? `<div class="fc-ask" role="group"><p>같은 기록을 다른 기간으로 비교한 근거가 PT에 있습니다: 분석 ${noOf(old)} (${esc(old.meta.pa)}과 ${esc(old.meta.pb)}). 어떻게 담을까요?</p><div><button type="button" class="xb bt-out sm2" data-apply="${r.id}" data-ap="add">별도 근거로 담기</button><button type="button" class="xb bt-out sm2" data-apply="${r.id}" data-ap="swap">기존 근거 교체</button></div></div>` : '';
+    return `<div class="fcard p8c${on ? ' on' : ''}${pane ? ' pane' : ''}" data-run="${r.id}"><div class="p8c-h"><span class="p8k">분석 ${e.no}</span><b>${esc(e.title)}</b>${on ? `<span class="schip s-green">${CHECK}PT ${i + 1}번에 담김</span>` : ''}</div>`
+      + (stale ? '<p class="fc-note">이전 방식으로 만든 결과입니다. 기간과 단위를 확인하려면 다시 계산해 주세요.</p>' : '') + factsHTML(e) + g
+      + fold('상세 데이터 표', tableHTML(e), !g && !pane) + fold('계산 조건과 파일', condHTML(r.cond) + `<p class="p8n">${esc(e.name)} · ${esc(e.at)} 요청</p>`)
+      + askH + `<div class="fc-act">` + (on ? `<label class="p8at"><span>담은 항목</span><select data-evsec="${r.id}"${done ? ' disabled' : ''}>${SEC8.map((x, k) => `<option value="${x[0]}"${x[0] === e.sec ? ' selected' : ''}>${k + 1}. ${x[1]}</option>`).join('')}</select></label>` : `<button type="button" class="xb bt-pri sm2 fc-apply" data-apply="${r.id}"${done ? ' disabled' : ''}>PT에 담기</button>`)
+      + (pane ? `<button type="button" class="xb bt-out sm2" data-fview="${r.id}">크게 보기</button>` : '') + (on && !done ? `<button type="button" class="xb bt-ghost fc-tx" data-unapply="${r.id}">PT에서 빼기</button>` : '') + '</div></div>';
+  }
+  const hello8 = () => `<div class="v3-msg sys p8-hello">사수가 전달한 자료 ${p8Files().length}건을 읽을 수 있고, 요청하시면 계산합니다. 접근 방법을 같이 정하거나, 세운 가설에 반론을 드릴 수도 있습니다.\n결론과 조치는 직접 정해 주세요. 무엇부터 확인할까요?</div>`.replace('\n', '<br>');
+  // 입력창 위의 질문: 처음에는 시작 질문 네 개, 그 뒤에는 방금 답에 이어서 물을 것 두 개. 누르면 바로 보낸다
+  function paintChips() {
+    const form = $('#v3-ag-form'); if (!form) return; let c = $('#p8-chips'), n = $('#p8-note');
+    if (!c) { c = document.createElement('div'); c.id = 'p8-chips'; c.addEventListener('click', e => { const b = e.target.closest('[data-send]'); if (b) aiSend(b.dataset.send); }); n = document.createElement('p'); n.id = 'p8-note'; n.textContent = '계산, 접근 방법, 가설에 대한 반론, 조치에 대한 의견까지 물어볼 수 있습니다. 받아들일지는 직접 정합니다.'; }
+    if (c.nextSibling !== form) form.before(c); if (form.nextSibling !== n) form.after(n);
+    const step = curStep(), on = !!soloK(step) && aiOn() && !form.hidden; c.hidden = n.hidden = !on; if (!on) return;
+    const L = st.chat[chatK(step)] || [], last = L[L.length - 1], r = last && last.who === 'run' ? run(last.id) : null, M = r && r.meta;
+    const q = busy ? [] : !L.length ? ['무엇부터 확인하면 좋을까요?', '받은 기록을 모두 날짜별로 보여 주세요', '지난달 E-Bay 건과는 무엇을 대조하나요?', '어떤 계산을 할 수 있나요?']
+      : last.opts || last.pick ? [] : r && r.tool === 'daytab' ? [M.names.length > 1 && r.res.rows.length > 1 ? '이 기록으로 말할 수 없는 것은 무엇인가요?' : '받은 기록을 모두 날짜별로 보여 주세요', '지금 가설에 반론을 주세요'] : r && M ? [FLA.jo(M.names.join(', '), '을', '를') + ' 날짜별로 보여 주세요', '지금 가설에 반론을 주세요'] : ['받은 기록을 모두 날짜별로 보여 주세요', '어떤 계산을 할 수 있나요?'];
+    c.innerHTML = (step === 's-8-3' && !busy && !ptDone() ? ['지금 쓴 PT에서 근거나 숫자가 빠진 곳을 확인해 주세요'].concat(q.slice(0, 1)) : q).map(x => `<button type="button" data-send="${esc(x)}">${esc(x)}</button>`).join('');
+  }
+  // 「지금 쓴 PT에서 …」: 맞고 틀림은 말하지 않고, 근거가 없는 항목과 자료에서 찾지 못한 숫자만 알려 준다
+  function ptCheck(text) {
+    if (!/PT|항목|쓴 (글|내용)/.test(text) || !/(근거|숫자|수치|빠진|부족|안 맞)/.test(text) || !/확인|봐|찾아|알려|검토/.test(text)) return null;
+    let P = null; try { P = FLP8.state(); } catch (e) { } if (!P) return null;
+    const E = ev8(), doc = k => (P.submitted ? P.submitted.secs[k] || '' : ((P.doc || {})[k] || {}).text || '').trim(), W = SEC8.filter(x => doc(x[0]));
+    if (!W.length) return { type: 'say', text: '아직 쓴 항목이 없습니다. 항목을 쓴 뒤 다시 물어봐 주세요.' };
+    const have = new Set(); const eat = v => String(v).replace(/\d+(?:\.\d+)?/g, m => { have.add(+m); return m; });
+    const M = soloMat(P8K); M.recs.forEach(r => r.raw.forEach(eat)); E.forEach(e => { e.lines.forEach(eat); e.rows.forEach(r => r.forEach(eat)); });
+    const miss = W.map(x => { const t = doc(x[0]).replace(/\d{1,2}\s*(\/|월)\s*\d{1,2}(\s*일)?(\s*[~∼-]\s*\d{1,2}(\s*일)?)?/g, ' ').replace(/[A-Z]+[-#]?\d+/g, ' ').replace(/\d+\s*(번|건|일|가지|개|차|월|시|대)/g, ' '), n = (t.match(/\d+(?:\.\d+)?/g) || []).filter(v => !have.has(+v) && ![...have].some(h => { const d = (v.split('.')[1] || '').length; return Math.abs(h - +v) < .5 * Math.pow(10, -d) + 1e-9; })); return n.length ? x[1] + ': ' + [...new Set(n)].join(', ') : ''; }).filter(Boolean);
+    const noEv = W.filter(x => !E.some(e => e.sec === x[0])).map(x => x[1]), noNum = W.filter(x => !/\d/.test(doc(x[0]))).map(x => x[1]), blank = SEC8.filter(x => !doc(x[0])).map(x => x[1]);
+    return { type: 'say', text: '쓴 문장이 맞는지는 판단하지 않고, 근거와 숫자만 대조했습니다.\n\n' + ['근거를 연결하지 않은 항목: ' + (noEv.join(', ') || '없음'), '숫자가 없는 항목: ' + (noNum.join(', ') || '없음'), '받은 기록과 담은 근거에서 찾지 못한 숫자: ' + (miss.join(' / ') || '없음')].concat(blank.length ? ['아직 쓰지 않은 항목: ' + blank.join(', ')] : []).map(x => '- ' + x).join('\n') + '\n\n' + (miss.length ? '직접 계산한 숫자라면 무엇에서 무엇을 뺐는지 같이 적어 주세요. ' : '') + '모든 항목에 근거나 숫자가 꼭 있어야 하는 것은 아닙니다.' };
+  }
   function cardHTML(r, full) {
+    if (soloK(r.step)) return card8(r);
     const t = FLA.tableOf(r), on = applied(r.step, r.id), mine = r.cond.filter(c => c.by === 'me').length, ai = r.cond.filter(c => c.by === 'ai').length;
     const dh = FLA.dayHead(r), old = soloK(r.step) && pendAp === r.id ? sameEv(r) : null;
     const headH = !dh ? '' : dh.old ? '<p class="fc-note">이전 방식으로 만든 결과입니다. 기간과 단위를 확인하려면 다시 계산해 주세요.</p>' : `<div class="fc-day"><b>${esc(dh.title)}</b>${dh.lines.map(x => `<span>${esc(x)}</span>`).join('')}<small>차이는 반올림 전 평균으로 계산했습니다.${dh.skip.length ? ' ' + esc(dh.skip.join(' ')) : ''}</small></div>`;
@@ -5863,7 +6112,7 @@ window.FLP = (function () {
     return `<div class="fla-pick">${row('앞 기간', 'a', p.a)}${row('뒤 기간', 'b', p.b)}<p class="status bad" id="pk-msg" role="status"></p><div class="fla-opts"><button type="button" class="xb bt-pri sm2" data-pkgo="1">이 기간으로 계산</button>${n >= 6 && !p.a ? '<button type="button" class="xb bt-out sm2" data-pkgo="half">앞 3일과 뒤 3일</button>' : ''}</div></div>`;
   }
   function pickSend(half) {
-    const L = st.chat[curStep()] || [], m = L[L.length - 1]; if (!m || !m.pick) return; const p = m.pick, n = p.days.length, g = k => { const v = $(`[data-pk="${k}"]`, logEl).value; return v === '' ? null : +v; };
+    const L = st.chat[chatK(curStep())] || [], m = L[L.length - 1]; if (!m || !m.pick) return; const p = m.pick, n = p.days.length, g = k => { const v = $(`[data-pk="${k}"]`, logEl).value; return v === '' ? null : +v; };
     let a = [g('a0'), g('a1')], b = [g('b0'), g('b1')]; if (half) { a = [0, 2]; b = [n - 3, n - 1]; }
     if (a[0] == null || b[0] == null) { $('#pk-msg', logEl).textContent = '앞 기간과 뒤 기간의 날짜를 하나씩 골라 주세요.'; return; }
     const t = q => p.days[q[0]] + (q[1] != null && q[1] !== q[0] ? '~' + p.days[q[1]] : ''); aiSend(p.names.join(', ') + ' ' + t(a) + '과 ' + t(b) + ' 평균 비교');
@@ -5875,34 +6124,38 @@ window.FLP = (function () {
   }
   function paintLog() {
     if (!logEl) return; paintMod();
-    const step = curStep(), L = st.chat[step] || [];
+    const step = curStep(), L = st.chat[chatK(step)] || [];
     paintCtx();
+    const p8 = !!soloK(step); paintChips();
+    if (!L.length && p8) { logEl.innerHTML = hello8(); return; }
     if (!L.length) {
       logEl.innerHTML = `<div class="fla-empty"><svg class="ico" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="6" width="32" height="24" rx="8" fill="#d0e3ff"/><path d="M13 30l-3 6 9-6z" fill="#d0e3ff"/><circle cx="14" cy="18" r="2" fill="#0d5df1"/><circle cx="20" cy="18" r="2" fill="#0d5df1"/><circle cx="26" cy="18" r="2" fill="#0d5df1"/></svg><div class="ttl">학습부터 실무 분석까지 함께 진행해 보세요</div><div class="dsc">개념 질문부터 자료 분석, 결과<br>해석, 결론 도출까지 함께해 보세요.</div></div>`;
       return;
     }
-    logEl.innerHTML = L.map((m, i) => m.who === 'me' ? `<div class="v3-msg me"><div class="body">${br(m.text)}</div></div>` : m.who === 'run' ? (run(m.id) ? cardHTML(run(m.id), m.full) : '') : `<div class="v3-msg sys${m.err ? ' v3-err' : ''}">${br(m.text)}${m.back && m.back.length ? `<div class="fla-back">다시 볼 곳: ${m.back.map(esc).join(' · ')}</div>` : ''}${i === L.length - 1 && !busy ? askUI(m) : ''}</div>`).join('') + (busy ? '<div class="v3-msg sys" aria-busy="true"><span class="v3-typing" role="status" aria-label="계산하는 중"><span class="t">요청을 읽고 계산하는 중</span><i></i><i></i><i></i></span></div>' : '');
-    logEl.scrollTop = logEl.scrollHeight;
+    logEl.innerHTML = (p8 ? hello8() : '') + L.map((m, i) => m.who === 'me' ? `<div class="v3-msg me"><div class="body">${br(m.text)}</div></div>` : m.who === 'run' ? (run(m.id) ? cardHTML(run(m.id), m.full) : '') : `<div class="v3-msg sys${m.err ? ' v3-err' : ''}">${br(m.text)}${m.back && m.back.length ? `<div class="fla-back">다시 볼 곳: ${m.back.map(esc).join(' · ')}</div>` : ''}${i === L.length - 1 && !busy ? askUI(m) : ''}</div>`).join('') + (busy ? '<div class="v3-msg sys" aria-busy="true"><span class="v3-typing" role="status" aria-label="계산하는 중"><span class="t">요청을 읽고 계산하는 중</span><i></i><i></i><i></i></span></div>' : '');
+    if (p8) { const me = $$('.v3-msg.me', logEl).pop(); logEl.scrollTop = me ? logEl.scrollTop + me.getBoundingClientRect().top - logEl.getBoundingClientRect().top - 12 : 0; } else logEl.scrollTop = logEl.scrollHeight;   // 개인 실무: 방금 보낸 요청이 위에 오고 답이 그 아래로 이어지게 한다
   }
   async function aiSend(text, mod) {
     if (busy || !text) return;
     const step = curStep(), dl = step === 's-5-2' ? st.runs.filter(r => r.step === step && r.tool === 'daily') : [], ctx = { runs: dl, last: dl[dl.length - 1] || null, applied: run(st.p5.applied) || null, rejected: run(st.p5.rej) || null, mod: step === 's-5-2' && (mod || modId) ? run(mod || modId) : null };
-    modId = null; pendAp = null; const L = st.chat[step] = st.chat[step] || [];
+    modId = null; pendAp = null; const L = st.chat[chatK(step)] = st.chat[chatK(step)] || [];
     L.push({ who: 'me', text }); busy = true; sugOpen(false); paintLog();
-    let out;
-    try { out = await FLA.request(text, step, mat(step), haveText(step), ctx); } catch (e) { out = { type: 'say', text: '요청을 처리하지 못했습니다. 다시 보내 주세요.', err: true }; }
+    let out = step === 's-8-3' ? ptCheck(text) : null;
+    if (out) await new Promise(r => setTimeout(r, 350)); else try { out = await FLA.request(text, step, mat(step), haveText(step), ctx); } catch (e) { out = { type: 'say', text: '요청을 처리하지 못했습니다. 다시 보내 주세요.', err: true }; }
     busy = false;
     if (out.type === 'run') {
       const r = out.run; st.seq++; r.id = 'r' + st.seq; r.step = step; r.text = text; r.at = now(); r.name = r.file + '_' + String(st.seq).padStart(2, '0') + '.csv';
+      if (soloK(step)) { const S = st.x.solo[soloK(step)]; r.no = S.no = Math.max(S.no || 0, st.runs.filter(x => soloK(x.step)).length) + 1; L.push({ who: 'ai', text: (r.tool === 'daytab' ? '받은 기록을 날짜별로 나란히 놓았습니다. 새로 계산한 값은 없습니다.' : '받은 기록으로 두 기간을 비교했습니다. 숫자가 받은 자료와 맞는지 확인해 보세요.') }); }
       st.runs.push(r); L.push({ who: 'run', id: r.id });
-      const aiC = r.cond.filter(c => c.by === 'ai'); L.push({ who: 'ai', text: (out.note ? out.note + '\n\n' : '') + '계산 코드를 실행해 결과 파일을 만들었습니다.' + (aiC.length && !out.note ? '\n\n요청에 없어 제가 정한 조건\n' + aiC.map(c => '- ' + c.k + ': ' + c.v).join('\n') : '') + (soloK(curStep()) ? '\n\n결과를 확인하고, 근거로 쓸 것은 「PT에 담기」를 눌러 주세요' : '\n\n결과를 화면에 적용해 직접 확인해 주세요')+'.' });
+      const aiC = r.cond.filter(c => c.by === 'ai'); if (!soloK(step)) L.push({ who: 'ai', text: (out.note ? out.note + '\n\n' : '') + '계산 코드를 실행해 결과 파일을 만들었습니다.' + (aiC.length && !out.note ? '\n\n요청에 없어 제가 정한 조건\n' + aiC.map(c => '- ' + c.k + ': ' + c.v).join('\n') : '') + '\n\n결과를 화면에 적용해 직접 확인해 주세요'+'.' });
     } else L.push({ who: 'ai', text: out.text, back: out.back, err: out.err, opts: out.opts, pick: out.pick });
     if (L.length > 60) L.splice(0, L.length - 60);
     save(); if (curStep() === step) paintLog();
   }
   function apply(id, how) {
     const r = run(id); if (!r) return;
-    if (soloK(r.step)) { const o = sameEv(r); if (o && !how) { pendAp = id; const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; const n = $('.fc-ask', logEl); if (n) n.scrollIntoView({ block: 'nearest' }); return; } if (o && how === 'swap') { const S = st.x.solo[soloK(r.step)]; S.ap = S.ap.filter(x => x !== o.id); } pendAp = null; }
+    if (soloK(r.step) && ptDone()) { toast('PT를 이미 제출했습니다. 제출한 PT의 근거는 바뀌지 않습니다.'); return; }
+    if (soloK(r.step)) { const o = sameEv(r); if (o && !how) { pendAp = id; const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; const n = $('.fc-ask', logEl); if (n) n.scrollIntoView({ block: 'nearest' }); return; } if (o && how === 'swap') { const S = st.x.solo[soloK(r.step)]; S.ap = S.ap.filter(x => x !== o.id); S.evAt = Object.assign({}, S.evAt, { [id]: secOf(o.id) }); } pendAp = null; }
     if (r.lite) { toast('오래된 결과라 그림에 쓸 값이 남아 있지 않습니다. 같은 요청을 다시 보내 주세요.'); return; }
     if (r.step === 's-5-2') { if (r.tool !== 'daily') return; st.p5.applied = id; st.p5.fb = null; }
     else if (r.step === 's-6-2') { st.ap6 = [id].concat(st.ap6.filter(x => x !== id)); st.view.tab = 'res'; }
@@ -5910,7 +6163,8 @@ window.FLP = (function () {
     else if (r.step === 's-7-2') st.p7.ap = [id].concat(st.p7.ap.filter(x => x !== id));
     else if (r.step === 's-7-4') { if (r.tool !== 'rule_now') return; st.p7.nowAp = [id].concat(st.p7.nowAp.filter(x => x !== id && run(x))).slice(0, 8); st.p7.nowFb = null; }
     else if (r.step === 's-7-5') { if (r.tool !== 'rule_search' && r.tool !== 'rule_score') { toast('이 STEP에서는 설정의 점수나 탐색 결과를 적용합니다.'); return; } st.p7.ruleAp = id; }
-    save(); paintLog(); render(r.step); if (soloK(r.step)) { render('s-8-2'); refreshNav(); } toast(soloK(r.step) ? 'PT에 담았습니다. 8-3의 「내 실행 기록」에 근거로 들어갑니다.' : '결과를 화면에 적용했습니다.');
+    if (soloK(r.step)) { ev8Changed(); toast('PT의 「' + SEC8N[secOf(id)] + '」에 근거로 담았습니다. 다른 항목으로 옮길 수 있습니다.'); return; }
+    save(); paintLog(); render(r.step); toast('결과를 화면에 적용했습니다.');
     { const app = $('#v3-app'), x = $('#v3-sheet-x'); if (app && x && app.classList.contains('sheet') && !app.classList.contains('agent-off')) x.click(); }   // 좁은 화면: 아래 판을 닫아 적용된 화면을 보여 준다
   }
   function syncPanel() {
@@ -5926,7 +6180,7 @@ window.FLP = (function () {
     p8Layout(); const inC = !!($('#p8-chat') && $('#p8-chat').contains(logEl)), cur2 = (tabs.find(b => b.getAttribute('aria-selected') === 'true') || { dataset: {} }).dataset.ag;
     logEl.hidden = !(on && (cur2 === 'chat' || inC)); if (cur2 === 'chat') chat.hidden = on;
     noteMode(prac); sugBar(on, inp, inC ? 'chat' : cur2); if (inC) { const cx = $('#fla-ctx'); if (cx) cx.hidden = true; }
-    if (inp) { if (!inp.dataset.ph) inp.dataset.ph = inp.placeholder; inp.placeholder = on ? '사수의 업무 요청을 보고, 자신의 말로 요청해 보세요' : inp.dataset.ph; }
+    if (inp) { if (!inp.dataset.ph) inp.dataset.ph = inp.placeholder; inp.placeholder = on ? (soloK(curStep()) ? '질문, 계산 요청, 가설, 반론 요청 무엇이든 적어 보세요' : '사수의 업무 요청을 보고, 자신의 말로 요청해 보세요') : inp.dataset.ph; }
     if (on) paintLog(); else paintCtx();
   }
   // 입력창 위 「추천 질문」: 누르면 그 자리에서 위로 열린다. AI 분석 스텝은 요청문 틀(직접 채울 곳은 □)을 입력창에 넣고, 그 밖의 실습 스텝은 채팅의 예시 질문을 보낸다
@@ -5934,24 +6188,37 @@ window.FLP = (function () {
   function sugOpen(v) { const bar = $('#fla-sug'); if (!bar) return; bar.classList.toggle('open', !!v); const p = $('.sug-pill', bar); if (p) p.setAttribute('aria-expanded', String(!!v)); }
   // 8-2에서는 AI 대화(기록, 추천 질문, 입력창)를 가운데로 옮기고 오른쪽에는 업무 자료를 둔다. 8-3에서는 오른쪽에 AI 분석과 업무 자료가 함께 있다
   let p8Home = null;
+  // 오른쪽 패널이 필요 없는 화면: 업무를 읽는 8-1, 리포트를 기다리는 8-4
+  function soloSync() {
+    const step = curStep(); let on = step === 's-8-1'; if (step === 's-8-4') { try { const v = FLP8.view(); on = !(v && v.S.st.review); } catch (e) { on = true; } }
+    document.documentElement.classList.toggle('p8-solo', on);
+  }
   function p8Layout() {
+    soloSync();
     const step = curStep(), on = ok('q'), center = step === 's-8-2' && on, matOn = (step === 's-8-2' || step === 's-8-3') && on;
     const host = $('#p8-chat'), form = $('#v3-ag-form'), sug = $('#fla-sug'), matTab = $('.v3-ag-tabs [data-ag=mat]'), chatTab = $('.v3-ag-tabs [data-ag=chat]');
     if (!host || !form || !logEl || !matTab || !chatTab) return;
+    document.documentElement.classList.toggle('p8-ctr', center);
     matTab.hidden = !matOn; const inHost = host.contains(logEl);
-    if (center && !inHost) { p8Home = { log: [logEl.parentNode, logEl.nextSibling], form: [form.parentNode, form.nextSibling] }; host.append(logEl); if (sug) host.append(sug); host.append(form); form.hidden = false; chatTab.hidden = true; renderMat8(); if (matTab.getAttribute('aria-selected') !== 'true') matTab.click(); }
-    else if (!center && inHost) { p8Home.log[0].insertBefore(logEl, p8Home.log[1]); p8Home.form[0].insertBefore(form, p8Home.form[1]); if (sug) form.before(sug); chatTab.hidden = false; chatTab.click(); }
+    if (center && !inHost) { p8Home = { log: [logEl.parentNode, logEl.nextSibling], form: [form.parentNode, null] }; host.append(logEl); if (sug) host.append(sug); host.append(form); form.hidden = false; chatTab.hidden = true; renderMat8(); if (matTab.getAttribute('aria-selected') !== 'true') matTab.click(); }
+    else if (!center && inHost) { p8Home.log[0].insertBefore(logEl, p8Home.log[1]); p8Home.form[0].append(form); if (sug) form.before(sug); chatTab.hidden = false; chatTab.click(); }
     else if (!matOn && matTab.getAttribute('aria-selected') === 'true') chatTab.click();
     if (center && sug && sug.parentNode !== host) host.insertBefore(sug, form);
     if (center && chatTab.getAttribute('aria-selected') === 'true') { chatTab.hidden = true; matTab.click(); }
-    if (matOn) renderMat8();
+    if (matOn) renderMat8(); paintChips();
+    if (!$('#p8-foot')) { const f = document.createElement('div'); f.id = 'p8-foot'; f.innerHTML = '<button type="button" class="xb bt-out" data-go="s-8-1">이전</button><button type="button" class="xb bt-pri" data-go="s-8-3">PT 작성으로</button>'; $('#v3-agent').append(f); }
   }
+  // 업무 자료: 업무 요청, 첨부자료, PT에 담은 근거
+  function matItems() {
+    const c = FLE.soloPub(P8K), F = p8Files(), rows = (a, unit) => tableHTML({ head: ['날짜', '값' + (unit ? ' (' + unit + ')' : '')], rows: c.days.map((d, i) => [d, typeof a[i] === 'number' && unit === 'ppb' ? a[i].toFixed(2) : a[i]]) }), un = t => (/\((ppb)/.exec(t) || /\((24시간 중)/.exec(t) || [])[1] || '';
+    return F.map((f, i) => ({ t: f[0], s: f[1], html: i === 0 ? rows(c.y, 'ppb') : i <= c.kinds.length ? rows(FLE.soloGive(P8K, c.kinds[i - 1][0])[1], un(c.kinds[i - 1][1])) : `<p class="req flp-req">${br(FLE.reveal('insp'))}</p><p>결과: 10월 13일 PM에서 ET-05 가스박스의 CHF3 라인 밸브 하류 피팅에서 미세 누설을 찾아 재체결했습니다.</p>` }));
+  }
+  const matView = i => { const x = matItems()[i]; if (x) fileView(x.t, x.s, x.html); };
   function renderMat8() {
-    const box = $('#v3-ag-mat'); if (!box) return; const c = FLE.soloPub(P8K), key = P8K + '|' + st.x.solo[P8K].ap.length; if (box.dataset.k === key) return; box.dataset.k = key;
-    const recs = [['대상 구역 고정 모니터 일평균 (ppb)', c.y.map(v => v.toFixed(2))]].concat(c.kinds.map(q => { const g = FLE.soloGive(P8K, q[0]); return [g[0], g[1].map(v => typeof v === 'number' ? v.toFixed(2) : v)]; }));
-    box.innerHTML = `<div class="p8-mat"><div class="p8-mat-c"><small>업무 요청</small><p><b>${esc(p8Line())}</b></p>${more('사수의 요청 전문', p8Mail().map(x => `<p>${esc(x)}</p>`).join(''), false, 'flp-cd')}</div><div class="p8-mat-c"><small>첨부자료 ${p8Files().length}건</small>`
-      + recs.map(r => more(esc(r[0]), `<dl class="p8-mat-dl">${c.days.map((d, i) => `<dt>${esc(d)}</dt><dd>${esc(r[1][i])}</dd>`).join('')}</dl>`, false, 'flp-cd')).join('')
-      + more('지난달 E-Bay 건 점검 요청서와 결과', `<p class="req flp-req">${br(FLE.reveal('insp'))}</p><p>결과: 10월 13일 PM에서 ET-05 가스박스의 CHF3 라인 밸브 하류 피팅에서 미세 누설을 찾아 재체결했습니다.</p>`, false, 'flp-cd') + `</div></div>`;
+    const box = $('#v3-ag-mat'); if (!box) return; const E = ev8(), done = ptDone(), key = P8K + '|' + done + '|' + E.map(e => e.id + e.sec).join(); if (box.dataset.k === key) return; box.dataset.k = key;
+    box.innerHTML = `<div class="p8-mat"><section class="p8-mat-c brand"><h4>업무 요청</h4><p class="ln">${esc(p8Line())}</p>${fold('사수의 요청 전문', p8Mail().map(x => `<p>${esc(x)}</p>`).join(''))}</section>`
+      + `<section class="p8-mat-c"><h4>첨부자료 ${p8Files().length}건</h4>${matItems().map(x => `<details class="p8-file"><summary><span class="ic">${FILE_IC}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${CHEV}</summary><div class="p8-file-b">${x.html}</div></details>`).join('')}</section>`
+      + `<section class="p8-mat-c"><h4>PT에 담은 근거 ${E.length}건</h4>${E.length ? E.map(e => `<div class="p8-evl"><span class="p8k">분석 ${e.no}</span><span class="tx"><b>${esc(e.title)}</b><small>${SEC8.findIndex(x => x[0] === e.sec) + 1}. ${SEC8N[e.sec]}</small></span>${done ? '' : `<button type="button" class="xb bt-ghost" data-unapply="${e.id}" aria-label="분석 ${e.no} PT에서 빼기">빼기</button>`}</div>`).join('') : '<p class="p8n">분석 결과의 「PT에 담기」를 누르면 여기에 모입니다. PT를 제출하려면 한 건 이상 필요합니다.</p>'}</section></div>`;
   }
   // 개념 학습: 바깥을 누르거나 Esc를 누르면 추천 질문이 닫힌다
   const sugShut = () => { const bar = $('#fla-sug'), ag = $('#v3-agent'); if (!bar || !bar.classList.contains('open') || ag.classList.contains('prac')) return false; sugOpen(false); return true; };
@@ -5963,7 +6230,7 @@ window.FLP = (function () {
       bar.addEventListener('click', e => { const t = e.target.closest('[data-sugt]'), x = e.target.closest('[data-ex]'), q = e.target.closest('[data-q]'); if (t) sugOpen(!bar.classList.contains('open')); if (x) { inp.value = x.dataset.ex; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); sugOpen(false); } if (q) { sugOpen(false); inp.value = q.dataset.q; form.requestSubmit(); } }); }
     const step = curStep(), sec = $('#' + step), prac = !!(sec && sec.dataset.prac !== undefined);
     let qs = []; if (!on && (prac || !/^s-[5-9]-/.test(step)) && window.V3Q) { try { qs = V3Q(sec) || []; } catch (e) { } }
-    const show = cur === 'chat' && (on || qs.length > 0); bar.hidden = !show; if (!show) { bar.classList.remove('open'); return; }
+    const show = cur === 'chat' && !(on && soloK(step)) && (on || qs.length > 0); bar.hidden = !show; if (!show) { bar.classList.remove('open'); return; }
     const fb = on ? fbOf(step) : null, ex = on ? EXAMPLES[step] || [] : [], open = bar.classList.contains('open');
     bar.innerHTML = `<div class="sug-pop"><div class="sug-hd"><span>${fb ? '사수 피드백 기반 추천 질문' : '추천 질문'}</span><button type="button" class="sug-x" data-sugt="1" aria-label="닫기">${X_IC}</button></div>${on ? '<span class="sug-note">□에 직접 정한 조건을 채워 보냅니다.</span>' : ''}${ex.map(x => `<button type="button" class="sug" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}${qs.map(x => `<button type="button" class="sug" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div><button type="button" class="sug-pill" data-sugt="1" aria-expanded="${open}">추천 질문 ${CHEV}</button>`;
   }
@@ -5983,8 +6250,8 @@ window.FLP = (function () {
     const S = $('#' + step); if (!S || !/^s-[5-9]-/.test(step)) return;
     $$('.mentor:not(.up)', S).forEach((m, i) => {
       const sm = m.querySelector('small'), who = sm ? sm.textContent.split(' · ') : ['기반기술팀 사수']; if (sm) sm.remove();
-      const body = m.innerHTML.split(/<br\s*\/?>|(?<=[.?!])\s+(?![^<]*>)/).filter(x => x.trim()), ps = []; for (let k = 0; k < body.length; k += 2) ps.push(body.slice(k, k + 2).join(' '));
-      const B = (i === 0 && !m.closest('[id^="x-"],[id^="p"],#inv,#insp') && BRIEF[step]) || {}, at = who.slice(1).join(' · ') || B.at || (BRIEF[step] || {}).at || '';
+      const body = m.innerHTML.split(/<br\s*\/?>|(?<=[.?!])\s+(?![^<]*>)/).filter(x => x.trim()), ps = []; if (step === 's-8-1') ps.push(...m.innerHTML.split(/<br\s*\/?>/)); else for (let k = 0; k < body.length; k += 2) ps.push(body.slice(k, k + 2).join(' '));
+      const B = step === 's-8-1' ? { t: '[검토 요청] ' + FLE.soloPub(P8K).title + ' · 내일 교대 회의 전 확인', att: p8Files().map((f, k) => [f[0], 'p8-' + k]) } : (i === 0 && !m.closest('[id^="x-"],[id^="p"],#inv,#insp') && BRIEF[step]) || {}, at = who.slice(1).join(' · ') || B.at || (BRIEF[step] || {}).at || '';
       m.classList.add('up'); m.innerHTML = (B.t ? `<div class="brief-sub">${B.t}</div>` : '') + `<header class="brief-h"><span class="avatar"></span><div><b>${esc(who[0])}</b><span>${esc(at)}${at ? ' · ' : ''}나에게</span></div>${B.chip ? `<span class="schip ${B.chip[0]}">${B.chip[1]}</span>` : ''}</header><div class="mentor-msg">${ps.map(x => `<p>${x}</p>`).join('')}</div>` + (B.att ? `<div class="brief-att"><span>첨부 ${B.att.length}건</span>${B.att.map(x => `<button type="button" class="xb att" data-act="att-${x[1]}">${FILE_IC}${x[0]}</button>`).join('')}</div>` : '');
     });
     const hs = $$('.v3-body .v3-sec > h3', S); hs.forEach(h => { h.textContent = h.textContent.replace(/^\d\d?\.\s*/, ''); });
@@ -5999,10 +6266,11 @@ window.FLP = (function () {
   function onLogClick(e) {
     const a = e.target.closest('[data-apply]'), f = e.target.closest('[data-full]'), x = e.target.closest('[data-ex]');
     const op = e.target.closest('[data-opt]'), pg = e.target.closest('[data-pkgo]');
-    if (op) { const L = st.chat[curStep()] || [], m = L[L.length - 1], o = m && m.opts && m.opts[+op.dataset.opt]; if (o && o.go) location.hash = o.go; else if (o && o.send) aiSend(o.send, o.mod); return; }
+    const sd = e.target.closest('[data-send]'); if (sd) { aiSend(sd.dataset.send); return; }
+    if (op) { const L = st.chat[chatK(curStep())] || [], m = L[L.length - 1], o = m && m.opts && m.opts[+op.dataset.opt]; if (o && o.go) location.hash = o.go; else if (o && o.send) aiSend(o.send, o.mod); return; }
     if (pg) { pickSend(pg.dataset.pkgo === 'half'); return; }
     if (a) apply(a.dataset.apply, a.dataset.ap);
-    else if (f) { const m = (st.chat[curStep()] || []).find(q => q.who === 'run' && q.id === f.dataset.full); if (m) { m.full = !m.full; const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; } }
+    else if (f) { const m = (st.chat[chatK(curStep())] || []).find(q => q.who === 'run' && q.id === f.dataset.full); if (m) { m.full = !m.full; const top = logEl.scrollTop; paintLog(); logEl.scrollTop = top; } }
     else if (x) { const inp = $('#v3-ag-input'); inp.value = x.dataset.ex; inp.focus(); inp.dispatchEvent(new Event('input')); }
   }
 
@@ -6027,7 +6295,7 @@ window.FLP = (function () {
     const r = run(id); if (!r) return; const k = soloK(r.step);
     if (r.step === 's-5-2') { if (st.p5.passed) { toast('사수 확인이 끝난 결과는 해제할 수 없습니다.'); return; } st.p5.applied = null; }
     else if (r.step === 's-6-2') st.ap6 = st.ap6.filter(x => x !== id);
-    else if (k) { st.x.solo[k].ap = st.x.solo[k].ap.filter(x => x !== id); st.x.solo[k].ev = st.x.solo[k].ap.slice(); }
+    else if (k) { if (ptDone()) { toast('PT를 이미 제출했습니다. 제출한 PT의 근거는 바뀌지 않습니다.'); return; } st.x.solo[k].ap = st.x.solo[k].ap.filter(x => x !== id); ev8Changed(); toast('PT에서 뺐습니다. 분석 결과는 대화에 남아 있습니다.'); return; }
     else if (r.step === 's-7-2') { if (st.x.eff2 && st.x.eff2.id === id) { toast('채택한 기간의 결과는 해제할 수 없습니다.'); return; } st.p7.ap = st.p7.ap.filter(x => x !== id); }
     else if (r.step === 's-7-4') { if (st.p7.nowPassed) { toast('사수 확인이 끝난 결과는 해제할 수 없습니다.'); return; } st.p7.nowAp = st.p7.nowAp.filter(x => x !== id); }
     else if (r.step === 's-7-5') st.p7.ruleAp = null;
@@ -6660,28 +6928,21 @@ window.FLP = (function () {
     return ['인계한 규칙(' + nm + ')으로 계산하면 ' + (r.fired ? '기록 기간 중 첫 경보는 ' + r.day + '입니다. ' : last + '까지 경보가 울리지 않습니다. ') + r.note, '기준선 계산에 필요한 이전 28일은 실습용 모의 자료입니다. 실제 경보 이력이 아닙니다.'];
   }
   const soloRuleHTML = k => { const t = soloRuleText(k); return t[0] ? `<div class="flp-reveal"><b>인계한 감시 규칙을 이번 사건에 적용해 보면</b><p>${esc(t[0])}</p>${t[1] ? `<p class="inv-note">${esc(t[1])}</p>` : ''}</div>` : ''; };
-  const soloBoth = () => { const it = opsRule(); if (!it || !it.p || !st.x.solo.A.back || !st.x.solo.B.back) return ''; const a = FLE.soloRule('A', it.p).fired, b = FLE.soloRule('B', it.p).fired; return ' ' + (a !== b ? '내 감시 규칙은 사건 ' + (a ? 'A' : 'B') + '에서만 울렸습니다. 같은 규칙이 한 사건에서만 울린 이유를 PT에서 설명해 보세요.' : '내 감시 규칙은 두 사건에서 ' + (a ? '모두 울렸습니다' : '모두 울리지 않았습니다') + '. 경보는 같았는데 먼저 확인할 자료가 달라진 이유를 PT에서 설명해 보세요.'); };
   // ---------- PART 8 개인 실무 프로젝트 ----------
   const p8S = () => st.x.solo[P8K];
   const P8_ASK = { A: 'N-12를 긴급 점검할지', B: 'S-08을 세울지' };
   const p8Line = () => FLE.soloPub(P8K).zone + '의 F 상승 건에서 ' + P8_ASK[P8K] + '와 누구에게 무엇을 먼저 요청할지를, 지난달 E-Bay 사례를 참고해 교대 회의에 제안합니다.';
   const evText = r => { const t = FLA.tableOf(r); return t.head.join(' | ') + '\n' + t.rows.map(x => x.join(' | ')).join('\n') + (r.tool === 'daycmp' && t.foot ? '\n' + t.foot : ''); };
-  const p8Files = () => { const c = FLE.soloPub(P8K); return [['대상 구역 고정 모니터 일평균', c.days[0] + '~' + c.days[c.days.length - 1] + ' · 6일']].concat(c.kinds.map(q => [q[1], '같은 기간'])).concat([['지난달 E-Bay 건 점검 요청서와 결과', '지난달의 비슷한 건 · 당시 담당자 작성']]); };
+  const p8Files = () => { const c = FLE.soloPub(P8K); return [['대상 구역 고정 모니터 일평균', c.days[0] + '~' + c.days[c.days.length - 1] + ' · 6일']].concat(c.kinds.map(q => [q[1].replace(/ \(ppb\)/, ''), c.days[0] + '~' + c.days[c.days.length - 1] + ' · 6일'])).concat([['지난달 E-Bay 건 점검 요청서와 결과', '지난달의 비슷한 건 · 당시 담당자 작성']]); };
   const p8Mail = () => { const c = FLE.soloPub(P8K); return ['E-Bay 건의 운영안 잘 받았습니다. 이번에 새로 들어온 건은 분석부터 회의 보고까지 맡아 주세요.', c.from + '에서 올라온 내용입니다. ' + c.brief.slice(0, 2).join(' '), '회의에서는 이런 주장이 나왔습니다. 「' + c.claim + '」 맞는지는 아직 확인하지 못했습니다.', '지난달 E-Bay 건을 정리한 점검 요청서와 결과를 같이 첨부합니다. 이번 건이 같은 원인인지는 직접 판단해 주세요.', '내일 교대 회의에서는 ' + P8_ASK[P8K] + '와, 누구에게 무엇을 먼저 요청할지 의견부터 들려주세요.', '판단에 쓴 수치와 표는 PT에 정리해 주세요. 지금 자료로 말할 수 없는 것이 있다면 무엇을 더 확인해야 하는지도 부탁합니다.']; };
   const mailHTML = (who, sub, ps) => `<div class="mentor"><small>${esc(who)}</small>${ps.map(esc).join('<br>')}</div>`;
   function renderBrief8() {
-    const root = $('#x-p8-brief'); if (!root) return; const c = FLE.soloPub(P8K), S = p8S();
-    let h = `<div class="v3-sec"><h3>01. 사수의 업무 요청</h3><div class="v3-sec-b"><p><b>[검토 요청] ${esc(c.title)} · 내일 교대 회의 전 확인</b></p>${mailHTML('기반기술팀 사수', '', p8Mail())}<p class="inv-note">첨부 ${p8Files().length}건: ${p8Files().map(f => esc(f[0])).join(', ')}</p></div></div>`;
-    h += `<div class="v3-sec"><div class="v3-sec-b"><details class="flp-cd"><summary>진행 및 제출 안내</summary><ul><li>8-2에서 AI와 함께 분석하고, 8-3에서 PT를 씁니다. 두 화면은 언제든 오갈 수 있습니다.</li><li>AI에게 계산, 접근 방법, 가설에 대한 반론, 조치에 대한 의견까지 물어볼 수 있습니다. 받아들일지는 직접 정합니다.</li><li>「내일」은 사건 속 시점입니다. 실습에는 타이머가 없고, 실제 제출 기한은 과정 공지에서 안내합니다.</li><li>PART 5~7과 달리 순서를 안내하지 않고, 사수가 중간에 확인해 주지도 않습니다.</li><li>회의 다음 날의 관측은 첫 제출 뒤에 공개됩니다.</li><li>제출 후 담당 현직자의 서면 피드백을 받습니다. 점수는 매기지 않습니다. 리포트를 받은 뒤 PT를 고쳐 볼 수 있습니다.</li></ul></details></div></div>`;
-    h += `<div class="row">${S.start ? '<button type="button" class="primary" data-go="s-8-2">분석 화면으로</button>' : '<button type="button" class="primary" data-act="p8-start">분석 시작하기</button>'}</div>`;
-    root.innerHTML = h;
+    const root = $('#x-p8-brief'); if (!root) return; const S = p8S();
+    root.innerHTML = `<div class="v3-sec"><h3>사수의 업무 요청</h3><div class="v3-sec-b">${mailHTML('기반기술팀 사수', '', p8Mail())}</div></div>`
+      + `<div class="v3-sec p8-info"><div class="v3-sec-b">${fold('진행 및 제출 안내', '<ul><li>8-2에서 AI와 함께 분석하고, 8-3에서 PT를 씁니다. 두 화면은 언제든 오갈 수 있습니다.</li><li>「내일」은 사건 속 시점입니다. 실습에는 타이머가 없고, 실제 제출 기한은 과정 공지에서 안내합니다.</li><li>PART 5~7과 달리 순서를 안내하지 않고, 사수가 중간에 확인해 주지도 않습니다.</li><li>회의 다음 날의 관측은 첫 제출 뒤에 공개됩니다.</li><li>제출 후 담당 현직자의 서면 피드백을 받습니다. 점수는 매기지 않습니다. 리포트를 받은 뒤 PT를 고쳐 볼 수 있습니다.</li></ul>')}</div></div>`
+      + `<div class="row p8-go">${S.start ? '<button type="button" class="primary" data-go="s-8-2">분석 화면으로</button>' : '<button type="button" class="primary" data-act="p8-start">분석 시작하기</button>'}</div>`;
   }
-  function renderWork8() {
-    const top = $('#x-p8-top'), root = $('#x-p8-work'); if (!root || !top) return; const S = p8S(); S.ev = S.ap.slice();
-    top.innerHTML = `<p class="p8-hello">사수가 전달한 자료 ${p8Files().length}건을 읽을 수 있고, 요청하시면 계산합니다. 접근 방법을 같이 정하거나, 세운 가설에 반론을 드릴 수도 있습니다.<br>결론과 조치는 직접 정해 주세요. 무엇부터 확인할까요?</p><p class="inv-note">자료는 오른쪽 「업무 자료」에 있습니다. 결과 카드의 「PT에 담기」를 누르면 PT의 근거로 들어갑니다.</p>`;
-    const ap = S.ap.map(run).filter(Boolean);
-    root.innerHTML = sec('', 'PT에 담은 근거 ' + ap.length + '건', (ap.length ? ap.map(r => runBox(r, { open: false })).join('') : '<div class="flp-none">아직 담은 근거가 없습니다. PT를 제출하려면 한 건 이상 담아야 합니다.</div>')) .replace('<h3>. ', '<h3>') + `<div class="row"><button type="button" class="primary" data-go="s-8-3">PT 작성으로</button></div>`;
-  }
+  function renderWork8() { const S = p8S(); S.ev = S.ap.slice(); renderMat8(); }
   function renderAfter8() {
     const a = $('#x-p8-after'), b = $('#x-p8-after2'); if (!a || !b) return; let P = null; try { P = FLP8.state(); } catch (e) { }
     if (!window.FLP8 && !renderAfter8.w) { renderAfter8.w = 1; window.addEventListener('load', () => render('s-8-4'), { once: true }); }   // 8-4에서 새로 고치면 PT 모듈이 아직 없다
@@ -6698,43 +6959,6 @@ window.FLP = (function () {
   }
   function memo8Save() { const t = D('memo8').trim(); if (!t) { setMsg('memo8-msg', '남길 내용을 적어 주세요. 지금 적지 않아도 다음으로 갈 수 있습니다.'); return; } st.x.memo8 = { text: t, at: now() }; D('memo8-edit', ''); D('memo8-later', ''); save(); renderAfter8(); refreshNav(); toast('메모를 남겼습니다.'); }
   function p8Start() { const S = p8S(); if (!S.start) S.start = { text: '', at: now() }; save(); refreshNav(); location.hash = 's-8-2'; }
-  function p8Ev(id) { const S = p8S(); S.ev = S.ev || []; S.ev = S.ev.includes(id) ? S.ev.filter(x => x !== id) : S.ev.concat([id]); save(); renderWork8(); refreshNav(); toast(S.ev.includes(id) ? 'PT에 담았습니다. 8-3의 「내 실행 기록」에서 볼 수 있습니다.' : 'PT에서 뺐습니다.'); }
-  // (이전 구성) 독립 사건 A, B
-  function renderSolo(k) {
-    const root = $('#x-solo-' + k); if (!root) return; const c = FLE.soloPub(k), S = st.x.solo[k], left = 3 - S.reqs.length, K = x => 'so' + k + '-' + x;
-    let h = `<div class="v3-sec"><h3>01. 교대 보고</h3><div class="v3-sec-b"><div class="mentor"><small>기반기술팀 사수</small>${k === 'A' ? 'E-Bay 건은 운영안까지 인계했습니다. 그 뒤 다른 구역에서 F 상승 보고가 두 건 올라왔습니다. E-Bay에서 한 것처럼, 장비를 의심하기 전에 무엇이 언제부터 어떻게 달라졌는지부터 확인하세요. 두 건의 인계서는 마지막 PT에도 들어갑니다.' : '두 번째 건입니다. 사건 A나 E-Bay와 같은 원인이라고 미리 정하지 말고, 이 구역의 기록으로 판단하세요.'}</div><div class="mentor"><small>${esc(c.from)} · ${esc(c.zone)}</small>${c.brief.map(esc).join('<br>')}</div><p>이번에는 순서를 안내하지 않습니다. 무엇을 볼지, 어디까지 말할 수 있는지 스스로 정합니다. 회의에서 나온 다른 팀의 주장은 이렇습니다: 「${esc(c.claim)}」</p></div></div>`;
-    h += sec('02', '처음 받은 기록', tbl(['기록'].concat(c.days), [['대상 구역 고정 모니터 일평균 (ppb)'].concat(c.y.map(v => v.toFixed(2)))], ''));
-    h += sec('03', '첫 판단', S.start ? said('자료를 보기 전의 판단', S.start.text) : `<div class="flp-form">${fld(K('guess'), '지금 가장 그럴듯한 설명과, 그 판단을 바꿀 관측', '확인한 사실과 추정을 나눠 적습니다')}<div class="row"><button type="button" class="primary" data-act="so-start" data-k="${k}">남기고 조사 시작</button>${msgEl(K('msg1'))}</div></div>`);
-    if (S.start) {
-      let b = `<p>자료는 다섯 종류 가운데 <b>세 건</b>까지 받을 수 있습니다. 남은 요청 ${left}건.</p>`;
-      if (S.reqs.length) b += tbl(['기록'].concat(c.days), S.reqs.map(q => { const g = FLE.soloGive(k, q.kind); return [g[0]].concat(g[1].map(v => typeof v === 'number' && v < 10 ? v.toFixed(2) : v)); }), '') + more('요청한 순서와 이유', S.reqs.map((q, i) => said((i + 1) + '. ' + FLE.soloGive(k, q.kind)[0], q.why)).join(''), false, 'flp-cd');
-      if (left > 0 && !S.hand) b += `<div class="flp-form"><label class="f"><b>요청할 자료</b><select data-d="${K('kind')}"><option value="">자료 선택</option>${c.kinds.filter(x => !S.reqs.some(q => q.kind === x[0])).map(x => `<option value="${x[0]}"${D(K('kind')) === x[0] ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>${fld(K('why'), '이 자료로 가르려는 두 설명', '기록을 보기 전에 무엇과 무엇을 비교할지 적습니다', 1)}<div class="row"><button type="button" data-act="so-req" data-k="${k}">자료 요청</button>${msgEl(K('msg2'))}</div></div>`;
-      const ap = S.ap.map(run).filter(Boolean);
-      b += `<p class="inv-note">받은 기록의 기간 평균은 오른쪽 「AI 분석」에서 계산할 수 있습니다. 「적용」하면 아래에 모입니다.</p>` + ap.map(r => runBox(r, { max: 8 })).join('');
-      h += sec('04', '자료 요청과 분석', b);
-      if (S.hand) {
-        const R = FLE.soloReveal(k);
-        h += sec('05', '인계서', fin('제출한 인계서', esc(S.hand.at) + '에 제출했습니다.', [['잠정 판단', S.hand.judge], ['근거로 쓴 기록', S.hand.evid], ['누구에게 무엇을 먼저 요청할지', S.hand.ask], ['다시 조사할 조건', S.hand.redo]]));
-        h += sec('06', '다음 교대조의 회신', `<div class="mentor"><small>다음 교대조 · 인계 후 확인된 관측</small>${esc(R.follow)}</div><p class="inv-note">인계서를 낼 때는 볼 수 없었던 자료입니다. 내 인계서는 위에 그대로 남아 있습니다.</p>`);
-        const soloNext = k => { const o = k === 'A' ? 'B' : 'A', O = st.x.solo[o]; return O.hand ? `<div class="banner"><span>두 사건을 모두 인계했습니다. PT 과제를 시작할 수 있습니다.${soloBoth()}</span><button type="button" class="xb primary" data-go="s-8-3">PT 과제 확인 →</button></div>` : `<div class="banner warn"><span>사건 ${o} 인계서가 남았습니다. 두 사건을 모두 인계하면 PT가 열립니다. 먼저 낸 사건 ${k}의 회신과 인계서는 그대로 남습니다.</span><button type="button" class="xb primary" data-go="${o === 'A' ? 's-8-1' : 's-8-2'}">사건 ${o} ${O.start ? '이어서 하기' : '시작하기'} →</button></div>`; };
-        h += sec('07', '다시 판단하기', S.back ? said('회신을 보고 유지하거나 고친 판단', S.back.text) : `<div class="mentor"><small>기반기술팀 사수</small>회신을 확인한 지금, 처음 쓴 인계서에서 어떤 판단을 유지하고 어떤 판단을 고치겠습니까? 그렇게 보는 근거가 된 관측도 적어 주세요. 현업 해설은 이 글을 남긴 뒤에 열립니다.</div><div class="flp-form">${fld(K('back'), '유지하거나 고칠 판단과 그 근거', '인계서의 어느 문장을 유지하거나 고치는지, 회신의 어느 값 때문인지 적습니다')}<div class="row"><button type="button" class="primary" data-act="so-back" data-k="${k}">남기고 현업 해설 보기</button>${msgEl(K('msg4'))}</div></div>`);
-        if (S.back) h += sec('08', '현업 해설', `<div class="flp-reveal"><b>현업에서는</b><ul>${R.review.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` + soloRuleHTML(k)) + soloNext(k);
-      } else if (S.reqs.length) {
-        h += sec('05', '인계서', `<p>다음 교대조에 넘길 내용입니다. 제출하면 고칠 수 없고, 다음 교대조의 회신이 옵니다.</p><div class="flp-form">` + fld(K('judge'), '잠정 판단', '지금 자료로 어디까지 말할 수 있는지, 다른 팀의 주장을 어떻게 보는지 적습니다') + fld(K('evid'), '근거로 쓴 기록', '어느 기록의 어느 날 값을 무엇과 비교했는지 적습니다') + fld(K('ask'), '누구에게 무엇을 먼저 요청할지', '한 가지만 요청할 수 있습니다', 1) + fld(K('redo'), '다시 조사할 조건', '어떤 값이 나오면 판단을 다시 볼지 적습니다', 1) + `<div class="row"><button type="button" class="primary" data-act="so-hand" data-k="${k}">인계서 제출</button>${msgEl(K('msg3'))}</div></div>`);
-      }
-    }
-    root.innerHTML = h;
-  }
-  function soloAct(k, what) {
-    const S = st.x.solo[k], K = x => 'so' + k + '-' + x;
-    if (what === 'start') { if (val(K('guess')).length < 20) { setMsg(K('msg1'), '20자 이상 적으세요.'); return; } S.start = { text: val(K('guess')), at: now() }; }
-    else if (what === 'req') { if (!D(K('kind'))) { setMsg(K('msg2'), '요청할 자료를 고르세요.'); return; } if (val(K('why')).length < 10) { setMsg(K('msg2'), '가르려는 두 설명을 10자 이상 적으세요.'); return; } if (S.reqs.length >= 3) return; S.reqs.push({ kind: D(K('kind')), why: val(K('why')), at: now() }); D(K('kind'), ''); D(K('why'), ''); }
-    else if (what === 'hand') { if (val(K('judge')).length < 20 || val(K('evid')).length < 20) { setMsg(K('msg3'), '잠정 판단과 근거를 20자 이상씩 적으세요.'); return; } if (val(K('ask')).length < 15 || val(K('redo')).length < 15) { setMsg(K('msg3'), '요청할 일과 다시 조사할 조건을 15자 이상씩 적으세요.'); return; } S.hand = { judge: val(K('judge')), evid: val(K('evid')), ask: val(K('ask')), redo: val(K('redo')), at: now() }; }
-    else if (what === 'back') { if (val(K('back')).length < 20) { setMsg(K('msg4'), '유지하거나 고칠 판단과 근거를 20자 이상 적으세요.'); return; } S.back = { text: val(K('back')), at: now() }; }
-    save(); renderSolo(k); syncPanel(); refreshNav();
-  }
-
-  // ---------- 그리기와 이벤트 ----------
   const RENDER = { 's-7-1': renderP7Own, 's-5-3': renderRaw, 's-6-1': renderHyp, 's-6-3': renderCounter, 's-7-6': renderOps, 's-8-1': renderBrief8, 's-8-2': renderWork8, 's-8-4': renderAfter8, 's-5-2': renderP5, 's-5-4': renderP5R, 's-6-2': renderInv, 's-6-4': renderInsp, 's-6-5': renderReveal, 's-7-2': () => { renderEff(); renderEff2(); }, 's-7-4': renderNow, 's-7-5': renderRule };
   // 7-2에서 채택을 바꾼 뒤 PT로 오면 알린다. 본문은 자동으로 바꾸지 않는다
   const effSig = () => (st.x.eff2 ? st.x.eff2.id + '|' + st.x.eff2.at : '');
@@ -6754,8 +6978,8 @@ window.FLP = (function () {
     'rv-tab': b => { D('rv-tab', b.dataset.i); renderReveal(); }, 'rv-save': () => { const v = D('rv-text').trim() || (st.x.refl6 ? st.x.refl6.text : ''); if (!v) return; st.x.refl6 = { text: v, at: now() }; save(); renderReveal(); toast('돌아보기를 저장했습니다.'); },
     'eff2-edit': () => { D('eff2-edit', '1'); if (st.x.eff2) D('eff2-pick', st.x.eff2.id); renderEff2(); }, 'eff-ack': () => { D('eff-ack', effSig()); save(); effNote(); }, 'eff-cmp': () => { D('eff-cmp', D('eff-cmp') ? '' : '1'); effNote(); },
     'raw-check': rawCheck, 'raw-save': rawSave, 'hyp-save': hypSave, 'ct-save': ctSave, 'ct-edit': () => { D('ct-edit', '1'); renderCounter(); }, 'eff2-save': eff2Save, 'ops-save': opsSave,
-    'p8-start': p8Start, 'p8-ev': b => p8Ev(b.dataset.id),
-    'so-start': b => soloAct(b.dataset.k, 'start'), 'so-req': b => soloAct(b.dataset.k, 'req'), 'so-hand': b => soloAct(b.dataset.k, 'hand'), 'so-back': b => soloAct(b.dataset.k, 'back'),
+    'p8-start': p8Start, 'att-p8-0': () => matView(0), 'att-p8-1': () => matView(1), 'att-p8-2': () => matView(2), 'att-p8-3': () => matView(3), 'att-p8-4': () => matView(4), 'att-p8-5': () => matView(5), 'att-p8-6': () => matView(6),
+    'ev-open': b => { evOpen = evOpen === b.dataset.s ? '' : b.dataset.s; evSync(); }, 'ev-link': b => evLink(b.dataset.id, b.dataset.s),
     'p7-eff': () => { effSubmit(); renderEff2(); }, 'now-submit': nowSubmit, pick: b => pick(+b.dataset.i), unpick: b => { st.p7.picks.splice(+b.dataset.i, 1); save(); renderRule(); }, valid: b => validate(+b.dataset.i), interp,
   };
   function boot() {
@@ -6815,9 +7039,9 @@ window.FLP = (function () {
     if (x.ops) put('p7', '운영안 인계', '권고: ' + x.ops.pick + '\n이유: ' + x.ops.why + '\n적용 중단 조건: ' + x.ops.stop + '\n넘길 말: ' + x.ops.note, 's-7-6');
     { const S = x.solo[P8K], c = FLE.soloPub(P8K), evs = (S.ev || []).map(run).filter(Boolean);
       put('p8', '업무 요청', S.start ? c.title + ' · ' + c.zone + '\n분석 시작: ' + S.start.at : '', 's-8-1');
-      put('p8', '분석에 쓴 조건', S.ap.map(run).filter(Boolean).map(r => '[' + r.name + '] ' + FLA.TOOL_KO[r.tool] + '\n' + cs(r)).join('\n\n'), 's-8-2');
+      put('p8', '분석에 쓴 조건', S.ap.map(run).filter(Boolean).map(r => '[분석 ' + noOf(r) + ' · ' + r.name + '] ' + FLA.TOOL_KO[r.tool] + '\n' + cs(r)).join('\n\n'), 's-8-2');
       put('p8', 'AI에 보낸 요청', st.runs.filter(r => r.step === 's-8-2' || r.step === 's-8-3').map(r => '- ' + r.text.replace(/\n/g, ' ')).join('\n'), 's-8-2');
-      put('p8', 'PT에 담은 근거', evs.map(r => '[' + r.name + '] ' + FLA.TOOL_KO[r.tool] + '\n' + evText(r)).join('\n\n'), 's-8-2'); }
+      put('p8', 'PT에 담은 근거', evs.map(r => '[분석 ' + noOf(r) + ' · ' + r.name + '] ' + SEC8N[secOf(r.id)] + ' · ' + FLA.TOOL_KO[r.tool] + '\n' + evText(r)).join('\n\n'), 's-8-2'); }
     put('p7', '점수', p.interp ? (nw ? '지금 방식(기준값 1.50): ' + nw.base.toFixed(2) + ', 기준값만 낮췄을 때 가장 낮은 점수: ' + nw.best.toFixed(2) + ' (기준값 ' + nw.limit.toFixed(2) + ')\n' : '') + '내 설정: 학습 ' + p.interp.train.toFixed(2) + ' → 검증 ' + p.interp.valid.toFixed(2) + '\n검증한 후보: ' + p.picks.filter(k => k.valid).map(k => FLA.KO_P(k.p) + ' 학습 ' + k.train.toFixed(2) + ' / 검증 ' + k.valid.valid.toFixed(2) + ' (' + k.valid.label + ')').join(' ; ') : '', 's-7-5');
     put('p7', '해석', p.interp ? p.interp.text : '', 's-7-5');
     return L.filter(x => x.part === 'p8').concat(L.filter(x => x.part !== 'p8'));
@@ -6842,11 +7066,11 @@ window.FLP = (function () {
       case 's-8-1': return R(x.solo[P8K].start, x.solo[P8K].start ? '분석 시작' : seen ? '열람' : '');
       case 's-8-2': { const S = x.solo[P8K], n = (S.ev || []).length; return n ? R(1, '근거 ' + n + '건 담음') : R(0, S.ap.length ? '분석 중' : ''); }
       case 's-8-3': return P8 && P8.submitted ? R(1, '제출 완료') : R(0, P8 && Object.values(P8.doc || {}).some(d => d && d.text && d.text.trim()) ? '작성 중' : '');
-      case 's-8-4': return P8 && P8.submitted ? R(1, P8.review ? (P8.final && P8.final.exported ? '경험정리 완료' : P8.seen ? '리포트 확인' : '리포트 도착') : 'PT 제출 완료 · 검수 대기') : R(0, '');
+      case 's-8-4': return P8 && P8.submitted ? R(1, FLP8.status().toc) : R(0, '');
     }
     return R(seen, '');
   }
-  return { boot, ok, next, aiOn, aiSend, items, render, stat, state: () => st, reset() { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); } };
+  return { boot, ok, next, aiOn, aiSend, items, render, stat, state: () => st, line8: () => p8Line(), ev8, evHTML, evBox, soloSync, fileView, ev8Count: () => p8S().ap.map(run).filter(Boolean).length, reset() { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); } };
 })();
 </script>
 <script>
@@ -7171,11 +7395,11 @@ window.FLP = (function () {
     if (on) app.classList.add('agent-off'); else { const sv = ls.get('fl3-agent'); app.classList.toggle('agent-off', !(sv === null ? window.innerWidth >= 1200 : sv === '1')); }
   };
   // 아래 버튼의 이름은 탭 이름 그대로다(관찰 노트 / AI 분석 · 채팅 · PT 인터뷰)
-  const fabNames = () => { const iv = agTab('iv'), a = iv && !iv.hidden ? iv : agTab('chat'), m = agTab('memo'), fa = $('#v3-ai-fab'), fm = $('#v3-memo-fab'); if (a && fa.textContent !== a.textContent) fa.textContent = a.textContent; if (m && fm.textContent !== m.textContent) fm.textContent = m.textContent; };
+  const fabNames = () => { const iv = agTab('iv'), a = iv && !iv.hidden ? iv : agTab('chat').hidden && agTab('mat') && !agTab('mat').hidden ? agTab('mat') : agTab('chat'), m = agTab('memo'), fa = $('#v3-ai-fab'), fm = $('#v3-memo-fab'); if (a && fa.textContent !== a.textContent) fa.textContent = a.textContent; if (m && fm.textContent !== m.textContent) fm.textContent = m.textContent; };
   new MutationObserver(fabNames).observe(document.querySelector('.v3-ag-tabs'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const fabOpen = k => { setAgent(true); const t = agTab(k); if (t && !t.hidden && t.getAttribute('aria-selected') !== 'true') t.click(); };
   $('#v3-memo-fab').addEventListener('click', () => fabOpen('memo'));
-  $('#v3-ai-fab').addEventListener('click', () => { const iv = agTab('iv'); fabOpen(iv && !iv.hidden ? 'iv' : 'chat'); });
+  $('#v3-ai-fab').addEventListener('click', () => { const iv = agTab('iv'), mt = agTab('mat'); fabOpen(iv && !iv.hidden ? 'iv' : agTab('chat').hidden && mt && !mt.hidden ? 'mat' : 'chat'); });
   $('#v3-sheet-bd').addEventListener('click', () => { if (sheet()) setAgent(false); });
   $('#v3-sheet-x').addEventListener('click', () => { if (sheet()) setAgent(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet() && !app.classList.contains('agent-off') && !document.querySelector('dialog[open], .v3-modal:not([hidden])')) setAgent(false); });
@@ -7779,7 +8003,7 @@ window.FLP = (function () {
     if (!obj(v.doc) || !Object.keys(v.doc).every(k => SK.includes(k) && obj(v.doc[k]) && str(v.doc[k].text) && SRC.includes(v.doc[k].src))) return null;
     o.doc = v.doc;
     if (v.gen != null) { if (!obj(v.gen) || !text(v.gen.at) || !['ai', 'mine'].includes(v.gen.mode)) return null; o.gen = v.gen; }
-    if (v.submitted != null) { const b = v.submitted; if (!obj(b) || !text(b.at) || !opt(b.at_iso, str) || !secMap(b.secs) || !arr(b.items) || !b.items.every(x => obj(x) && str(x.t) && str(x.v) && opt(x.none, str)) || !opt(b.iv, obj)) return null; o.submitted = b; }
+    if (v.submitted != null) { const b = v.submitted; if (!obj(b) || !text(b.at) || !opt(b.at_iso, str) || !secMap(b.secs) || !arr(b.items) || !b.items.every(x => obj(x) && str(x.t) && str(x.v) && opt(x.none, str)) || !opt(b.iv, obj)) return null; if (!arr(b.ev) || !b.ev.every(e => obj(e) && str(e.sec) && arr(e.head) && arr(e.rows) && arr(e.lines) && arr(e.skip) && arr(e.cond))) b.ev = []; o.submitted = b; }
     if (v.review != null) { const r = v.review; if (!o.submitted || !obj(r) || !text(r.at) || !text(r.overall) || !secMap(r.secs) || !arr(r.asks) || !r.asks.every(str) || !opt(r.by, str)) return null; o.review = r; }
     if (v.seen != null) { if (!o.review || !text(v.seen)) return null; o.seen = v.seen; }
     if (v.final != null) { const f = v.final; if (!o.seen || !obj(f) || !secMap(f.secs) || !arr(f.checks) || !opt(f.exported, e => obj(e) && text(e.at)) || typeof f.with_report !== 'boolean' || !opt(f.hist, h => arr(h) && h.every(x => obj(x) && text(x.at) && secMap(x.secs) && opt(x.from, str)))) return null; o.final = f; }
@@ -7849,7 +8073,7 @@ window.FLP = (function () {
     { id: 'q4', sec: 's3', cites: () => [cite('p5', '추세 정리 결과'), cite('p6', 'AI 결과 검증'), cite('p6', '현장 측정')], q: 'AI가 낸 분석 결과를 무엇으로 확인했나요? 요청에 적지 않아 AI가 정한 조건이 있었다면, 그것을 어떻게 다뤘는지도 말해 주세요.' },
     { id: 'q5', sec: 's4', num: true, cites: () => [cite('p6', '점검 결과'), cite('p7', '조치 효과')], q: '점검 결과는 어땠고 어떤 조치가 있었나요? 조치로 줄어든 양은 얼마로 봤고, 어떻게 구했는지도 말해 주세요.' },
     { id: 'q6', sec: 's5', cites: () => [cite('p7', '감시 규칙 설정'), cite('p7', '점수'), cite('p7', '해석')], q: '같은 일이 다시 생기지 않게 누구에게 무엇을 요청하겠나요? 감시 규칙은 어떻게 두겠는지도 이유와 함께 말해 주세요.' },
-    { id: 'q7', sec: 's5', cites: () => [cite('p8', '독립 사건 A 인계'), cite('p8', '독립 사건 B 인계')], q: '마지막 질문입니다. 독립 사건 두 건 가운데 한 건을 골라 주세요. 인계할 때의 판단과 회신을 본 뒤 고친 판단은 각각 무엇이었나요? E-Bay에서 익힌 순서 가운데 무엇을 그대로 썼는지도 말해 주세요.' },
+    { id: 'q7', sec: 's5', cites: () => [cite('p8', 'PT에 담은 근거')], q: '마지막 질문입니다. 개인 실무 과제에서 처음 세운 가설과 근거를 본 뒤의 판단은 각각 무엇이었나요? E-Bay에서 익힌 순서 가운데 무엇을 그대로 썼는지도 말해 주세요.' },
   ];
   // the question card: the first sentence (up to its question mark) is the title and the rest is the line under it; the words are q.q, only split
   IVQ.forEach(q => { let s = q.q, pre = ''; const m = s.match(/^(마지막 질문입니다\.)\s*/); if (m) { pre = m[1] + ' '; s = s.slice(m[0].length); } const k = s.indexOf('?'); q.t = s.slice(0, k + 1); q.h = (pre + s.slice(k + 1).trim()).trim(); });
@@ -8096,7 +8320,8 @@ window.FLP = (function () {
   const CHIP = { ai: 'AI가 문장 다듬음', mine: '내 답변 그대로', guard: '내 답변 그대로 · AI 문장에 답변에 없는 숫자가 있어 쓰지 않음', long: '내 답변 그대로 · AI 문장이 답변보다 많이 길어 쓰지 않음', me: '직접 씀' };
   const chipHTML = src => (src ? `<span class="p8-chip ${src}">${esc(CHIP[src])}</span>` : '');
   const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 72) + 'px'; };
-  const roSecs = secs => SECS.map(([s, n]) => `<div class="p8-sec ro"><div class="p8-sec-h"><b>${esc(n)}</b></div><div class="p8-ro">${secs[s] && secs[s].trim() ? br(secs[s]) : '<span class="none">(비어 있음)</span>'}</div></div>`).join('');
+  const evOf = (ev, s) => { const F = window.FLP; if (!arr(ev) || !F || !F.evHTML) return ''; try { return ev.filter(e => e.sec === s).map(e => F.evHTML(e)).join(''); } catch (e) { return ''; } };
+  const roSecs = (secs, ev) => SECS.map(([s, n], i) => `<div class="p8-sec ro"><div class="p8-sec-h"><b>${String(i + 1).padStart(2, '0')}. ${esc(n)}</b></div>${evOf(ev, s)}<div class="p8-ro">${secs[s] && secs[s].trim() ? br(secs[s]) : '<span class="none">(비어 있음)</span>'}</div></div>`).join('');
   // before the interview has filled anything in: an empty state in place of the five fields, shown only until its button has been pressed once (or an answer exists)
   const docEmpty = st => !st.submitted && !Object.keys(st.doc || {}).length && !Object.keys((st.iv && st.iv.a) || {}).length && !rawGet(esKey());
   const esOff = () => { try { localStorage.setItem(esKey(), '1'); } catch (x) { } };
@@ -8114,14 +8339,21 @@ window.FLP = (function () {
     if (!on || !p.hidden) return;
     p.hidden = false; sp.classList.add('on'); b.setAttribute('aria-expanded', 'true'); renderMine();
   }
+  const evBox = s => { try { return window.FLP && FLP.evBox && !demoOn ? FLP.evBox(s) : ''; } catch (e) { return ''; } };
+  // 근거를 붙이거나 뺄 때: 쓰던 문장은 건드리지 않고 근거 자리만 다시 그린다
+  function evSync() { if (own.st.submitted) return; document.querySelectorAll('#p8-doc .p8-evs').forEach(b => { const h = evBox(b.dataset.s); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } }); guideSync(); if (V3.cur() === 's-8-3') { renderMine(); renderSubLight(); } }
+  function preview() {
+    if (!window.FLP || !FLP.fileView) return; const secs = {}; SK.forEach(s => { secs[s] = own.st.doc[s] ? own.st.doc[s].text : ''; });
+    FLP.fileView('PT 전체 미리보기', own.st.submitted ? '제출본' : '제출하면 현직자가 이 모양으로 봅니다', `<p class="p8-reqline"><b>업무 요청</b> ${esc(FLP.line8())}</p><div class="p8-prev">${roSecs(own.st.submitted ? own.st.submitted.secs : secs, own.st.submitted ? own.st.submitted.ev : FLP.ev8())}</div>`);
+  }
   function renderDoc() {
     const box = $('p8-doc'); if (!box) return; const st = own.st;
     renderVers();
     const sec = $('s-8-3'), e = docEmpty(st), sv = $('pt-savest'); if (sec) sec.classList.toggle('p8-isempty', e); waitView(st, e);
     if (sv && own.unread) { sv.textContent = '저장된 PART 8 기록을 읽지 못해 빈 상태로 시작합니다.'; sv.classList.add('warn'); }
     if (e) { box.innerHTML = emptyHTML(); return; }
-    if (st.submitted) { box.innerHTML = roSecs(st.submitted.secs); return; }
-    box.innerHTML = SECS.map(([s, n, h]) => { const d = st.doc[s]; return `<div class="p8-sec" data-s="${s}"><div class="p8-sec-h"><label for="p8-t-${s}">${String(SK.indexOf(s) + 1).padStart(2, '0')}. ${esc(n)}</label></div><p class="p8-secq">${esc(h)}</p><textarea id="p8-t-${s}" rows="4" placeholder="${esc(PH[s] || '')}"${genBusy ? ' disabled' : ''}>${esc(d ? d.text : '')}</textarea></div>`; }).join('');
+    if (st.submitted) { box.innerHTML = roSecs(st.submitted.secs, st.submitted.ev); return; }
+    box.innerHTML = SECS.map(([s, n, h]) => { const d = st.doc[s]; return `<div class="p8-sec" data-s="${s}"><div class="p8-sec-h"><label for="p8-t-${s}">${String(SK.indexOf(s) + 1).padStart(2, '0')}. ${esc(n)}</label></div><p class="p8-secq">${esc(h)}</p><div class="p8-evs" data-s="${s}">${evBox(s)}</div><textarea id="p8-t-${s}" rows="4" placeholder="${esc(PH[s] || '')}"${genBusy ? ' disabled' : ''}>${esc(d ? d.text : '')}</textarea></div>`; }).join('');
     box.querySelectorAll('textarea').forEach(grow);
   }
   document.addEventListener('input', e => {
@@ -8167,12 +8399,12 @@ window.FLP = (function () {
   }
   let armedSub = null;
   const subSay = (t, warn) => { const s = $('p8-subst'); if (s) { s.textContent = t; s.classList.toggle('warn', !!warn); } };
-  const GUIDE0 = '<p><b>업무 요청</b> 새로 들어온 F 상승 건에서 회의에 요청할 결정과 근거를 여섯 항목으로 정리합니다. 근거가 된 분석은 8-2에서 「PT에 담기」로 담고, 오른쪽 「AI 분석」에서 계산이나 반론을 더 요청할 수 있습니다.</p><button type="button" data-go="s-8-2">분석 화면으로</button>';
+  const evN = () => { try { return FLP.ev8Count(); } catch (e) { return 0; } }, GUIDE0 = () => `<p><b>업무 요청</b> ${esc(window.FLP && FLP.line8 ? FLP.line8() : '')}</p><div class="p8-gd"><button type="button" data-go="s-8-2">분석으로</button><button type="button" data-goev="1">담은 근거 ${evN()}건</button></div>`;
   // the card above the document: the way into the interview, and after submission what happens next
   function guideSync() {
-    const g = document.querySelector('#s-8-3 .p8-ivguide'); if (!g) return; const sub = own.st.submitted, k = sub ? 'done:' + sub.at : 'open';
+    const g = document.querySelector('#s-8-3 .p8-ivguide'); if (!g) return; const sub = own.st.submitted, k = sub ? 'done:' + sub.at : 'open' + evN();
     if (g.dataset.k === k) return; g.dataset.k = k; g.classList.toggle('done', !!sub);
-    g.innerHTML = sub ? `<div class="p8-subtop"><p><span class="pill ok">제출 완료 · ${esc(sub.at)}</span></p><p>현직자가 검수하고 있습니다. 보고서가 오면 가입한 메일로 알려 드립니다. 검수가 끝날 때까지 PT는 고칠 수 없습니다.</p></div><div class="p8-subtop-bs"><button type="button" class="primary" data-go="s-8-4">현직자 리포트 화면으로</button></div>` : GUIDE0;
+    g.innerHTML = sub ? `<div class="p8-subtop"><p><span class="pill ok">제출 완료 · ${esc(sub.at)}</span></p><p>현직자가 검수하고 있습니다. 보고서가 오면 가입한 메일로 알려 드립니다. 검수가 끝날 때까지 PT는 고칠 수 없습니다.</p></div><div class="p8-subtop-bs"><button type="button" class="primary" data-go="s-8-4">현직자 리포트 화면으로</button></div>` : GUIDE0();
   }
   function renderSub() {
     const box = $('p8-subbox'); if (!box) return; const st = own.st;
@@ -8181,7 +8413,7 @@ window.FLP = (function () {
     const M = missing();
     const nonum = SECS.filter(([s]) => !/[0-9]/.test(digits(own.st.doc[s] ? own.st.doc[s].text : ''))).map(x => x[1]);
     box.innerHTML = '<div id="p8-subneed"></div>'
-      + `<div class="row"><button type="button" class="primary" id="p8-sub"${M.length ? ' aria-disabled="true"' : ''}>현직자에게 제출</button></div>`
+      + `<div class="row p8-subrow"><span class="p8-ready" id="p8-ready"></span><button type="button" id="p8-prev">전체 미리보기</button><button type="button" class="primary" id="p8-sub"${M.length ? ' aria-disabled="true"' : ''}>현직자에게 제출</button></div>`
       + (confirmOpen && !M.length ? '<div class="v3-modal p8-submodal"><div class="ov" id="p8-subov"></div><div class="dlg p8-confirm" id="p8-confirm" role="alertdialog" aria-modal="true" aria-labelledby="p8-conf-t" aria-describedby="p8-conf-d" tabindex="-1"><p class="t" id="p8-conf-t">제출은 한 번만 할 수 있습니다</p><p class="d" id="p8-conf-d">제출하면 현직자 검수가 끝날 때까지 PT를 고칠 수 없습니다. 리포트를 받은 뒤 「현직자 리포트」에서 고칩니다.</p>'
         + (nonum.length ? `<p class="p8-nonum">숫자가 없는 항목: ${esc(nonum.join(', '))}. 현직자는 문제를 내 기록의 숫자로 정의했는지 봅니다. 그대로 제출해도 됩니다.</p>` : '')
         + '<p class="small">이 데모는 실제로 보내지 않습니다. 제출한 PT는 이 브라우저에 저장되고, 현직자 화면(데모)이 같은 기록을 읽습니다.</p><div class="bs"><button type="button" id="p8-subno">취소</button><button type="button" class="primary" id="p8-subok">제출하기</button></div></div></div>'
@@ -8192,7 +8424,8 @@ window.FLP = (function () {
   // only the list of what is left (the submit area keeps its focus while the learner types)
   function renderSubLight() {
     const box = $('p8-subneed'); if (!box || own.st.submitted) return; const M = missing();
-    const html = M.length ? '<p class="p8-need-h">제출 전에 남은 일</p><ul class="p8-need">' + M.map(([t, to, dest]) => `<li>${esc(t)} <button type="button" class="pt-go" ${to === 'doc' ? 'data-doc="1"' : 'data-topart="' + to + '" data-to="' + esc(dest || to) + '"'}>바로 가기</button></li>`).join('') + '</ul>' : '<p class="p8-need-ok">담은 근거와 PT 여섯 항목이 모두 준비됐습니다.</p>';
+    const html = M.length ? '<p class="p8-need-h">제출 전에 남은 일</p><ul class="p8-need">' + M.map(([t, to, dest]) => `<li>${esc(t)} <button type="button" class="pt-go" ${to === 'doc' ? 'data-doc="1"' : 'data-topart="' + to + '" data-to="' + esc(dest || to) + '"'}>바로 가기</button></li>`).join('') + '</ul>' : '';
+    { const r = $('p8-ready'); if (r) r.textContent = M.length ? '아직 제출할 수 없습니다. 남은 일을 확인해 주세요.' : '제출할 수 있습니다. 근거가 타당한지는 현직자가 검토합니다.'; }
     if (box.dataset.h !== html) { box.dataset.h = html; box.innerHTML = html; }
     const b = $('p8-sub'); if (b) { if (M.length) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }
     const c = $('p8-confirm'); if (c && M.length) { confirmOpen = false; renderSub(); }
@@ -8201,7 +8434,7 @@ window.FLP = (function () {
     if (own.st.submitted) return;
     if (fresh(own)) { renderAll(); subSay(OTHER, true); return; }
     if (missing().length) { confirmOpen = false; renderSub(); subSay('아직 제출할 수 없습니다. 위의 남은 일을 먼저 마쳐 주세요.', true); return; }
-    const a = nowAt(), snap = { at: a.at, at_iso: a.at_iso, secs: {}, items: items().map(x => ({ t: x.t, v: x.v, none: x.v ? '' : x.none })), iv: JSON.parse(JSON.stringify(own.st.iv.a)) };
+    const a = nowAt(), snap = { at: a.at, at_iso: a.at_iso, secs: {}, ev: (() => { try { return demoOn ? [] : JSON.parse(JSON.stringify(FLP.ev8())); } catch (e) { return []; } })(), items: items().map(x => ({ t: x.t, v: x.v, none: x.v ? '' : x.none })), iv: JSON.parse(JSON.stringify(own.st.iv.a)) };
     SK.forEach(s => { snap.secs[s] = own.st.doc[s].text; });
     if (!commit(own, st => { st.submitted = snap; })) return;
     confirmOpen = false;
@@ -8308,16 +8541,23 @@ window.FLP = (function () {
     + '<button type="button" class="p8-mail-cta" data-mailcta="1">보고서 확인하기</button>'
     + '<p class="p8-mail-foot">© 커리어마이징</p></div></div></div>'
     + '<figcaption>데모에서는 메일을 보내지 않습니다. 실제 과정에서는 보고서가 발송되면 이 메일이 갑니다.</figcaption></figure>';
+  function status(v) {
+    if (v === undefined) v = own.st.submitted ? { S: own } : null; const st = v ? v.S.st : null;
+    if (!st || !st.submitted) return { k: 'none', t: 'PT 미제출', toc: '' };
+    if (!st.review) return { k: 'wait', t: '현직자 검수 중', b: st.submitted.at + ' 제출', d: '회신 예정일은 과정 공지에서 안내합니다', toc: '현직자 검수 중' };
+    if (!st.seen || !st.final) return { k: 'came', t: '리포트 도착', b: st.review.at + ' 도착', d: '아직 열어 보지 않았습니다', toc: '리포트 도착' };
+    if (st.final.exported) return { k: 'done', t: '경험정리 완료', b: st.final.exported.at + ' 가져감', d: '제출본과 수정본이 모두 남아 있습니다', toc: '경험정리 완료' };
+    const ch = !sameSecs(st.final.secs, st.submitted.secs); return { k: 'read', t: ch ? 'PT 수정함' : '리포트 확인', b: st.submitted.at + ' 제출 · ' + st.review.at + ' 리포트', d: ch ? '제출본은 그대로 남아 있습니다' : 'PT를 고칠 수 있습니다', toc: ch ? 'PT 수정함' : '리포트 확인' };
+  }
   function render3() {
     const box = $('p8-review'); if (!box) return; exbar('p8-exbar-3');
-    const v = view();
+    const v = view(), T = status(v || null), sb = $('p8-stat'); if (window.FLP && FLP.soloSync) FLP.soloSync();
+    if (sb) sb.innerHTML = T.k === 'none' ? '' : `<div class="p8-st ${T.k}"><span class="p8-stk">${T.t}</span><b>${esc(T.b)}</b><span>${esc(T.d)}</span></div>` + (T.k === 'wait' ? '<div class="p8-stn"><p>담당 현직자가 PT와 수행 기록을 읽고 개인 리포트를 보내 드립니다. 리포트가 오기 전까지는 PT를 고칠 수 없습니다.</p><div><span>데모에서는 현직자 화면을 직접 열어 리포트를 만들어 보낼 수 있습니다.</span><button type="button" id="p8-admgo">현직자 화면 열기</button></div></div>' : '');
     if (!v) { fixOn = false; box.innerHTML = `<p class="locked">${LOCK}.</p><div class="row"><button type="button" data-go="s-8-3">PT 작성과 제출로</button></div>`; return; }
     const st = v.S.st, sub = st.submitted;
     if (!st.review) {
       fixOn = false;
-      box.innerHTML = `<div class="p8-wait"><div class="p8-wait-h"><span class="p8-spin" aria-hidden="true"></span><div><b>현직자 검수 중입니다 (데모: 모의 검수 대기)</b><p>이 데모는 메일을 보내지 않습니다. 「수행 기록 · 운영자용」의 현직자 화면에서 보고서를 보내면 이 화면에 열립니다. 실제 과정에서는 검수가 끝나면 가입한 메일로 알려 드립니다.</p></div></div>`
-        + `<ol class="p8-tl"><li class="ok"><b>제출</b><span>${esc(sub.at)}</span></li><li class="on"><b>현직자 검수</b><span>진행 중</span></li><li><b>보고서 도착</b><span>메일 알림</span></li><li><b>PT 고치기</b><span>보고서를 본 뒤</span></li></ol></div>`
-        + `<details class="v3-more p8-subview" open><summary>제출한 PT 보기</summary><p class="p8-subview-n">검수가 끝날 때까지 PT는 고칠 수 없습니다.</p><div class="p8-subview-b">${roSecs(sub.secs)}</div></details>`;
+      box.innerHTML = `<div class="v3-sec"><h3>제출한 PT</h3><div class="v3-sec-b"><div class="p8-prev">${roSecs(sub.secs, sub.ev)}</div></div></div>`;
       return;
     }
     // until the report is confirmed, it shows only after 「보고서 확인하기」 in the mail is pressed
@@ -8435,7 +8675,7 @@ window.FLP = (function () {
         if (!admDraft) admDraft = draftFrom(st.review);
         const recs = st.submitted.items.length ? `<details class="adm-recs"><summary>운영자용 수행 기록 (PART 5~8, 제출할 때의 기록)</summary><dl>${st.submitted.items.map(x => `<dt>${esc(x.t)}</dt><dd>${x.v ? br(x.v) : '<span class="adm-muted">' + esc(x.none || '(없음)') + '</span>'}</dd>`).join('')}</dl></details>` : '<p class="adm-muted adm-small">예시 PT라 수행 기록이 없습니다.</p>';
         const ro = sent;
-        h += '<div class="adm-detail"><div class="adm-col"><h2>제출한 PT</h2>' + SECS.map(([s, lab]) => `<div class="adm-sec"><b>${esc(lab)}</b><p>${br(st.submitted.secs[s] || '')}</p></div>`).join('') + recs + '</div>'
+        h += '<div class="adm-detail"><div class="adm-col"><h2>제출한 PT</h2>' + SECS.map(([s, lab]) => `<div class="adm-sec"><b>${esc(lab)}</b>${evOf(st.submitted.ev, s)}<p>${br(st.submitted.secs[s] || '')}</p></div>`).join('') + recs + '</div>'
           + '<div class="adm-col adm-form"><h2>검수 보고서</h2>'
           + (ro ? `<p class="adm-sent"><span class="adm-tag ok">보고서 발송</span> ${esc(st.review.at)} · 수강생에게 메일 알림 (데모: 실제 발송 없음)</p>` : '<p class="adm-small adm-muted">총평은 꼭 써 주세요. 항목별 코멘트와 수정 요청은 필요한 만큼 씁니다. 점수는 매기지 않습니다.</p>')
           + `<label class="adm-field"><span>총평</span><textarea data-f="overall" rows="4"${ro ? ' readonly' : ''}>${esc(admDraft.overall)}</textarea></label>`
@@ -8527,6 +8767,9 @@ window.FLP = (function () {
     const g = t.closest('[data-go]'); if (g && g.closest('#s-8-3, #s-8-4, #p8-iv')) { go(g.dataset.go); return; }
     const pp = t.closest('[data-topart]'); if (pp && pp.closest('#s-8-3, #s-8-4, #p8-iv')) { goPart(pp.dataset.topart, pp.dataset.to); return; }
     if (t.closest('[data-doc]')) { const x = SK.map(s => $('p8-t-' + s)).find(x => x && !x.value.trim()); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } return; }
+    if (t.closest('#p8-prev')) { preview(); return; }
+    if (t.closest('[data-goev]')) { const x = document.querySelector('#p8-doc .p8ev'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); else go('s-8-2'); return; }
+    if (t.closest('#p8-admgo')) { admOpen(); return; }
     if (t.closest('[data-exend]')) { exEnd(); return; }
     if (t.closest('[data-adm]')) { opsClose(); admOpen(); return; }
     // the records never open beside the empty state: however they are opened first (「내 실행 기록 보기」, a question's 「보기」), the empty state goes away as it does with 「PT 인터뷰하기」 and the centre keeps the records only
@@ -8568,6 +8811,8 @@ window.FLP = (function () {
   V3.onShow('s-8-3', () => { fresh(own); if (!demoOn && !own.st.submitted && !SK.every(k => own.st.doc[k])) commit(own, st => { SK.forEach(k => { if (!st.doc[k]) st.doc[k] = { text: '', src: 'me' }; }); }); renderMine(); renderDoc(); renderSub(); renderIv(); place();  });
   V3.onShow('s-8-4', () => { fresh(own); fresh(exs); render3(); });
   V3.onShow('*', () => setTimeout(place, 0));
+  V3.onShow('s-8-3', () => setTimeout(evSync, 0));   // 화면이 보인 뒤에 근거 그래프의 너비를 맞춘다
+  { let tm = 0; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (V3.cur() === 's-8-3') evSync(); }, 200); }); }
 
   /* ---------- what the right-panel chat gets on PART 8 pages, and its suggested questions ---------- */
   const ivText = st => IVQ.map((q, i) => { const a = st.iv.a[q.id]; if (!a) return ''; return `질문 ${i + 1} (${SN[q.sec]}): ${a.skip ? '(건너뜀)' : a.text}` + (a.fu ? `\n추가 질문: ${a.fu.q}\n답: ${a.fu.a == null ? '(아직 답하지 않음)' : a.fu.a || '(건너뜀)'}` : ''); }).filter(Boolean).join('\n') || '(아직 답하지 않음)';
@@ -8627,7 +8872,7 @@ window.FLP = (function () {
   // a step that is locked (8-3 before submission) is not shown even when the page was left there
   if (lock(V3.cur())) go('s-8-3');
   renderAll();
-  window.FLP8 = { lock, ctx, sug, items, mine: mineText, missing, state: () => own.st, ex: () => exs.st, view, renderAll, IVQ: IVQ.map(q => ({ id: q.id, sec: q.sec, q: q.q })), SECS: SECS.map(x => x.slice()), numsOk, admOpen, admClose, demo, opsOpen, opsClose, demoOn: () => demoOn };
+  window.FLP8 = { evSync, status, lock, ctx, sug, items, mine: mineText, missing, state: () => own.st, ex: () => exs.st, view, renderAll, IVQ: IVQ.map(q => ({ id: q.id, sec: q.sec, q: q.q })), SECS: SECS.map(x => x.slice()), numsOk, admOpen, admClose, demo, opsOpen, opsClose, demoOn: () => demoOn };
   paint();
 })();
 /* >>> ops-states (gen_states.py 가 만든 구간) */
